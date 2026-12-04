@@ -11,7 +11,7 @@
 
 ## Токены
 
-Примитивных значений: 749. Семантических токенов: 369. Выводятся как
+Примитивных значений: 749. Семантических токенов: 371. Выводятся как
 CSS-переменные с теми же именами, что Code syntax в Figma (`var(--surface-base-fill-page)`). Алиас Figma превращается в переход `var()`,
 поэтому ничего не дублируется под каждую тему.
 
@@ -31,15 +31,15 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 
 ### Переключатели
 
-- `data-accent`: deep | bright | monochrome (по умолчанию `deep`) — коллекция Figma «☯︎ Brand ・ Color»
-- `data-radius`: low | medium | high (по умолчанию `low`) — коллекция Figma «☯︎ Brand ・ Rounding»
-- `data-font`: inter | inter-display | inter-tight | inter-variable (по умолчанию `inter`) — коллекция Figma «☯︎ Brand ・ Typography»
-- `data-icon-style`: bold | bold-duotone | broken | line-duotone | linear | outline (по умолчанию `bold`) — коллекция Figma «☯︎ Brand ・ Icon»
-- `data-status`: positive | warning | negative | information (по умолчанию `positive`) — коллекция Figma «◑ System ・ Status»
-- `data-theme`: light | dark (по умолчанию `light`) — коллекция Figma «◑ System ・ Theme»
-- `data-device`: desktop | mobile (по умолчанию `desktop`) — коллекция Figma «◑ System ・ Responsive»
-- `data-appearance`: solid | soft | outline (по умолчанию `solid`) — коллекция Figma «◑ System ・ Controls ・ Appearance»
-- `data-state`: default | hover | active | disabled (по умолчанию `default`) — коллекция Figma «◑ System ・ Controls ・ State»
+- `data-accent`: deep | bright | monochrome (по умолчанию `deep`) — коллекция Figma «★ Color»
+- `data-radius`: low | medium | high (по умолчанию `low`) — коллекция Figma «★ Rounding»
+- `data-font`: inter | inter-display | inter-tight | inter-variable (по умолчанию `inter`) — коллекция Figma «★ Typography»
+- `data-icon-style`: bold | bold-duotone | broken | line-duotone | linear | outline (по умолчанию `bold`) — коллекция Figma «★ Icon»
+- `data-status`: positive | warning | negative | information (по умолчанию `positive`) — коллекция Figma «❖ Status»
+- `data-theme`: light | dark (по умолчанию `light`) — коллекция Figma «❖ Theme»
+- `data-device`: desktop | mobile (по умолчанию `desktop`) — коллекция Figma «❖ Responsive»
+- `data-appearance`: solid | soft | outline (по умолчанию `solid`) — коллекция Figma «❖ Appearance»
+- `data-state`: default | hover | active | disabled (по умолчанию `default`) — коллекция Figma «❖ State»
 
 Поставьте все 9 на один элемент, чтобы разрешить тему локально: кастомное
 свойство подставляется там, где объявлено, поэтому переопределение одного атрибута
@@ -54,21 +54,21 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 
 ### Коллекции
 
-- `prim-color` — переменных: 585, мод: 1, из «◉ Primitives ・ Color»
-- `prim-spacing` — переменных: 29, мод: 1, из «◉ Primitives ・ Spacing»
-- `prim-rounding` — переменных: 31, мод: 1, из «◉ Primitives ・ Rounding»
-- `prim-size` — переменных: 29, мод: 1, из «◉ Primitives ・ Size»
-- `prim-type` — переменных: 75, мод: 1, из «◉ Primitives ・ Typography»
-- `sys-color` — переменных: 76, мод: 1, из «◑ System ・ Color»
-- `brand-color` — переменных: 47, мод: 3, из «☯︎ Brand ・ Color»
-- `brand-rounding` — переменных: 11, мод: 3, из «☯︎ Brand ・ Rounding»
-- `brand-type` — переменных: 2, мод: 4, из «☯︎ Brand ・ Typography»
-- `brand-icon` — переменных: 1, мод: 6, из «☯︎ Brand ・ Icon»
-- `sys-status` — переменных: 11, мод: 4, из «◑ System ・ Status»
-- `sys-theme` — переменных: 96, мод: 2, из «◑ System ・ Theme»
-- `sys-responsive` — переменных: 73, мод: 2, из «◑ System ・ Responsive»
-- `sys-appearance` — переменных: 36, мод: 3, из «◑ System ・ Controls ・ Appearance»
-- `sys-state` — переменных: 16, мод: 4, из «◑ System ・ Controls ・ State»
+- `prim-color` — переменных: 585, мод: 1, из «◉ Color»
+- `prim-spacing` — переменных: 29, мод: 1, из «◉ Spacing»
+- `prim-rounding` — переменных: 31, мод: 1, из «◉ Rounding»
+- `prim-size` — переменных: 29, мод: 1, из «◉ Size»
+- `prim-type` — переменных: 75, мод: 1, из «◉ Typography»
+- `sys-color` — переменных: 76, мод: 1, из «❖ Color»
+- `brand-color` — переменных: 47, мод: 3, из «★ Color»
+- `brand-rounding` — переменных: 11, мод: 3, из «★ Rounding»
+- `brand-type` — переменных: 2, мод: 4, из «★ Typography»
+- `brand-icon` — переменных: 1, мод: 6, из «★ Icon»
+- `sys-status` — переменных: 11, мод: 4, из «❖ Status»
+- `sys-theme` — переменных: 96, мод: 2, из «❖ Theme»
+- `sys-responsive` — переменных: 75, мод: 2, из «❖ Responsive»
+- `sys-appearance` — переменных: 36, мод: 3, из «❖ Appearance»
+- `sys-state` — переменных: 16, мод: 4, из «❖ State»
 
 ## Иконки
 
@@ -80,7 +80,7 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 import { Icon, IconStyleProvider } from '@box-ui/icons';
 
 <IconStyleProvider style="bold-duotone">
-  <Icon name="home-smile" size="l" title="Home" />
+  <Icon name="home-smile" size="m" title="Home" />
 </IconStyleProvider>
 ```
 

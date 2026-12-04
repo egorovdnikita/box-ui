@@ -179,11 +179,11 @@ export function Card({ variant = 'raised', padding, className, style, children, 
 
 // --- Button ------------------------------------------------------------------
 
-/** Figma variant sizes: XS (32), S (36), M (40), L (44), XL (48). */
-export type ButtonSize = 'xs' | 's' | 'm' | 'l' | 'xl';
+/** Figma variant sizes: XXS (32), XS (36), S (40), M (44), L (48), XL (56), XXL (64). */
+export type ButtonSize = 'xxs' | 'xs' | 's' | 'm' | 'l' | 'xl' | 'xxl';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Which Figma button set this is: Priority (`accent`), Status, Static or Neutral. */
+  /** Figma Type variant: Priority (`accent`), Status, Static or Neutral. */
   family?: ControlFamily;
   appearance?: ControlAppearance;
   /** Which sentiment, when `family` is `status`. */
@@ -204,7 +204,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   {
     family = 'accent',
     appearance = 'solid',
-    status,
+    status = 'positive',
     state = 'default',
     size = 'm',
     iconOnly,

@@ -164,7 +164,7 @@ function Family({
               .filter(Boolean)
               .join(' · ') || `Figma: ${meta.figmaNaming}`
           }
-          preview={<FamilyIcon entry={selected} shape={shape} tone={tone} size="max" />}
+          preview={<FamilyIcon entry={selected} shape={shape} tone={tone} size="2xl" />}
           actions={[
             { label: 'Slug', value: selected.slug },
             { label: 'Название', value: selected.name },
@@ -182,7 +182,7 @@ function Family({
  */
 export function familyStory(id: IconFamily, shapes: FamilyShape[]): StoryObj<FamilyArgs> {
   // Same default size as the system icons, so every icon page reads alike.
-  const defaults: FamilyArgs = { query: '', shape: shapes[0], tone: 'original', size: 'xs', icon: '' };
+  const defaults: FamilyArgs = { query: '', shape: shapes[0], tone: 'original', size: '2xs', icon: '' };
   return {
     args: defaults,
     render: function Render(args) {

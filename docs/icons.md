@@ -16,7 +16,7 @@ packages/icons/src/data/{bold,bold-duotone,broken,line-duotone,linear,outline}.j
 
 ```tsx
 <IconStyleProvider style="bold-duotone">
-  <Icon name="home-smile" size="l" title="Home" />
+  <Icon name="home-smile" size="m" title="Home" />
 </IconStyleProvider>
 ```
 
@@ -29,7 +29,7 @@ packages/icons/src/data/{bold,bold-duotone,broken,line-duotone,linear,outline}.j
 import { FamilyIcon, useFamily } from '@box-ui/icons';
 
 const flags = useFamily('flags');
-<FamilyIcon entry={flags.items[0]} shape="circle" size="max" />;
+<FamilyIcon entry={flags.items[0]} shape="circle" size="2xl" />;
 ```
 
 И состав, и графику задаёт файл Figma: экспорт лежит в `packages/icons/figma/<семейство>/`,

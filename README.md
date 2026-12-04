@@ -52,7 +52,7 @@ import { Icon } from '@box-ui/icons';
 
 <Card>
   <Text variant="h4">Готово</Text>
-  <Button startIcon={<Icon name="check-circle" size="2xs" />}>Продолжить</Button>
+  <Button startIcon={<Icon name="check-circle" size="3xs" />}>Продолжить</Button>
 </Card>;
 ```
 

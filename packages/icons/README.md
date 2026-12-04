@@ -6,18 +6,18 @@
 import { Icon, IconStyleProvider } from '@box-ui/icons';
 
 <IconStyleProvider style="bold-duotone">
-  <Icon name="home-smile" size="l" title="Home" />
+  <Icon name="home-smile" size="m" title="Home" />
 </IconStyleProvider>;
 ```
 
-| Свойство    | Тип                                                                | По умолчанию                        |
-| ----------- | ------------------------------------------------------------------ | ----------------------------------- |
-| `name`      | имя иконки из Figma — `arrow-up`, `home-smile`, `card-transfer`, … | обязательно                         |
-| `iconStyle` | `bold` `bold-duotone` `broken` `line-duotone` `linear` `outline`   | ближайший провайдер, иначе `linear` |
-| `size`      | `min` `2xs` `xs` `s` `m` `l` `xl` `2xl` `max` или число            | `xs`                                |
-| `title`     | доступное имя; без него иконка получает `aria-hidden`              | —                                   |
+| Свойство    | Тип                                                                 | По умолчанию                        |
+| ----------- | ------------------------------------------------------------------- | ----------------------------------- |
+| `name`      | имя иконки из Figma — `arrow-up`, `home-smile`, `card-transfer`, …  | обязательно                         |
+| `iconStyle` | `bold` `bold-duotone` `broken` `line-duotone` `linear` `outline`    | ближайший провайдер, иначе `linear` |
+| `size`      | `min` `3xs` `2xs` `xs` `s` `m` `l` `xl` `2xl` `3xl` `max` или число | `2xs`                               |
+| `title`     | доступное имя; без него иконка получает `aria-hidden`               | —                                   |
 
-Размеры — токены `size/base/*` из коллекции Grid, поэтому иконки слушаются `data-device`
+Размеры — токены `size/base/*` из коллекции Responsive, поэтому иконки слушаются `data-device`
 наравне со всем остальным. Геометрия красится `currentColor`, так что цвет приходит из
 окружающего `--surface-base-content-*`.
 
@@ -81,7 +81,7 @@ import { FamilyIcon, familyIndex, useFamily } from '@box-ui/icons';
 function Flag({ country }: { country: string }) {
   const flags = useFamily('flags');
   const entry = flags?.items.find((i) => i.slug === country);
-  return entry ? <FamilyIcon entry={entry} shape="circle" size="m" /> : null;
+  return entry ? <FamilyIcon entry={entry} shape="circle" size="s" /> : null;
 }
 ```
 

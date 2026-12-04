@@ -199,36 +199,81 @@
   white-space: nowrap;
 }
 
-/* Sizes are the Figma variant names: XS (32) … XL (48). */
-.box-button--xs {
-  height: var(--size-m);
+.box-button--xxs {
+  --box-button-icon-size: var(--size-3xs);
+  height: var(--size-s);
   padding-inline: var(--spacing-2xs);
+  gap: var(--spacing-4xs);
+  border-radius: var(--rounding-m);
   font-size: var(--type-caption-l-font-size);
   line-height: var(--type-caption-l-line-height);
+  letter-spacing: var(--type-caption-l-letter-spacing);
 }
-.box-button--s {
-  height: var(--size-l);
+
+.box-button--xs {
+  --box-button-icon-size: var(--size-3xs);
+  height: var(--size-m);
   padding-inline: var(--spacing-2xs);
-  font-size: var(--type-body-m-font-size);
-  line-height: var(--type-body-m-line-height);
+  gap: var(--spacing-4xs);
+  border-radius: var(--rounding-m);
+  font-size: var(--type-caption-l-font-size);
+  line-height: var(--type-caption-l-line-height);
+  letter-spacing: var(--type-caption-l-letter-spacing);
 }
+
+.box-button--s {
+  --box-button-icon-size: var(--size-3xs);
+  height: var(--size-l);
+  padding-inline: var(--spacing-xs);
+  gap: var(--spacing-3xs);
+  border-radius: var(--rounding-l);
+  font-size: var(--type-caption-l-font-size);
+  line-height: var(--type-caption-l-line-height);
+  letter-spacing: var(--type-caption-l-letter-spacing);
+}
+
 .box-button--m {
+  --box-button-icon-size: var(--size-2xs);
   height: var(--size-xl);
   padding-inline: var(--spacing-xs);
+  gap: var(--spacing-3xs);
+  border-radius: var(--rounding-l);
   font-size: var(--type-body-m-font-size);
   line-height: var(--type-body-m-line-height);
+  letter-spacing: var(--type-body-m-letter-spacing);
 }
+
 .box-button--l {
+  --box-button-icon-size: var(--size-2xs);
   height: var(--size-2xl);
   padding-inline: var(--spacing-xs);
-  font-size: var(--type-body-l-font-size);
-  line-height: var(--type-body-l-line-height);
+  gap: var(--spacing-3xs);
+  border-radius: var(--rounding-l);
+  font-size: var(--type-body-m-font-size);
+  line-height: var(--type-body-m-line-height);
+  letter-spacing: var(--type-body-m-letter-spacing);
 }
+
 .box-button--xl {
-  height: var(--size-max);
-  padding-inline: var(--spacing-s);
+  --box-button-icon-size: var(--size-2xs);
+  height: var(--size-3xl);
+  padding-inline: var(--spacing-m);
+  gap: var(--spacing-3xs);
+  border-radius: var(--rounding-xl);
   font-size: var(--type-body-l-font-size);
   line-height: var(--type-body-l-line-height);
+  letter-spacing: var(--type-body-l-letter-spacing);
+}
+
+.box-button--xxl {
+  --box-button-icon-size: var(--size-2xs);
+  height: var(--size-max);
+  padding-inline: var(--spacing-m);
+  gap: var(--spacing-3xs);
+  border-radius: var(--rounding-xl);
+  font-size: var(--type-body-l-font-size);
+  line-height: var(--type-body-l-line-height);
+  letter-spacing: var(--type-body-l-letter-spacing);
 }
 
 .box-button:focus-visible {
@@ -252,11 +297,11 @@
   align-items: center;
   gap: var(--spacing-4xs);
   box-sizing: border-box;
-  height: var(--size-2xs);
+  height: var(--size-3xs);
   padding-inline: var(--spacing-4xs);
   background: var(--box-ctl-fill);
   border: 1px solid var(--box-ctl-border);
-  border-radius: var(--rounding-min);
+  border-radius: var(--rounding-3xs);
   color: var(--box-ctl-content);
   font-family: var(--font-family-body);
   font-size: var(--type-caption-l-font-size);
@@ -283,7 +328,7 @@
 .box-input {
   box-sizing: border-box;
   width: 100%;
-  height: var(--size-xl);
+  height: var(--size-l);
   padding-inline: var(--spacing-2xs);
   background: var(--surface-base-fill-raised);
   border: 1px solid var(--surface-base-border-default);

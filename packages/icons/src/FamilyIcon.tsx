@@ -59,7 +59,7 @@ export function FamilyIcon({
   entry,
   shape = 'natural',
   tone = 'original',
-  size = 'm',
+  size = 's',
   className,
   style,
 }: FamilyIconProps) {

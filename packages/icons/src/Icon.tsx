@@ -23,14 +23,14 @@ function dimension(size: IconSize): string {
  * comes from whatever `--surface-base-content-*` token the surrounding text uses.
  */
 export const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
-  { name, iconStyle, size = 'xs', title, style, ...rest },
+  { name, iconStyle, size, title, style, ...rest },
   ref,
 ) {
   const contextStyle = useIconStyle();
   const variant = iconStyle ?? contextStyle;
   const { set, pending } = useIconSet(variant);
   const body = set?.[name];
-  const box = dimension(size);
+  const box = size === undefined ? 'var(--box-button-icon-size, var(--size-2xs))' : dimension(size);
 
   return (
     <svg

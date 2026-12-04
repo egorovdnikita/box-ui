@@ -32,7 +32,7 @@ interface GalleryArgs {
   icon: string;
 }
 
-const DEFAULTS: GalleryArgs = { query: '', category: ALL_CATEGORIES, size: 'xs', icon: '' };
+const DEFAULTS: GalleryArgs = { query: '', category: ALL_CATEGORIES, size: '2xs', icon: '' };
 
 export const System: StoryObj<GalleryArgs> = {
   name: 'System',
@@ -134,7 +134,7 @@ export const System: StoryObj<GalleryArgs> = {
               <Icon
                 name={selected.name}
                 iconStyle={selected.styles.includes(style) ? style : selected.styles[0]}
-                size="max"
+                size="2xl"
               />
             }
             actions={[

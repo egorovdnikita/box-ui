@@ -109,7 +109,7 @@ ${collections}
 import { Icon, IconStyleProvider } from '@box-ui/icons';
 
 <IconStyleProvider style="bold-duotone">
-  <Icon name="home-smile" size="l" title="Home" />
+  <Icon name="home-smile" size="m" title="Home" />
 </IconStyleProvider>
 \`\`\`
 
