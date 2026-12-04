@@ -108,7 +108,7 @@ export function build() {
     for (const item of category.icons) {
       const { name: figmaName, solar } = typeof item === 'string' ? { name: item, solar: undefined } : item;
       const name = slugify(figmaName);
-      const file = slugify(`${category.name} / ${figmaName}`);
+      const file = (typeof item === 'object' && item.file) || slugify(`${category.name} / ${figmaName}`);
       const styles = [];
       for (const style of STYLES) {
         const svg = join(exported, `${file}--${style.slug}.svg`);

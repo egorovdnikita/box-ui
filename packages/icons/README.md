@@ -23,7 +23,7 @@ import { Icon, IconStyleProvider } from '@box-ui/icons';
 
 ## UI Icons
 
-Состав набора — 1253 иконки страницы `System` файла Figma: категории и имена дословно, в
+Состав набора — 1254 иконки страницы `System` файла Figma: категории и имена дословно, в
 порядке страницы, лежат в `src/figma-ui-icons.json`. Имя иконки в коде — имя из Figma через
 дефис: «Home Smile» → `home-smile`. Набор нарисован на основе
 [Solar](https://www.figma.com/community/file/1166831539721848736) авторства 480 Design, поэтому
@@ -34,18 +34,18 @@ import { Icon, IconStyleProvider } from '@box-ui/icons';
 (`npm run icons:figma -- --family ui-icons`), экспорт заменит Solar для всех иконок. Сборка пишет:
 
 ```
-src/data/bold.json          1253 иконки
-src/data/bold-duotone.json  1253
-src/data/broken.json        1253
-src/data/line-duotone.json  1253
-src/data/linear.json        1253
-src/data/outline.json       1253
-src/catalog.json            1253 иконки в 37 категориях Figma
+src/data/bold.json          1254 иконки
+src/data/bold-duotone.json  1254
+src/data/broken.json        1254
+src/data/line-duotone.json  1254
+src/data/linear.json        1254
+src/data/outline.json       1254
+src/catalog.json            1254 иконки в 37 категориях Figma
 src/names.ts                объединение IconName
 ```
 
 Каждый стиль — отдельный динамический `import()`, поэтому приложение везёт только те
-стили, которые рисует. Все 1253 иконки есть во всех шести стилях.
+стили, которые рисует. Все 1254 иконки есть во всех шести стилях.
 
 Переключение стиля тянет около мегабайта, и всё это время у нового стиля нет геометрии
 вообще. Вместо того чтобы на этот момент погасить все иконки на экране, хранилище

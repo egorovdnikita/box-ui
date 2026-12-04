@@ -72,7 +72,12 @@
         "Alt Arrow Up",
         "Alt Arrow Right",
         "Alt Arrow Left",
-        "Alt Arrow Down"
+        "Alt Arrow Down",
+        {
+          "name": "Default",
+          "solar": null,
+          "file": "default"
+        }
       ]
     },
     {

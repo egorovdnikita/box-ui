@@ -93,7 +93,7 @@ describe('UI icons follow the Figma page', () => {
   );
 
   it('ships exactly the icons of the Figma page, under their Figma names', () => {
-    expect(catalog.icons.length).toBe(1253);
+    expect(catalog.icons.length).toBe(1254);
     expect(catalog.icons.map((i) => i.name).sort()).toEqual(roster.map((i) => slug(i.name)).sort());
   });
 

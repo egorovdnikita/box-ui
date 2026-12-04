@@ -1,7 +1,7 @@
 # Иконки
 
 В коллекции `Icon` в Figma одна переменная, `icon-style`, с шестью модами — это шесть
-вариантов `Style` у всех 1253 иконок страницы `System`. Состав и имена берутся из Figma
+вариантов `Style` у всех 1254 иконок страницы `System`. Состав и имена берутся из Figma
 (`packages/icons/src/figma-ui-icons.json`), а геометрия — из набора
 [Solar](https://www.figma.com/community/file/1166831539721848736) авторства 480 Design
 (CC BY 4.0), на котором он нарисован: из канонической поставки `@iconify-json/solar`. Иконки,
