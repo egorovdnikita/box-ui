@@ -203,8 +203,8 @@ return JSON.stringify({ d, v: vs.map((v) => [v.name, v.codeSyntax.WEB.slice(4, -
 ❖ COMPONENTS   Button
 ```
 
-Страница `Button` — четыре набора компонентов (`Button/Priority`, `Button/Status`,
-`Button/Static`, `Button/Neutral`), в каждом 20 вариантов: `Size` = XL (48) · L (44) ·
-M (40) · S (36) · XS (32) × `Property` = Label · ❖ Label · Label ❖ · ❖. Вид и состояние
-в варианты не вынесены — их задают моды `Controls ・ Appearance` и `Controls ・ State`,
-поэтому в React это пропсы `appearance`/`family`, а не отдельные классы.
+Страница `Button` — один набор `Button/Priority` из 56 вариантов: `Type` = Priority ·
+Status · Static · Neutral × `Size` = XXS (32) · XS (36) · S (40) · M (44) · L (48) ·
+XL (56) · XXL (64) × `Only ❖` = False · True. Вид и состояние в варианты не вынесены —
+их задают моды `❖ Appearance` и `❖ State`, поэтому в React это пропсы
+`family`/`appearance`/`state`, а не отдельные классы.
