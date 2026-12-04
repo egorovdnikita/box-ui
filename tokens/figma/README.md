@@ -6,21 +6,21 @@
 
 | Файл                 | Коллекция Figma                     | Переменных | Моды                                       |
 | -------------------- | ----------------------------------- | ---------: | ------------------------------------------ |
-| `prim-color.txt`     | ◉ Primitives ・ Color               |        585 | Value                                      |
-| `prim-type.txt`      | ◉ Primitives ・ Typography          |         75 | Value                                      |
-| `prim-rounding.txt`  | ◉ Primitives ・ Rounding            |         31 | Value                                      |
-| `prim-spacing.txt`   | ◉ Primitives ・ Spacing             |         29 | Value                                      |
-| `prim-size.txt`      | ◉ Primitives ・ Size                |         29 | Value                                      |
-| `sys-color.txt`      | ◑ System ・ Color                   |         76 | Value                                      |
-| `sys-theme.txt`      | ◑ System ・ Theme                   |         96 | Light, Dark                                |
-| `sys-responsive.txt` | ◑ System ・ Responsive              |         73 | Desktop, Mobile                            |
-| `sys-status.txt`     | ◑ System ・ Status                  |         11 | Positive, Warning, Negative, Information   |
-| `sys-appearance.txt` | ◑ System ・ Controls ・ Appearance  |         36 | Solid, Soft, Outline                       |
-| `sys-state.txt`      | ◑ System ・ Controls ・ State       |         16 | Default, Hover, Active, Disabled           |
-| `brand-color.txt`    | ☯︎ Brand ・ Color                    |         47 | Deep, Bright, Monochrome                   |
-| `brand-rounding.txt` | ☯︎ Brand ・ Rounding                 |         11 | Low, Medium, High                          |
-| `brand-type.txt`     | ☯︎ Brand ・ Typography               |          2 | Inter, Inter Display, Inter Tight, Variable |
-| `brand-icon.txt`     | ☯︎ Brand ・ Icon                     |          1 | Bold … Outline                             |
+| `prim-color.txt`     | ◉ Color               |        585 | Value                                      |
+| `prim-type.txt`      | ◉ Typography          |         75 | Value                                      |
+| `prim-rounding.txt`  | ◉ Rounding            |         31 | Value                                      |
+| `prim-spacing.txt`   | ◉ Spacing             |         29 | Value                                      |
+| `prim-size.txt`      | ◉ Size                |         29 | Value                                      |
+| `sys-color.txt`      | ❖ Color                   |         76 | Value                                      |
+| `sys-theme.txt`      | ❖ Theme                   |         96 | Light, Dark                                |
+| `sys-responsive.txt` | ❖ Responsive              |         73 | Desktop, Mobile                            |
+| `sys-status.txt`     | ❖ Status                  |         11 | Positive, Warning, Negative, Information   |
+| `sys-appearance.txt` | ❖ Appearance  |         36 | Solid, Soft, Outline                       |
+| `sys-state.txt`      | ❖ State       |         16 | Default, Hover, Active, Disabled           |
+| `brand-color.txt`    | ★ Color                    |         47 | Deep, Bright, Monochrome                   |
+| `brand-rounding.txt` | ★ Rounding                 |         11 | Low, Medium, High                          |
+| `brand-type.txt`     | ★ Typography               |          2 | Inter, Inter Display, Inter Tight, Variable |
+| `brand-icon.txt`     | ★ Icon                     |          1 | Bold … Outline                             |
 
 ## Грамматика
 

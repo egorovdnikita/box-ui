@@ -1,5 +1,5 @@
 # collection: prim-type
-# figma: ◉ Primitives ・ Typography
+# figma: ◉ Typography
 # modes: Value
 typography/font-weight/thin=100
 typography/font-weight/extralight=200

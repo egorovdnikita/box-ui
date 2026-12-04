@@ -1,5 +1,5 @@
 # collection: prim-rounding
-# figma: ◉ Primitives ・ Rounding
+# figma: ◉ Rounding
 # modes: Value
 rounding/0=0
 rounding/2=2

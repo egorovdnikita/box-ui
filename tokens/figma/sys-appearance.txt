@@ -1,5 +1,5 @@
 # collection: sys-appearance
-# figma: ◑ System ・ Controls ・ Appearance
+# figma: ❖ Appearance
 # modes: Solid, Soft, Outline
 accent/fill/default :: Solid=@sys-theme:interaction/accent/solid/fill/default | Soft=@sys-theme:interaction/accent/soft/fill/default | Outline=@sys-color:color/transparent
 accent/fill/hover :: Solid=@sys-theme:interaction/accent/solid/fill/hover | Soft=@sys-theme:interaction/accent/soft/fill/hover | Outline=@sys-color:color/transparent

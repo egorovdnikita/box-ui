@@ -1,5 +1,5 @@
 # collection: sys-status
-# figma: ◑ System ・ Status
+# figma: ❖ Status
 # modes: Positive, Warning, Negative, Information
 color/solid/low :: Positive=@sys-color:color/positive/550 | Warning=@sys-color:color/warning/550 | Negative=@sys-color:color/negative/450 | Information=@sys-color:color/informative/450
 color/solid/base :: Positive=@sys-color:color/positive/600 | Warning=@sys-color:color/warning/600 | Negative=@sys-color:color/negative/500 | Information=@sys-color:color/informative/500

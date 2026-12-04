@@ -1,5 +1,5 @@
 # collection: sys-responsive
-# figma: ◑ System ・ Responsive
+# figma: ❖ Responsive
 # modes: Desktop, Mobile
 typography/font-family/heading :: Desktop=@brand-type:font-family/heading | Mobile=@brand-type:font-family/heading
 typography/font-family/body :: Desktop=@brand-type:font-family/body | Mobile=@brand-type:font-family/body
@@ -42,7 +42,7 @@ typography/caption/m/font-size :: Desktop=@prim-type:typography/font-size/10 | M
 typography/caption/m/line-height :: Desktop=@prim-type:typography/line-height/12 | Mobile=@prim-type:typography/line-height/12
 typography/caption/m/letter-spacing :: Desktop=@prim-type:typography/letter-spacing/0 | Mobile=@prim-type:typography/letter-spacing/0
 rounding/base/none :: Desktop=@brand-rounding:rounding/none | Mobile=@brand-rounding:rounding/none
-rounding/base/min :: Desktop=@brand-rounding:rounding/min | Mobile=@brand-rounding:rounding/min
+rounding/base/3xs :: Desktop=@brand-rounding:rounding/3xs | Mobile=@brand-rounding:rounding/3xs
 rounding/base/2xs :: Desktop=@brand-rounding:rounding/2xs | Mobile=@brand-rounding:rounding/2xs
 rounding/base/xs :: Desktop=@brand-rounding:rounding/xs | Mobile=@brand-rounding:rounding/xs
 rounding/base/s :: Desktop=@brand-rounding:rounding/s | Mobile=@brand-rounding:rounding/s
@@ -50,27 +50,29 @@ rounding/base/m :: Desktop=@brand-rounding:rounding/m | Mobile=@brand-rounding:r
 rounding/base/l :: Desktop=@brand-rounding:rounding/l | Mobile=@brand-rounding:rounding/m
 rounding/base/xl :: Desktop=@brand-rounding:rounding/xl | Mobile=@brand-rounding:rounding/l
 rounding/base/2xl :: Desktop=@brand-rounding:rounding/2xl | Mobile=@brand-rounding:rounding/xl
-rounding/base/max :: Desktop=@brand-rounding:rounding/max | Mobile=@brand-rounding:rounding/2xl
+rounding/base/3xl :: Desktop=@brand-rounding:rounding/3xl | Mobile=@brand-rounding:rounding/2xl
 rounding/base/full :: Desktop=@brand-rounding:rounding/full | Mobile=@brand-rounding:rounding/full
 spacing/base/min :: Desktop=@prim-spacing:spacing/2 | Mobile=@prim-spacing:spacing/2
 spacing/base/4xs :: Desktop=@prim-spacing:spacing/4 | Mobile=@prim-spacing:spacing/4
 spacing/base/3xs :: Desktop=@prim-spacing:spacing/8 | Mobile=@prim-spacing:spacing/8
-spacing/base/2xs :: Desktop=@prim-spacing:spacing/12 | Mobile=@prim-spacing:spacing/12
-spacing/base/xs :: Desktop=@prim-spacing:spacing/16 | Mobile=@prim-spacing:spacing/16
+spacing/base/2xs :: Desktop=@prim-spacing:spacing/12 | Mobile=@prim-spacing:spacing/10
+spacing/base/xs :: Desktop=@prim-spacing:spacing/16 | Mobile=@prim-spacing:spacing/12
 spacing/base/s :: Desktop=@prim-spacing:spacing/20 | Mobile=@prim-spacing:spacing/16
 spacing/base/m :: Desktop=@prim-spacing:spacing/24 | Mobile=@prim-spacing:spacing/20
-spacing/base/l :: Desktop=@prim-spacing:spacing/28 | Mobile=@prim-spacing:spacing/24
-spacing/base/xl :: Desktop=@prim-spacing:spacing/32 | Mobile=@prim-spacing:spacing/28
-spacing/base/2xl :: Desktop=@prim-spacing:spacing/36 | Mobile=@prim-spacing:spacing/32
-spacing/base/3xl :: Desktop=@prim-spacing:spacing/40 | Mobile=@prim-spacing:spacing/36
-spacing/base/4xl :: Desktop=@prim-spacing:spacing/44 | Mobile=@prim-spacing:spacing/40
-spacing/base/max :: Desktop=@prim-spacing:spacing/48 | Mobile=@prim-spacing:spacing/44
+spacing/base/l :: Desktop=@prim-spacing:spacing/32 | Mobile=@prim-spacing:spacing/24
+spacing/base/xl :: Desktop=@prim-spacing:spacing/40 | Mobile=@prim-spacing:spacing/32
+spacing/base/2xl :: Desktop=@prim-spacing:spacing/48 | Mobile=@prim-spacing:spacing/40
+spacing/base/3xl :: Desktop=@prim-spacing:spacing/56 | Mobile=@prim-spacing:spacing/48
+spacing/base/4xl :: Desktop=@prim-spacing:spacing/64 | Mobile=@prim-spacing:spacing/56
+spacing/base/max :: Desktop=@prim-spacing:spacing/96 | Mobile=@prim-spacing:spacing/72
 size/base/min :: Desktop=@prim-size:size/16 | Mobile=@prim-size:size/16
-size/base/2xs :: Desktop=@prim-size:size/20 | Mobile=@prim-size:size/20
-size/base/xs :: Desktop=@prim-size:size/24 | Mobile=@prim-size:size/24
-size/base/s :: Desktop=@prim-size:size/28 | Mobile=@prim-size:size/28
-size/base/m :: Desktop=@prim-size:size/32 | Mobile=@prim-size:size/32
-size/base/l :: Desktop=@prim-size:size/36 | Mobile=@prim-size:size/36
-size/base/xl :: Desktop=@prim-size:size/40 | Mobile=@prim-size:size/40
-size/base/2xl :: Desktop=@prim-size:size/44 | Mobile=@prim-size:size/44
-size/base/max :: Desktop=@prim-size:size/48 | Mobile=@prim-size:size/48
+size/base/3xs :: Desktop=@prim-size:size/20 | Mobile=@prim-size:size/20
+size/base/2xs :: Desktop=@prim-size:size/24 | Mobile=@prim-size:size/24
+size/base/xs :: Desktop=@prim-size:size/28 | Mobile=@prim-size:size/28
+size/base/s :: Desktop=@prim-size:size/32 | Mobile=@prim-size:size/32
+size/base/m :: Desktop=@prim-size:size/36 | Mobile=@prim-size:size/36
+size/base/l :: Desktop=@prim-size:size/40 | Mobile=@prim-size:size/40
+size/base/xl :: Desktop=@prim-size:size/44 | Mobile=@prim-size:size/44
+size/base/2xl :: Desktop=@prim-size:size/48 | Mobile=@prim-size:size/48
+size/base/3xl :: Desktop=@prim-size:size/56 | Mobile=@prim-size:size/52
+size/base/max :: Desktop=@prim-size:size/64 | Mobile=@prim-size:size/60

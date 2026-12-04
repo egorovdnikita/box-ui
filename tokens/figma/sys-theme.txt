@@ -1,5 +1,5 @@
 # collection: sys-theme
-# figma: ◑ System ・ Theme
+# figma: ❖ Theme
 # modes: Light, Dark
 surface/base/fill/page :: Light=@sys-color:color/neutral/100 | Dark=@sys-color:color/neutral/950
 surface/base/fill/raised :: Light=@sys-color:color/white/base | Dark=@sys-color:color/neutral/900

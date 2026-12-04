@@ -28,23 +28,23 @@
 
 ## Коллекции
 
-| Коллекция                          | ID (`VariableCollectionId:…`) | Дамп           | Моды → атрибут                                                   |
-| ---------------------------------- | ----------------------------- | -------------- | ---------------------------------------------------------------- |
-| ◉ Primitives ・ Color              | 7101:11364                    | prim-color     | Value                                                            |
-| ◉ Primitives ・ Typography         | 7101:11365                    | prim-type      | Value                                                            |
-| ◉ Primitives ・ Rounding           | 7101:11366                    | prim-rounding  | Value                                                            |
-| ◉ Primitives ・ Spacing            | 7101:11367                    | prim-spacing   | Value                                                            |
-| ◉ Primitives ・ Size               | 7101:11368                    | prim-size      | Value                                                            |
-| ◑ System ・ Color                  | 6561:2                        | sys-color      | Value                                                            |
-| ☯︎ Brand ・ Color                   | 7149:11357                    | brand-color    | Deep · Bright · Monochrome → data-accent                         |
-| ☯︎ Brand ・ Rounding                | 6564:2                        | brand-rounding | Low · Medium · High → data-radius                                |
-| ☯︎ Brand ・ Typography              | 6564:14                       | brand-type     | Inter · Inter Display · Inter Tight · Inter Variable → data-font |
-| ☯︎ Brand ・ Icon                    | 6567:2                        | brand-icon     | Bold … Outline → data-icon-style                                 |
-| ◑ System ・ Theme                  | 6562:2                        | sys-theme      | Light · Dark → data-theme                                        |
-| ◑ System ・ Responsive             | 6566:2                        | sys-responsive | Desktop · Mobile → data-device                                   |
-| ◑ System ・ Status                 | 8809:371                      | sys-status     | Positive · Warning · Negative · Information → data-status        |
-| ◑ System ・ Controls ・ Appearance | 8986:485                      | sys-appearance | Solid · Soft · Outline → data-appearance                         |
-| ◑ System ・ Controls ・ State      | 7990:245                      | sys-state      | Default · Hover · Active · Disabled → data-state                 |
+| Коллекция (имя в Figma) | ID (`VariableCollectionId:…`) | Дамп           | Моды → атрибут                                                   |
+| ----------------------- | ----------------------------- | -------------- | ---------------------------------------------------------------- |
+| ◉ Color                 | 7101:11364                    | prim-color     | Value                                                            |
+| ◉ Typography            | 7101:11365                    | prim-type      | Value                                                            |
+| ◉ Rounding              | 7101:11366                    | prim-rounding  | Value                                                            |
+| ◉ Spacing               | 7101:11367                    | prim-spacing   | Value                                                            |
+| ◉ Size                  | 7101:11368                    | prim-size      | Value                                                            |
+| ❖ Color                 | 6561:2                        | sys-color      | Value                                                            |
+| ★ Color                 | 7149:11357                    | brand-color    | Deep · Bright · Monochrome → data-accent                         |
+| ★ Rounding              | 6564:2                        | brand-rounding | Low · Medium · High → data-radius                                |
+| ★ Typography            | 6564:14                       | brand-type     | Inter · Inter Display · Inter Tight · Inter Variable → data-font |
+| ★ Icon                  | 6567:2                        | brand-icon     | Bold … Outline → data-icon-style                                 |
+| ❖ Theme                 | 6562:2                        | sys-theme      | Light · Dark → data-theme                                        |
+| ❖ Responsive            | 6566:2                        | sys-responsive | Desktop · Mobile → data-device                                   |
+| ❖ Status                | 8809:371                      | sys-status     | Positive · Warning · Negative · Information → data-status        |
+| ❖ Appearance            | 8986:485                      | sys-appearance | Solid · Soft · Outline → data-appearance                         |
+| ❖ State                 | 7990:245                      | sys-state      | Default · Hover · Active · Disabled → data-state                 |
 
 Перед записью сверять ID заново: несовпадение = коллекцию пересоздали, сообщить.
 

@@ -1,5 +1,5 @@
 # collection: prim-spacing
-# figma: ◉ Primitives ・ Spacing
+# figma: ◉ Spacing
 # modes: Value
 spacing/2=2
 spacing/4=4

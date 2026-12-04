@@ -1,5 +1,5 @@
 # collection: sys-state
-# figma: ◑ System ・ Controls ・ State
+# figma: ❖ State
 # modes: Default, Hover, Active, Disabled
 ghost/fill :: Default=@sys-theme:interaction/ghost/fill/default | Hover=@sys-theme:interaction/ghost/fill/hover | Active=@sys-theme:interaction/ghost/fill/active | Disabled=@sys-theme:interaction/ghost/fill/disabled
 ghost/content :: Default=@sys-theme:interaction/ghost/content/default | Hover=@sys-theme:interaction/ghost/content/default | Active=@sys-theme:interaction/ghost/content/default | Disabled=@sys-theme:interaction/disabled/content

@@ -1,5 +1,5 @@
 # collection: sys-color
-# figma: ◑ System ・ Color
+# figma: ❖ Color
 # modes: Value
 color/neutral/50=@prim-color:color/neutral/solid/50
 color/neutral/100=@prim-color:color/neutral/solid/100

@@ -1,5 +1,5 @@
 # collection: prim-color
-# figma: ◉ Primitives ・ Color
+# figma: ◉ Color
 # modes: Value
 color/alpha/black/8=#00000014
 color/alpha/black/16=#00000029
