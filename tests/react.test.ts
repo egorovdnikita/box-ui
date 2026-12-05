@@ -1,7 +1,7 @@
 import { createElement as h, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { Button, Input } from '../packages/react/src/components';
+import { Badge, Button, Input } from '../packages/react/src/components';
 
 type Tag = { name: string; attrs: Record<string, string>; text: string };
 
@@ -115,5 +115,27 @@ describe('Button', () => {
     expect(attrs.type).toBe('submit');
     expect('disabled' in attrs).toBe(true);
     expect(attrs.class.endsWith(' own')).toBe(true);
+  });
+});
+
+describe('Badge', () => {
+  const badge = (props: Parameters<typeof Badge>[0] = {}) =>
+    render(h(Badge, props, props.children ?? 'Активна')).find((t) => t.name === 'span')!;
+
+  it('defaults to a Neutral · Soft badge', () => {
+    const { attrs, text } = badge();
+    expect(attrs.class.split(' ')).toEqual(['box-badge', 'box-control--neutral']);
+    expect(attrs['data-appearance']).toBe('soft');
+    expect(attrs['data-state']).toBe('default');
+    expect(text).toBe('Активна');
+  });
+
+  it('takes the same default status as Button — Positive, the default mode of System · Status', () => {
+    expect(badge({ family: 'status' }).attrs['data-status']).toBe('positive');
+    expect(render(h(Button, { family: 'status' }, 'Ок')).find((t) => t.name === 'button')!.attrs['data-status']).toBe(
+      'positive',
+    );
+    expect(badge({ family: 'status', status: 'negative' }).attrs['data-status']).toBe('negative');
+    expect(badge({ family: 'neutral', status: 'negative' }).attrs['data-status']).toBeUndefined();
   });
 });

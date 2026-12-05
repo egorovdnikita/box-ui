@@ -52,7 +52,7 @@ function controlAttributes(
     'data-box-control': '',
     'data-appearance': appearance,
     'data-state': state,
-    'data-status': family === 'status' ? (status ?? 'negative') : undefined,
+    'data-status': family === 'status' ? (status ?? 'positive') : undefined,
   };
 }
 
