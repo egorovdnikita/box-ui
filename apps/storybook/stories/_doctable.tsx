@@ -382,7 +382,8 @@ function Specimen({
         onMouseLeave={() => setAt(null)}
         onFocus={show}
         onBlur={() => setAt(null)}
-        aria-label={`Образец ${variant}`}
+        // The accessible name starts with the visible text (WCAG 2.5.3, label in name).
+        aria-label={`Aa ${metric('font-size')} / ${metric('line-height')} — образец ${variant}`}
       >
         <span className="sb-doc__aa">Aa</span>
         <span className="sb-doc__mono sb-doc__muted">
