@@ -1,7 +1,7 @@
 import { createElement as h, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { Badge, Button, Input, Text } from '../packages/react/src/components';
+import { Badge, Button, Input, Stack, Text } from '../packages/react/src/components';
 
 type Tag = { name: string; attrs: Record<string, string>; text: string };
 
@@ -181,5 +181,42 @@ describe('Text', () => {
     expect(attrs.class).toContain('box-text--status');
     expect(attrs['data-status']).toBe('warning');
     expect(text({ tone: 'accent' }).attrs['data-status']).toBeUndefined();
+  });
+});
+
+/** Inline style as a map: `gap: var(--spacing-xs)` → { gap: 'var(--spacing-xs)' }. */
+const styleOf = (tag: Tag) =>
+  Object.fromEntries(
+    (tag.attrs.style ?? '')
+      .split(';')
+      .filter(Boolean)
+      .map((rule) => {
+        const at = rule.indexOf(':');
+        return [rule.slice(0, at).trim(), rule.slice(at + 1).trim()];
+      }),
+  );
+
+describe('Stack', () => {
+  const stack = (props: Parameters<typeof Stack>[0] = {}) => render(h(Stack, props, h('span', null, 'a')))[0];
+
+  it('is a column with an xs gap by default, spaced by the Responsive token', () => {
+    const tag = stack();
+    expect(tag.attrs.class.split(' ')).toEqual(['box-stack', 'box-stack--column']);
+    expect(styleOf(tag)).toEqual({ gap: 'var(--spacing-xs)' });
+  });
+
+  it('maps direction, gap, alignment and wrap onto flex', () => {
+    const tag = stack({ direction: 'row', gap: 'max', align: 'center', justify: 'space-between', wrap: true });
+    expect(tag.attrs.class).toContain('box-stack--row');
+    expect(styleOf(tag)).toEqual({
+      gap: 'var(--spacing-max)',
+      'align-items': 'center',
+      'justify-content': 'space-between',
+      'flex-wrap': 'wrap',
+    });
+  });
+
+  it('lets an own style override the computed one', () => {
+    expect(styleOf(stack({ gap: 's', style: { gap: 0 } })).gap).toBe('0');
   });
 });
