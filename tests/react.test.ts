@@ -1,6 +1,8 @@
 import { createElement as h, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { Icon } from '../packages/icons/src/Icon';
+import { IconStyleProvider } from '../packages/icons/src/IconStyleProvider';
 import { Badge, Button, Card, Input, Stack, Text } from '../packages/react/src/components';
 
 type Tag = { name: string; attrs: Record<string, string>; text: string };
@@ -12,9 +14,9 @@ type Tag = { name: string; attrs: Record<string, string>; text: string };
 function render(element: ReactElement): Tag[] {
   const html = renderToStaticMarkup(element);
   const tags: Tag[] = [];
-  for (const m of html.matchAll(/<([a-z][a-z0-9]*)((?:\s+[a-z-]+(?:="[^"]*")?)*)\s*\/?>([^<]*)/g)) {
+  for (const m of html.matchAll(/<([a-z][a-z0-9]*)((?:\s+[a-zA-Z:-]+(?:="[^"]*")?)*)\s*\/?>([^<]*)/g)) {
     const attrs: Record<string, string> = {};
-    for (const a of m[2].matchAll(/([a-z-]+)(?:="([^"]*)")?/g)) attrs[a[1]] = decode(a[2] ?? '');
+    for (const a of m[2].matchAll(/([a-zA-Z:-]+)(?:="([^"]*)")?/g)) attrs[a[1]] = decode(a[2] ?? '');
     tags.push({ name: m[1], attrs, text: decode(m[3]) });
   }
   return tags;
@@ -237,5 +239,41 @@ describe('Card', () => {
 
   it('takes padding from the spacing scale', () => {
     expect(styleOf(card({ padding: 'l' }))).toEqual({ padding: 'var(--spacing-l)' });
+  });
+});
+
+describe('Icon', () => {
+  const icon = (props: Parameters<typeof Icon>[0], style?: Parameters<typeof IconStyleProvider>[0]['style']) =>
+    render(style ? h(IconStyleProvider, { style }, h(Icon, props)) : h(Icon, props)).find((t) => t.name === 'svg')!;
+
+  it('is hidden from assistive tech without a title, and an image with one', () => {
+    const decorative = icon({ name: 'home-smile' });
+    expect(decorative.attrs['aria-hidden']).toBe('true');
+    expect(decorative.attrs.role).toBeUndefined();
+
+    const named = icon({ name: 'home-smile', title: 'Главная' });
+    expect(named.attrs.role).toBe('img');
+    expect(named.attrs['aria-label']).toBe('Главная');
+    expect(named.attrs['aria-hidden']).toBeUndefined();
+  });
+
+  it('sizes itself with a size/base token, a pixel number, or the button it sits in', () => {
+    expect(styleOf(icon({ name: 'add', size: '3xs' })).width).toBe('var(--size-3xs)');
+
+    const pixels = icon({ name: 'add', size: 18 });
+    expect(styleOf(pixels).width).toBe('18px');
+    expect(pixels.attrs.width).toBe('18');
+
+    expect(styleOf(icon({ name: 'add' })).width).toBe('var(--box-button-icon-size, var(--size-2xs))');
+  });
+
+  it('takes the Figma Style from the nearest provider unless it names its own', () => {
+    expect(icon({ name: 'add' }).attrs['data-icon-style']).toBe('linear');
+    expect(icon({ name: 'add' }, 'bold').attrs['data-icon-style']).toBe('bold');
+    expect(icon({ name: 'add', iconStyle: 'broken' }, 'bold').attrs['data-icon-style']).toBe('broken');
+  });
+
+  it('marks the geometry as pending until its style has loaded', () => {
+    expect(icon({ name: 'add' }).attrs['data-icon-pending']).toBe('true');
   });
 });
