@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Icon } from '../packages/icons/src/Icon';
 import { IconStyleProvider } from '../packages/icons/src/IconStyleProvider';
+import { BoxUIProvider } from '../packages/react/src/BoxUIProvider';
 import { Badge, Button, Card, Input, Stack, Text } from '../packages/react/src/components';
 
 type Tag = { name: string; attrs: Record<string, string>; text: string };
@@ -275,5 +276,55 @@ describe('Icon', () => {
 
   it('marks the geometry as pending until its style has loaded', () => {
     expect(icon({ name: 'add' }).attrs['data-icon-pending']).toBe('true');
+  });
+});
+
+describe('BoxUIProvider', () => {
+  it('wraps the children in a div carrying only the modes it was given', () => {
+    const tags = render(h(BoxUIProvider, { accent: 'bright', className: 'zone' }, h(Icon, { name: 'add' })));
+    const wrapper = tags[0];
+    expect(wrapper.name).toBe('div');
+    expect(wrapper.attrs).toEqual({ class: 'zone', 'data-accent': 'bright' });
+  });
+
+  it('maps every mode onto the attribute of its Figma collection', () => {
+    const [wrapper] = render(
+      h(
+        BoxUIProvider,
+        {
+          theme: 'dark',
+          accent: 'monochrome',
+          radius: 'high',
+          font: 'inter-tight',
+          device: 'mobile',
+          status: 'warning',
+          appearance: 'outline',
+          state: 'hover',
+          iconStyle: 'broken',
+        },
+        'x',
+      ),
+    );
+    expect(wrapper.attrs).toEqual({
+      'data-theme': 'dark',
+      'data-accent': 'monochrome',
+      'data-radius': 'high',
+      'data-font': 'inter-tight',
+      'data-device': 'mobile',
+      'data-status': 'warning',
+      'data-appearance': 'outline',
+      'data-state': 'hover',
+      'data-icon-style': 'broken',
+    });
+  });
+
+  it('hands the icon style to the icons inside', () => {
+    const tags = render(h(BoxUIProvider, { iconStyle: 'bold-duotone' }, h(Icon, { name: 'add' })));
+    expect(tags.find((t) => t.name === 'svg')!.attrs['data-icon-style']).toBe('bold-duotone');
+  });
+
+  it('renders no wrapper with target="root" — the attributes go on <html> in an effect', () => {
+    const tags = render(h(BoxUIProvider, { target: 'root', theme: 'dark' }, h('main', null, 'x')));
+    expect(tags[0].name).toBe('main');
   });
 });
