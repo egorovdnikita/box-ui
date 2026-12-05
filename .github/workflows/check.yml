@@ -26,3 +26,6 @@ jobs:
       # `prepare` builds the tokens, icons and llms.txt on install.
       - run: npm ci
       - run: npm run check
+      # What the packages ship: a known vulnerability in a runtime dependency
+      # fails the build. Dev tooling is left to Dependabot.
+      - run: npm audit --omit=dev --audit-level=moderate
