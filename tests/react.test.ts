@@ -1,7 +1,7 @@
 import { createElement as h, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { Badge, Button, Input } from '../packages/react/src/components';
+import { Badge, Button, Input, Text } from '../packages/react/src/components';
 
 type Tag = { name: string; attrs: Record<string, string>; text: string };
 
@@ -12,7 +12,7 @@ type Tag = { name: string; attrs: Record<string, string>; text: string };
 function render(element: ReactElement): Tag[] {
   const html = renderToStaticMarkup(element);
   const tags: Tag[] = [];
-  for (const m of html.matchAll(/<([a-z]+)((?:\s+[a-z-]+(?:="[^"]*")?)*)\s*\/?>([^<]*)/g)) {
+  for (const m of html.matchAll(/<([a-z][a-z0-9]*)((?:\s+[a-z-]+(?:="[^"]*")?)*)\s*\/?>([^<]*)/g)) {
     const attrs: Record<string, string> = {};
     for (const a of m[2].matchAll(/([a-z-]+)(?:="([^"]*)")?/g)) attrs[a[1]] = decode(a[2] ?? '');
     tags.push({ name: m[1], attrs, text: decode(m[3]) });
@@ -137,5 +137,49 @@ describe('Badge', () => {
     );
     expect(badge({ family: 'status', status: 'negative' }).attrs['data-status']).toBe('negative');
     expect(badge({ family: 'neutral', status: 'negative' }).attrs['data-status']).toBeUndefined();
+  });
+});
+
+describe('Text', () => {
+  const text = (props: Parameters<typeof Text>[0]) => render(h(Text, props, 'Оплата'))[0];
+
+  it('picks a semantic tag for each step of the type ramp', () => {
+    const expected: Record<string, string> = {
+      'display-l': 'h1',
+      'display-m': 'h1',
+      'display-s': 'h1',
+      h1: 'h1',
+      h2: 'h2',
+      h3: 'h3',
+      h4: 'h4',
+      h5: 'h5',
+      'body-l': 'p',
+      'body-m': 'p',
+      'caption-l': 'span',
+      'caption-m': 'span',
+    };
+    for (const [variant, tag] of Object.entries(expected)) {
+      const { name, attrs } = text({ variant: variant as never });
+      expect(name, variant).toBe(tag);
+      expect(attrs.class.split(' ')).toEqual(['box-text', `box-text--${variant}`]);
+    }
+  });
+
+  it('lets `as` override the tag without changing the style', () => {
+    const { name, attrs } = text({ variant: 'h2', as: 'div' });
+    expect(name).toBe('div');
+    expect(attrs.class).toContain('box-text--h2');
+  });
+
+  it('adds a tone class, except for the default primary', () => {
+    expect(text({ tone: 'secondary' }).attrs.class).toContain('box-text--secondary');
+    expect(text({ tone: 'primary' }).attrs.class.split(' ')).toEqual(['box-text', 'box-text--body-m']);
+  });
+
+  it('turns a status tone into data-status on the element', () => {
+    const { attrs } = text({ tone: 'warning' });
+    expect(attrs.class).toContain('box-text--status');
+    expect(attrs['data-status']).toBe('warning');
+    expect(text({ tone: 'accent' }).attrs['data-status']).toBeUndefined();
   });
 });
