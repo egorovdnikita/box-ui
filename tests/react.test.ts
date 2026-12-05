@@ -1,7 +1,7 @@
 import { createElement as h, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { Input } from '../packages/react/src/components';
+import { Button, Input } from '../packages/react/src/components';
 
 type Tag = { name: string; attrs: Record<string, string>; text: string };
 
@@ -70,5 +70,50 @@ describe('Input', () => {
   it('renders no aria-describedby without a message', () => {
     const [input] = render(h(Input, { label: 'Email' })).filter((t) => t.name === 'input');
     expect(input.attrs['aria-describedby']).toBeUndefined();
+  });
+});
+
+describe('Button', () => {
+  const button = (props: Parameters<typeof Button>[0] = {}) =>
+    render(h(Button, props, props.children ?? 'Купить')).find((t) => t.name === 'button')!;
+
+  it('defaults to a Priority · Solid · M button that does not submit a form', () => {
+    const { attrs } = button();
+    expect(attrs.type).toBe('button');
+    expect(attrs.class.split(' ')).toEqual(['box-button', 'box-control--accent', 'box-button--m']);
+    expect(attrs['data-box-control']).toBe('');
+    expect(attrs['data-appearance']).toBe('solid');
+    expect(attrs['data-state']).toBe('default');
+  });
+
+  it('maps every prop onto the Figma variant and mode it stands for', () => {
+    const { attrs } = button({ family: 'static', appearance: 'outline', state: 'hover', size: 'xxl' });
+    expect(attrs.class).toContain('box-control--static');
+    expect(attrs.class).toContain('box-button--xxl');
+    expect(attrs['data-appearance']).toBe('outline');
+    expect(attrs['data-state']).toBe('hover');
+  });
+
+  it('sets data-status only on the Status type', () => {
+    expect(button({ family: 'status', status: 'warning' }).attrs['data-status']).toBe('warning');
+    expect(button({ family: 'accent', status: 'warning' }).attrs['data-status']).toBeUndefined();
+  });
+
+  it('drops the label but keeps the icon and the accessible name when icon-only', () => {
+    const tags = render(
+      h(Button, { iconOnly: true, 'aria-label': 'Добавить', startIcon: h('svg', { 'data-icon': 'add' }) }, 'Добавить'),
+    );
+    const root = tags.find((t) => t.name === 'button')!;
+    expect(root.attrs.class).toContain('box-button--icon-only');
+    expect(root.attrs['aria-label']).toBe('Добавить');
+    expect(root.text).toBe('');
+    expect(tags.some((t) => t.name === 'svg' && t.attrs['data-icon'] === 'add')).toBe(true);
+  });
+
+  it('passes native attributes through, and an explicit type wins', () => {
+    const { attrs } = button({ type: 'submit', disabled: true, className: 'own' });
+    expect(attrs.type).toBe('submit');
+    expect('disabled' in attrs).toBe(true);
+    expect(attrs.class.endsWith(' own')).toBe(true);
   });
 });
