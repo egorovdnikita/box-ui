@@ -119,7 +119,7 @@ export function FamilyIcon({
     return (
       <span
         className={className}
-        title={`${entry.name} — no bundled artwork`}
+        title={`${entry.name} — нет графики`}
         style={{
           ...frame,
           background: 'var(--interaction-neutral-grayscale-soft-fill-default)',
