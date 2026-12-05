@@ -1,0 +1,42 @@
+# Dependabot: weekly npm updates and monthly GitHub Actions updates, grouped so a
+# week brings a handful of pull requests rather than one per package. CI (`Check`)
+# runs on each, so an update that breaks the token or icon build shows up red.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      storybook:
+        patterns:
+          - storybook
+          - '@storybook/*'
+      # The icon sources: an update can rename or drop an icon, which the icon
+      # build refuses — review these on their own.
+      icon-sources:
+        patterns:
+          - '@iconify-json/*'
+          - flag-icons
+          - simple-icons
+          - '@web3icons/*'
+      tooling:
+        patterns:
+          - '*'
+        exclude-patterns:
+          - storybook
+          - '@storybook/*'
+          - '@iconify-json/*'
+          - flag-icons
+          - simple-icons
+          - '@web3icons/*'
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
