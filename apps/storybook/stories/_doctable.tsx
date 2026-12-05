@@ -735,7 +735,10 @@ export function DocTable({
 
   return (
     <div className="sb-doc__scroller" ref={scroller}>
-      <div className="sb-doc" ref={table} style={{ gridTemplateColumns: columns }} role="table">
+      {/* No role="table": this is a flat CSS grid of cells with no rows, and a
+          table role without rows (and with buttons as direct children) is
+          invalid ARIA — worse for a screen reader than plain content. */}
+      <div className="sb-doc" ref={table} style={{ gridTemplateColumns: columns }}>
         <Sizer collectionId={collectionId} modes={modes} />
         <div className="sb-doc__head sb-doc__head--name">Name</div>
         {modes.map((m) => (
