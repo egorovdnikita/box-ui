@@ -1,6 +1,8 @@
 import { createElement as h, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { FamilyIcon } from '../packages/icons/src/FamilyIcon';
+import type { FamilyIconEntry } from '../packages/icons/src/families';
 import { Icon } from '../packages/icons/src/Icon';
 import { IconStyleProvider } from '../packages/icons/src/IconStyleProvider';
 import { BoxUIProvider } from '../packages/react/src/BoxUIProvider';
@@ -326,5 +328,66 @@ describe('BoxUIProvider', () => {
   it('renders no wrapper with target="root" — the attributes go on <html> in an effect', () => {
     const tags = render(h(BoxUIProvider, { target: 'root', theme: 'dark' }, h('main', null, 'x')));
     expect(tags[0].name).toBe('main');
+  });
+});
+
+describe('FamilyIcon', () => {
+  const art = (tag: string) => ({ viewBox: '0 0 24 24', body: `<path data-variant="${tag}"/>` });
+  const figmaFlag: FamilyIconEntry = {
+    slug: 'albania',
+    name: 'Albania',
+    code: 'al',
+    source: 'figma',
+    variants: { natural: art('natural'), rounded: art('rounded'), circle: art('circle') },
+    viewBox: '0 0 24 24',
+    body: null,
+  };
+  const figmaBrand: FamilyIconEntry = {
+    slug: 'figma',
+    name: 'Figma',
+    source: 'figma',
+    variants: {
+      original: art('original'),
+      solid: art('solid'),
+      'original-circle': art('original-circle'),
+      'solid-circle': art('solid-circle'),
+    },
+    body: null,
+  };
+  const drawn = (props: Parameters<typeof FamilyIcon>[0]) =>
+    renderToStaticMarkup(h(FamilyIcon, props)).match(/data-variant="([a-z-]+)"/)?.[1];
+
+  it('shows the Figma variant for the flag shape asked for', () => {
+    expect(drawn({ entry: figmaFlag })).toBe('natural');
+    expect(drawn({ entry: figmaFlag, shape: 'rounded' })).toBe('rounded');
+    expect(drawn({ entry: figmaFlag, shape: 'circle' })).toBe('circle');
+  });
+
+  it('keys brand variants by tone, with a -circle twin', () => {
+    expect(drawn({ entry: figmaBrand })).toBe('original');
+    expect(drawn({ entry: figmaBrand, tone: 'solid' })).toBe('solid');
+    expect(drawn({ entry: figmaBrand, tone: 'solid', shape: 'circle' })).toBe('solid-circle');
+  });
+
+  it('names itself for assistive tech and sizes by token', () => {
+    const tags = render(h(FamilyIcon, { entry: figmaFlag, size: 'l' }));
+    const svg = tags.find((t) => t.name === 'svg')!;
+    expect(svg.attrs.role).toBe('img');
+    expect(svg.attrs['aria-label']).toBe('Albania');
+    expect(styleOf(tags[0]).width).toBe('var(--size-l)');
+  });
+
+  it('falls back to a monogram tile, with a Russian tooltip, when there is no artwork', () => {
+    const coin: FamilyIconEntry = { slug: 'x', name: 'Example Coin', ticker: 'exc', body: null };
+    const [tile] = render(h(FamilyIcon, { entry: coin }));
+    expect(tile.text).toBe('EXC');
+    expect(tile.attrs.title).toBe('Example Coin — нет графики');
+    expect(render(h(FamilyIcon, { entry: { slug: 'y', name: 'Two Words', body: null } }))[0].text).toBe('TW');
+  });
+
+  it('keeps a fallback flag 4:3 inside the square, except as a circle', () => {
+    const flag: FamilyIconEntry = { slug: 'z', name: 'Z', code: 'zz', body: '<rect/>', viewBox: '0 0 4 3' };
+    expect(styleOf(render(h(FamilyIcon, { entry: flag, size: 'm' }))[0]).height).toBe('calc(var(--size-m) * 3 / 4)');
+    expect(styleOf(render(h(FamilyIcon, { entry: flag, size: 'm', shape: 'circle' }))[0]).height).toBe('var(--size-m)');
   });
 });
