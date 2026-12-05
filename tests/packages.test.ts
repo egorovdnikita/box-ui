@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -7,8 +7,9 @@ const packages = readdirSync(join(root, 'packages')).filter((name) =>
   statSync(join(root, 'packages', name, 'package.json'), { throwIfNoEntry: false }),
 );
 
+// A package without src/ (tokens is generated into dist/) imports nothing to check.
 const sources = (dir: string): string[] =>
-  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+  (existsSync(dir) ? readdirSync(dir, { withFileTypes: true }) : []).flatMap((entry) => {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) return entry.name === 'data' ? [] : sources(path);
     return /\.(ts|tsx|css)$/.test(entry.name) ? [path] : [];
