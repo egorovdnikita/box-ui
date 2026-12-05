@@ -88,6 +88,31 @@ describe('generated CSS', () => {
     expect(controls).toContain('--status-fill-solid: var(--status-color-solid-low);');
   });
 
+  it('re-declares the upper-layer hops on an element that sets only a Brand mode', () => {
+    // <BoxUIProvider accent="bright"> renders <div data-accent="bright">. The
+    // Theme and Responsive hops into Brand are declared where data-theme /
+    // data-device sit, so without these blocks such a div changed nothing.
+    const theme = css('theme.css');
+    const ruleFor = (selector: string) => {
+      const start = theme.indexOf(`${selector} {`);
+      expect(start, `${selector} is missing`).toBeGreaterThan(-1);
+      return theme.slice(start, theme.indexOf('}', start));
+    };
+    const cases: [string, string][] = [
+      ['[data-theme="light"] [data-accent]:not([data-theme])', '--accent-fill-solid:'],
+      ['[data-theme="dark"] [data-accent]:not([data-theme])', '--accent-fill-solid:'],
+      ['[data-device="desktop"] [data-radius]:not([data-device])', '--rounding-m:'],
+      ['[data-device="mobile"] [data-radius]:not([data-device])', '--rounding-m:'],
+      ['[data-device="desktop"] [data-font]:not([data-device])', '--font-family-heading:'],
+      ['[data-device="mobile"] [data-font]:not([data-device])', '--font-family-heading:'],
+    ];
+    for (const [selector, property] of cases) expect(ruleFor(selector)).toContain(property);
+    // The default modes also apply when no ancestor names one.
+    expect(theme).toContain(':where(:root) [data-accent]:not([data-theme])');
+    expect(theme).toContain(':where(:root) [data-radius]:not([data-device])');
+    expect(theme).toContain(':where(:root) [data-font]:not([data-device])');
+  });
+
   it('drives control states from pseudo-classes as well as the attribute', () => {
     // CSS cannot set an attribute on hover, so the State collection would be
     // unreachable without this bridge.

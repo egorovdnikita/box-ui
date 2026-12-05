@@ -225,6 +225,65 @@ for (const id of ORDER) {
   }
 }
 
+/*
+ * A Brand mode set on its own somewhere in the tree — `<div data-accent="bright">`,
+ * which is what `<BoxUIProvider accent="bright">` renders — changed nothing: the
+ * Theme and Responsive variables that read Brand are declared on the element that
+ * carries `data-theme` / `data-device` (usually <html>), and a custom property is
+ * substituted where it is declared. Their children inherit the already-resolved
+ * Deep colour, Low radius, Inter font.
+ *
+ * So, as for Status on controls, the upper-layer variables that reach a Brand
+ * collection are re-declared, per upper mode, on every element that sets that
+ * Brand attribute without setting the upper one itself (an element that sets both
+ * is covered by the blocks above). The sets are transitive closures over the alias
+ * graph, not hand-written lists.
+ *
+ * Limit, shared with the Status re-declaration: with opposite upper modes nested
+ * (light inside dark inside light) the rule emitted last wins, because CSS has no
+ * notion of the nearest ancestor.
+ */
+{
+  const lowers = ['brand-color', 'brand-rounding', 'brand-type', 'brand-icon'];
+  const uppers = ['sys-theme', 'sys-responsive'];
+  for (const lowerId of lowers) {
+    const lowerAttr = LAYERS[lowerId].switch.attr;
+    for (const upperId of uppers) {
+      const upper = byId[upperId];
+      const upperAttr = LAYERS[upperId].switch.attr;
+      const reaches = new Set();
+      for (let grew = true; grew;) {
+        grew = false;
+        for (const [path, v] of Object.entries(upper.variables)) {
+          if (reaches.has(path)) continue;
+          const hit = Object.values(v.values).some((value) =>
+            [...aliasesIn(value)].some(
+              (a) => a.collection === lowerId || (a.collection === upperId && reaches.has(a.ref)),
+            ),
+          );
+          if (hit) {
+            reaches.add(path);
+            grew = true;
+          }
+        }
+      }
+      if (!reaches.size) continue;
+
+      const paths = [...reaches].sort();
+      themeCss.push(
+        `/* ${paths.length} переменных «${upper.figmaName}», ведущих в «${byId[lowerId].figmaName}» —\n * переобъявлены на элементе с собственным [${lowerAttr}]. */\n`,
+      );
+      const own = `[${lowerAttr}]:not([${upperAttr}])`;
+      for (const mode of upper.modes) {
+        const lines = paths.map((path) => declaration(upperId, path, upper.variables[path].values[mode]));
+        const selectors = [`[${upperAttr}="${modeSlug(mode)}"] ${own}`];
+        if (mode === LAYERS[upperId].switch.default) selectors.unshift(`:where(:root) ${own}`);
+        themeCss.push(block(selectors, lines));
+      }
+    }
+  }
+}
+
 // --- controls.css: the State collection, driven by CSS instead of attributes -
 
 const stateCss = [
