@@ -16,8 +16,10 @@ export interface ModeControl {
   /** The attribute it is set with, or how it is applied. */
   attribute: string;
   /**
-   * `main` drives every page; `controls` only reaches a control's own tokens
-   * and is otherwise invisible on these pages.
+   * `main` drives every page and is switched in the "Моды" panel. `controls`
+   * only reaches a control's own tokens: the panel leaves it out, the global
+   * stays at its default for the token tables, and each component story
+   * switches these modes in its own Controls.
    */
   group: 'main' | 'controls';
   items: { value: string; title: string }[];

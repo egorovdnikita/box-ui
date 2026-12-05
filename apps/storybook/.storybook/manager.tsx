@@ -130,11 +130,12 @@ function ModesPanel({
   globals: Record<string, string>;
   update: (patch: Record<string, string>) => void;
 }) {
-  const changed = MODE_CONTROLS.some((c) => (globals[c.id] ?? INITIAL_MODES[c.id]) !== INITIAL_MODES[c.id]);
-  const groups: [ModeControl['group'], string][] = [
-    ['main', 'Страницы'],
-    ['controls', 'Контролы'],
-  ];
+  // Status, Appearance and State belong to a control, not to the page: they are
+  // switched in each component story's own Controls, so the panel leaves them out.
+  const changed = MODE_CONTROLS.some(
+    (c) => c.group === 'main' && (globals[c.id] ?? INITIAL_MODES[c.id]) !== INITIAL_MODES[c.id],
+  );
+  const groups: [ModeControl['group'], string][] = [['main', 'Страницы']];
   return (
     <Panel>
       {groups.map(([group, title]) => (

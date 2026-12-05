@@ -1,57 +1,142 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useGlobals } from 'storybook/preview-api';
 import { Icon } from '@box-ui/icons';
-import { Button, type ButtonSize, type ControlAppearance, type ControlState, type StatusTone } from '@box-ui/react';
+import {
+  Button,
+  type ButtonSize,
+  type ControlAppearance,
+  type ControlFamily,
+  type ControlState,
+  type StatusTone,
+} from '@box-ui/react';
 import { Page } from '../_ui';
 
-const meta: Meta = { id: 'components-button', title: 'Компоненты/Button' };
+/**
+ * One button, switched the way the Figma component is: its variant properties
+ * (Type, Size, Only ❖) and the token modes it reads (Status, Appearance,
+ * State) are all args of this story, not page-wide modes.
+ */
+interface ButtonArgs {
+  type: ControlFamily;
+  size: ButtonSize;
+  onlyIcon: boolean;
+  label: string;
+  status: StatusTone;
+  appearance: ControlAppearance;
+  state: ControlState;
+}
+
+const VARIANTS = 'Варианты компонента';
+const MODES = 'Моды токенов';
+
+const meta: Meta<ButtonArgs> = {
+  id: 'components-button',
+  title: 'Компоненты/Button',
+  parameters: {
+    controls: { disable: false, sort: 'none', expanded: false },
+    options: { showPanel: true, selectedPanel: 'storybook/controls/panel' },
+  },
+  args: {
+    type: 'accent',
+    size: 'm',
+    onlyIcon: false,
+    label: 'Button',
+    status: 'positive',
+    appearance: 'solid',
+    state: 'default',
+  },
+  argTypes: {
+    type: {
+      name: 'Type',
+      description: 'Свойство варианта в Figma.',
+      control: {
+        type: 'inline-radio',
+        labels: { accent: 'Priority', status: 'Status', static: 'Static', neutral: 'Neutral' },
+      },
+      options: ['accent', 'status', 'static', 'neutral'],
+      table: { category: VARIANTS },
+    },
+    size: {
+      name: 'Size',
+      description: 'Свойство варианта в Figma.',
+      control: {
+        type: 'inline-radio',
+        labels: {
+          xxs: 'XXS (32)',
+          xs: 'XS (36)',
+          s: 'S (40)',
+          m: 'M (44)',
+          l: 'L (48)',
+          xl: 'XL (56)',
+          xxl: 'XXL (64)',
+        },
+      },
+      options: ['xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl'],
+      table: { category: VARIANTS },
+    },
+    onlyIcon: {
+      name: 'Only ❖',
+      description: 'Свойство варианта в Figma: только иконка.',
+      control: 'boolean',
+      table: { category: VARIANTS },
+    },
+    label: {
+      name: 'Label',
+      description: 'Текст кнопки; при Only ❖ — её доступное имя (aria-label).',
+      control: 'text',
+      table: { category: VARIANTS },
+    },
+    status: {
+      name: 'Status',
+      description: 'Мода коллекции ❖ Status, для Type = Status.',
+      control: {
+        type: 'inline-radio',
+        labels: { positive: 'Positive', warning: 'Warning', negative: 'Negative', information: 'Information' },
+      },
+      options: ['positive', 'warning', 'negative', 'information'],
+      if: { arg: 'type', eq: 'status' },
+      table: { category: MODES },
+    },
+    appearance: {
+      name: 'Appearance',
+      description: 'Мода коллекции ❖ Appearance.',
+      control: { type: 'inline-radio', labels: { solid: 'Solid', soft: 'Soft', outline: 'Outline' } },
+      options: ['solid', 'soft', 'outline'],
+      table: { category: MODES },
+    },
+    state: {
+      name: 'State',
+      description: 'Мода коллекции ❖ State.',
+      control: {
+        type: 'inline-radio',
+        labels: { default: 'Default', hover: 'Hover', active: 'Active', disabled: 'Disabled' },
+      },
+      options: ['default', 'hover', 'active', 'disabled'],
+      table: { category: MODES },
+    },
+  },
+};
 export default meta;
 
-const sizes: ButtonSize[] = ['xxl', 'xl', 'l', 'm', 's', 'xs', 'xxs'];
-const types = { accent: 'Priority', status: 'Status', static: 'Static', neutral: 'Neutral' } as const;
-
-export const Variants: StoryObj = {
-  name: 'Варианты',
-  render: function Render() {
-    const [globals] = useGlobals();
-    const modes = {
-      appearance: globals.appearance as ControlAppearance,
-      state: globals.state as ControlState,
-      status: globals.status as StatusTone,
-      disabled: globals.state === 'disabled',
-    };
-    return (
-      <Page title="Button">
-        {Object.entries(types).map(([key, title]) => {
-          const family = key as keyof typeof types;
-          return (
-            <section key={family}>
-              <h2>{title}</h2>
-              <div style={{ display: 'flex', gap: 'var(--spacing-m)', flexWrap: 'wrap' }}>
-                {sizes.map((size) => (
-                  <div
-                    key={size}
-                    style={{ display: 'grid', justifyItems: 'center', alignContent: 'start', gap: 'var(--spacing-xs)' }}
-                  >
-                    <span>{size.toUpperCase()}</span>
-                    <Button {...modes} family={family} size={size}>
-                      Button
-                    </Button>
-                    <Button
-                      {...modes}
-                      family={family}
-                      size={size}
-                      iconOnly
-                      aria-label={`Иконка · ${title} · ${size}`}
-                      startIcon={<Icon name="default" />}
-                    />
-                  </div>
-                ))}
-              </div>
-            </section>
-          );
-        })}
-      </Page>
-    );
-  },
+export const Variants: StoryObj<ButtonArgs> = {
+  name: 'Button',
+  render: ({ type, size, onlyIcon, label, status, appearance, state }) => (
+    <Page title="Button">
+      {/* Hug, as in Figma: Page lays its children out on a stretching grid. */}
+      <div style={{ display: 'flex' }}>
+        <Button
+          family={type}
+          size={size}
+          status={status}
+          appearance={appearance}
+          state={state}
+          disabled={state === 'disabled'}
+          iconOnly={onlyIcon}
+          aria-label={onlyIcon ? label : undefined}
+          startIcon={onlyIcon ? <Icon name="default" /> : undefined}
+        >
+          {label}
+        </Button>
+      </div>
+    </Page>
+  ),
 };
