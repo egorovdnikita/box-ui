@@ -4,9 +4,10 @@ import { themes } from 'storybook/theming';
 
 /**
  * The sidebar carries the box-ui logo from Foundation – Core (⌘ Overview, the
- * Badge frame) instead of a text title — the name is already in the logo — and
- * links to the source. The logo is white in Figma; the light Storybook theme
- * gets the same artwork in its text colour (public/logo-light.svg).
+ * Badge frame, 182×44, drawn at 32 px high) instead of a text title — the name
+ * is already in the logo — and links to the source. The wordmark is white in
+ * Figma; the light Storybook theme gets it in its text colour
+ * (public/logo-light.svg). The gradient mark is the same in both.
  *
  * The manager follows `prefers-color-scheme` on its own; passing a theme would
  * pin it, so only the branding fields are set, spread onto whichever theme the
