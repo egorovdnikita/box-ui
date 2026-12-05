@@ -4,7 +4,7 @@ import { themes } from 'storybook/theming';
 
 /**
  * The sidebar carries the box-ui logo from Foundation – Core (⌘ Overview, the
- * Badge frame, 182×44, drawn at 32 px high) instead of a text title — the name
+ * Badge frame, 116×32) instead of a text title — the name
  * is already in the logo — and links to the source. The wordmark is white in
  * Figma; the light Storybook theme gets it in its text colour
  * (public/logo-light.svg). The gradient mark is the same in both.
