@@ -32,6 +32,8 @@ const MODES = 'Моды токенов';
 const meta: Meta<ButtonArgs> = {
   id: 'components-button',
   title: 'Компоненты/Button',
+  // Opens the addon panel (manager.tsx); token and icon pages keep it closed.
+  tags: ['component'],
   parameters: {
     // Doc pages hide the addon panel; a component story opens it with every tab
     // that has something to say: Controls, Actions, Interactions, Accessibility,

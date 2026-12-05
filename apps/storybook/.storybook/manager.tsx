@@ -1,3 +1,4 @@
+import { STORY_CHANGED } from 'storybook/internal/core-events';
 import { addons } from 'storybook/manager-api';
 import { themes } from 'storybook/theming';
 
@@ -24,4 +25,17 @@ addons.setConfig({
   sidebar: {
     showRoots: true,
   },
+});
+
+/*
+ * The addon panel follows the story: open on a component story (tag
+ * `component`), closed on token and icon pages, which are documentation. The
+ * story's own `options.showPanel` only takes effect on the first load, so
+ * arriving at a component from a token page used to leave the panel shut.
+ */
+addons.register('box-ui/panel', (api) => {
+  api.on(STORY_CHANGED, () => {
+    const isComponent = api.getCurrentStoryData()?.tags?.includes('component') ?? false;
+    api.togglePanel(isComponent);
+  });
 });
