@@ -173,22 +173,19 @@ def capture(folder, storybook):
             f.locator(".sb-doc__chip:visible").first.wait_for(state="visible")
             page.wait_for_timeout(1200)
 
-            modes = sb.locator('button:has-text("Моды")').first
+            # Моды — штатные выпадающие списки тулбара Storybook, по одному на коллекцию.
+            theme = sb.locator('button[aria-label^="Коллекция Figma «System · Theme»"]').first
+            icons = sb.locator('button[aria-label^="Коллекция Figma «Brand · Icon»"]').first
+            option = lambda text: sb.locator('[role="option"]', has_text=text).first
             rec = Recorder(page, folder)
             # Камера: «wide» — весь холст, иначе прямоугольник окна (left, top, ширина) в CSS px, 16:9.
             WIDE, MODES, TABLE = "wide", (0, 0, 1040), (0, 0, 1200)
 
             rec.beat(view=WIDE, hold=2.2, note="System · Theme, тёмная тема")
-            rec.beat(click=modes, view=MODES, pre=.85, hold=1.1, note="Открыть «Моды»")
-            rec.beat(click=sb.locator('[aria-label="Тема"] button:has-text("Light")'), hold=1.3, note="Тема → Light")
-            rec.beat(click=sb.locator('[aria-label="Иконки"] button:has-text("Linear")'), hold=1.0,
-                     note="Иконки → Linear")
-            # Повторный клик по «Моды» попадает в подложку поповера и закрывает его.
-            x, y, _ = rec.center(modes)
-            page.mouse.click(x, y)
-            shot = rec.snap()
-            rec.beats.append({"shot": shot, "click": (x, y), "rect": None, "view": WIDE, "pre": .35,
-                              "hold": 1.3, "note": "Закрыть «Моды»"})
+            rec.beat(click=theme, view=MODES, pre=.85, hold=.9, note="Открыть «Тема»")
+            rec.beat(click=option("Light"), hold=1.3, note="Тема → Light")
+            rec.beat(click=icons, hold=.9, note="Открыть «Иконки»")
+            rec.beat(click=option("Linear"), view=WIDE, pre=.35, hold=1.3, note="Иконки → Linear")
 
             chip = f.locator(".sb-doc__chip", has_text="color/neutral/100").first
             rec.beat(click=chip, view=TABLE, pre=.9, hold=1.6, settle=900,
@@ -217,13 +214,10 @@ def capture(folder, storybook):
                      hold=.9, note="Закрыть инспектор")
             rec.beat(click=f.locator('button:has-text("Сбросить")'), hold=1.1, note="Сбросить фильтры")
 
-            rec.beat(click=modes, view=MODES, pre=.8, hold=.9, note="Открыть «Моды»")
-            rec.beat(click=sb.locator('button:has-text("Сбросить")'), hold=1.1, note="Сбросить моды")
-            x, y, _ = rec.center(modes)
-            page.mouse.click(x, y)
-            shot = rec.snap()
-            rec.beats.append({"shot": shot, "click": (x, y), "rect": None, "view": WIDE, "pre": .35,
-                              "hold": .8, "note": "Закрыть «Моды»"})
+            rec.beat(click=theme, view=MODES, pre=.8, hold=.8, note="Открыть «Тема»")
+            rec.beat(click=option("Dark"), hold=1.0, note="Тема → Dark")
+            rec.beat(click=icons, hold=.8, note="Открыть «Иконки»")
+            rec.beat(click=option("Bold"), view=WIDE, pre=.35, hold=.8, note="Иконки → Bold")
             rec.beat(click=sb.locator('[data-item-id="tokens-system--themes"]').first,
                      pre=.5, hold=1.0, settle=1400, note="Назад к System · Theme")
             browser.close()
