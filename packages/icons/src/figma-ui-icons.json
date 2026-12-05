@@ -75,8 +75,7 @@
         "Alt Arrow Down",
         {
           "name": "Default",
-          "solar": null,
-          "file": "default"
+          "solar": null
         }
       ]
     },
