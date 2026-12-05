@@ -4,12 +4,10 @@ const config: StorybookConfig = {
   stories: ['../stories/**/*.stories.@(ts|tsx)'],
   // llms.txt is served from the site root, the way vkui.io publishes theirs.
   staticDirs: ['../public'],
-  addons: ['@storybook/addon-docs'],
-  // Tools for building stories, not for reading docs: they cluttered the toolbar.
+  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-designs'],
+  // Backgrounds would fight the Тема mode, which already repaints the page.
   features: {
     backgrounds: false,
-    measure: false,
-    outline: false,
   },
   framework: {
     name: '@storybook/react-vite',

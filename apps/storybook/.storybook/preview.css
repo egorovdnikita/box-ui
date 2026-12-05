@@ -10,14 +10,30 @@ body,
   height: 100%;
 }
 
+/* layout: 'centered' — Storybook centres #storybook-root in the body, which only
+ * works while the root hugs its story instead of filling the page. */
+.sb-main-centered #storybook-root,
+.sb-main-centered .sb-surface {
+  height: auto;
+  min-height: 0;
+}
+
 html {
   /* Warnings: the light amber reads on a dark page only (2.3:1 on white), so
    * the light theme gets a darker one — 5.9:1 vs 6.9:1 in the dark. */
   --sb-warning: light-dark(#8a5a00, #e69d00);
   background: var(--sb-content-bg);
   scroll-behavior: smooth;
-  /* Room for the scrollbar even on a short page, so filtering never shifts the columns. */
-  scrollbar-gutter: stable;
+  /* Room for the scrollbar even on a short page, so filtering never shifts the
+   * columns. An always-on scrollbar rather than `scrollbar-gutter: stable`: a
+   * reserved gutter with no scrollbar in it paints nothing, and the iframe's
+   * white background showed through it as a strip down the right edge. */
+  overflow-y: scroll;
+}
+
+/* A centred component story has nothing to scroll. */
+html:has(> body.sb-main-centered) {
+  overflow-y: auto;
 }
 
 body {
@@ -35,15 +51,17 @@ body {
  * dark and a step darker in light, with no track behind it. WebKit/Blink take
  * the pseudo-elements; Firefox, which has none, the standard properties.
  */
+/* The gutter is the track: left transparent, it showed the iframe's own white
+ * background as a strip down the right edge, so it takes the canvas colour. */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
-  background: transparent;
+  background: var(--sb-content-bg);
 }
 
 ::-webkit-scrollbar-track,
 ::-webkit-scrollbar-corner {
-  background: transparent;
+  background: var(--sb-content-bg);
 }
 
 ::-webkit-scrollbar-thumb {

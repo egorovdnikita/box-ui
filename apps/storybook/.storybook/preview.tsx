@@ -54,12 +54,27 @@ document.documentElement.lang = 'ru';
 applyChrome(INITIAL_MODES.theme);
 
 /**
- * One global per switchable Figma variable collection. They have no toolbar
- * entries of their own: manager.tsx draws them together as the "Моды" panel.
+ * One global per switchable Figma variable collection. The page-wide ones are
+ * Storybook's standard toolbar dropdowns — an icon, the collection's name and
+ * the current mode; the control modes are switched in each component story.
  */
-const globalTypes: Preview['globalTypes'] = Object.fromEntries(
-  MODE_CONTROLS.map((control) => [control.id, { description: `Коллекция Figma «${control.collection}»` }]),
-);
+const globalTypes = Object.fromEntries(
+  MODE_CONTROLS.map((control) => [
+    control.id,
+    {
+      name: control.label,
+      description: `Коллекция Figma «${control.collection}»`,
+      ...(control.group === 'main' && {
+        toolbar: {
+          title: control.label,
+          icon: control.icon,
+          items: control.items,
+          dynamicTitle: true,
+        },
+      }),
+    },
+  ]),
+) as Preview['globalTypes'];
 
 const withBoxUiModes: Decorator = (Story, context) => {
   const { theme, accent, radius, font, device, status, appearance, state, iconStyle } = context.globals as Record<
@@ -96,8 +111,8 @@ const preview: Preview = {
   decorators: [withBoxUiModes],
   parameters: {
     layout: 'fullscreen',
-    // Every story here is a documentation page, not a component with args —
-    // the addon panel only ever said "this story has no controls".
+    // Token and icon stories are documentation pages, not components with args:
+    // the addon panel is hidden there. Component stories switch it back on.
     options: {
       showPanel: false,
       storySort: {

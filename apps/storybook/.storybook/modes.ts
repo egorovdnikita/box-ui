@@ -15,9 +15,11 @@ export interface ModeControl {
   collection: string;
   /** The attribute it is set with, or how it is applied. */
   attribute: string;
+  /** Storybook toolbar icon of the page-wide modes. */
+  icon?: string;
   /**
-   * `main` drives every page and is switched in the "Моды" panel. `controls`
-   * only reaches a control's own tokens: the panel leaves it out, the global
+   * `main` drives every page and gets its own standard toolbar dropdown.
+   * `controls` only reaches a control's own tokens: it has none, the global
    * stays at its default for the token tables, and each component story
    * switches these modes in its own Controls.
    */
@@ -30,6 +32,7 @@ const items = (...pairs: [string, string][]) => pairs.map(([value, title]) => ({
 export const MODE_CONTROLS: ModeControl[] = [
   {
     id: 'theme',
+    icon: 'mirror',
     label: 'Тема',
     collection: 'System · Theme',
     attribute: 'data-theme',
@@ -38,6 +41,7 @@ export const MODE_CONTROLS: ModeControl[] = [
   },
   {
     id: 'accent',
+    icon: 'wand',
     label: 'Акцент',
     collection: 'Brand · Color',
     attribute: 'data-accent',
@@ -46,6 +50,7 @@ export const MODE_CONTROLS: ModeControl[] = [
   },
   {
     id: 'radius',
+    icon: 'circlehollow',
     label: 'Скругление',
     collection: 'Brand · Rounding',
     attribute: 'data-radius',
@@ -54,6 +59,7 @@ export const MODE_CONTROLS: ModeControl[] = [
   },
   {
     id: 'font',
+    icon: 'paragraph',
     label: 'Гарнитура',
     collection: 'Brand · Typography',
     attribute: 'data-font',
@@ -67,6 +73,7 @@ export const MODE_CONTROLS: ModeControl[] = [
   },
   {
     id: 'device',
+    icon: 'mobile',
     label: 'Устройство',
     collection: 'System · Responsive',
     attribute: 'data-device',
@@ -75,6 +82,7 @@ export const MODE_CONTROLS: ModeControl[] = [
   },
   {
     id: 'iconStyle',
+    icon: 'star',
     label: 'Иконки',
     collection: 'Brand · Icon',
     attribute: 'IconStyleProvider',

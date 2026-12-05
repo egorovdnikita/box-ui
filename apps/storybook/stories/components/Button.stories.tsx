@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn } from 'storybook/test';
 import { Icon } from '@box-ui/icons';
 import {
   Button,
@@ -8,7 +9,6 @@ import {
   type ControlState,
   type StatusTone,
 } from '@box-ui/react';
-import { Page } from '../_ui';
 
 /**
  * One button, switched the way the Figma component is: its variant properties
@@ -23,6 +23,7 @@ interface ButtonArgs {
   status: StatusTone;
   appearance: ControlAppearance;
   state: ControlState;
+  onClick: () => void;
 }
 
 const VARIANTS = 'Варианты компонента';
@@ -32,8 +33,19 @@ const meta: Meta<ButtonArgs> = {
   id: 'components-button',
   title: 'Компоненты/Button',
   parameters: {
-    controls: { disable: false, sort: 'none', expanded: false },
+    // Doc pages hide the addon panel; a component story opens it with every tab
+    // that has something to say: Controls, Actions, Interactions, Accessibility,
+    // Design (the Figma component) and Code.
+    layout: 'centered',
     options: { showPanel: true, selectedPanel: 'storybook/controls/panel' },
+    controls: { disable: false, sort: 'none', expanded: true },
+    actions: { disable: false },
+    interactions: { disable: false },
+    docs: { codePanel: true },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=11191-46083',
+    },
   },
   args: {
     type: 'accent',
@@ -43,6 +55,7 @@ const meta: Meta<ButtonArgs> = {
     status: 'positive',
     appearance: 'solid',
     state: 'default',
+    onClick: fn(),
   },
   argTypes: {
     type: {
@@ -103,6 +116,11 @@ const meta: Meta<ButtonArgs> = {
       options: ['solid', 'soft', 'outline'],
       table: { category: MODES },
     },
+    onClick: {
+      name: 'onClick',
+      description: 'Нажатие — видно во вкладке Actions.',
+      table: { category: 'События' },
+    },
     state: {
       name: 'State',
       description: 'Мода коллекции ❖ State.',
@@ -119,24 +137,30 @@ export default meta;
 
 export const Variants: StoryObj<ButtonArgs> = {
   name: 'Button',
-  render: ({ type, size, onlyIcon, label, status, appearance, state }) => (
-    <Page title="Button">
-      {/* Hug, as in Figma: Page lays its children out on a stretching grid. */}
-      <div style={{ display: 'flex' }}>
-        <Button
-          family={type}
-          size={size}
-          status={status}
-          appearance={appearance}
-          state={state}
-          disabled={state === 'disabled'}
-          iconOnly={onlyIcon}
-          aria-label={onlyIcon ? label : undefined}
-          startIcon={onlyIcon ? <Icon name="default" /> : undefined}
-        >
-          {label}
-        </Button>
-      </div>
-    </Page>
+  render: ({ type, size, onlyIcon, label, status, appearance, state, onClick }) => (
+    <Button
+      family={type}
+      size={size}
+      status={status}
+      appearance={appearance}
+      state={state}
+      disabled={state === 'disabled'}
+      onClick={onClick}
+      iconOnly={onlyIcon}
+      aria-label={onlyIcon ? label : undefined}
+      startIcon={onlyIcon ? <Icon name="default" /> : undefined}
+    >
+      {label}
+    </Button>
   ),
+  // Shown in the Interactions tab: the button is found by its name and a click
+  // reaches onClick — or, when State is Disabled, does not.
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: args.label });
+    await userEvent.click(button);
+    if (args.state === 'disabled') await expect(args.onClick).not.toHaveBeenCalled();
+    else await expect(args.onClick).toHaveBeenCalledOnce();
+    // Leave the canvas as it opened: without this the click left a focus ring.
+    button.blur();
+  },
 };
