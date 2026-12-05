@@ -5,7 +5,7 @@
 ```bash
 npm run storybook          # дев-сервер
 npm run build:storybook    # статическая сборка в storybook-static/
-npm run deploy:storybook   # собрать и опубликовать в ветку gh-pages
+npm run deploy:storybook   # запустить публикацию в GitHub Pages (обычно она идёт сама после Check)
 ```
 
 ## Устройство

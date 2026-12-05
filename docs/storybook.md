@@ -28,22 +28,14 @@
 
 ## Публикация
 
-Опубликованный сайт лежит в ветке `gh-pages` и отдаётся по адресу
-<https://egorovdnikita.github.io/box-ui/>.
+Сайт <https://egorovdnikita.github.io/box-ui/> публикуется сам: после того как проверка
+`Check` проходит на `main`, воркфлоу [`storybook.yml`](../.github/workflows/storybook.yml)
+собирает Storybook из того же коммита и выкладывает его в GitHub Pages. Непроверенный коммит
+не публикуется.
 
 ```bash
-npm run deploy:storybook   # собрать и запушить снапшот в gh-pages
+npm run deploy:storybook   # запустить публикацию вручную (gh workflow run storybook.yml)
 ```
-
-Чтобы вместо этого деплоить автоматически на каждый пуш в `main`, положите готовый воркфлоу
-на место — после того как у git-доступа появится скоуп `workflow`:
-
-```bash
-gh auth refresh -s workflow
-mkdir -p .github/workflows && cp docs/storybook-pages-workflow.yml .github/workflows/storybook.yml
-```
-
-Затем переключите источник Pages на _GitHub Actions_ в настройках репозитория.
 
 Когда библиотеки Figma меняются, обновите дампы (тот же формат печатают MCP-сервер Figma и
 REST API) и пересоберите. Больше ничего трогать не нужно.
