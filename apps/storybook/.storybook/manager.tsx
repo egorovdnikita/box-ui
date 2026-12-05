@@ -1,10 +1,10 @@
-import { STORY_CHANGED } from 'storybook/internal/core-events';
+import { DOCS_RENDERED, STORY_RENDERED } from 'storybook/internal/core-events';
 import { addons } from 'storybook/manager-api';
 import { themes } from 'storybook/theming';
 
 /**
  * The sidebar carries the box-ui logo from Foundation – Core (⌘ Overview, the
- * Badge frame, 116×32) instead of a text title — the name
+ * Badge frame, 116×32, drawn at 28 px high) instead of a text title — the name
  * is already in the logo — and links to the source. The wordmark is white in
  * Figma; the light Storybook theme gets it in its text colour
  * (public/logo-light.svg). The gradient mark is the same in both.
@@ -31,12 +31,19 @@ addons.setConfig({
 /*
  * The addon panel follows the story: open on a component story (tag
  * `component`), closed on token and icon pages, which are documentation. The
- * story's own `options.showPanel` only takes effect on the first load, so
- * arriving at a component from a token page used to leave the panel shut.
+ * story's own `options.showPanel` loses to the layout Storybook remembers in
+ * the browser, so a panel hidden once stayed hidden — on a direct link as well
+ * as on arriving from a token page. It is set on the first render of each story
+ * (not on every re-render, so hiding it by hand still works until the next story).
  */
 addons.register('box-ui/panel', (api) => {
-  api.on(STORY_CHANGED, () => {
-    const isComponent = api.getCurrentStoryData()?.tags?.includes('component') ?? false;
-    api.togglePanel(isComponent);
-  });
+  let shown: string | undefined;
+  const follow = () => {
+    const story = api.getCurrentStoryData();
+    if (!story || story.id === shown) return;
+    shown = story.id;
+    api.togglePanel(story.tags?.includes('component') ?? false);
+  };
+  api.on(STORY_RENDERED, follow);
+  api.on(DOCS_RENDERED, follow);
 });
