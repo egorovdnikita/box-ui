@@ -13,7 +13,7 @@
 | `prim-size.txt`      | ◉ Size                |         29 | Value                                      |
 | `sys-color.txt`      | ❖ Color                   |         76 | Value                                      |
 | `sys-theme.txt`      | ❖ Theme                   |         96 | Light, Dark                                |
-| `sys-responsive.txt` | ❖ Responsive              |         73 | Desktop, Mobile                            |
+| `sys-responsive.txt` | ❖ Responsive              |         75 | Desktop, Mobile                            |
 | `sys-status.txt`     | ❖ Status                  |         11 | Positive, Warning, Negative, Information   |
 | `sys-appearance.txt` | ❖ Appearance  |         36 | Solid, Soft, Outline                       |
 | `sys-state.txt`      | ❖ State       |         16 | Default, Hover, Active, Disabled           |
