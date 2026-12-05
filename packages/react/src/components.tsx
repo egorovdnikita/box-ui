@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useId,
   type ButtonHTMLAttributes,
   type CSSProperties,
   type ElementType,
@@ -278,11 +279,17 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, hint, error, id, className, ...rest },
+  { label, hint, error, id, className, 'aria-describedby': describedBy, ...rest },
   ref,
 ) {
-  const inputId = id ?? (label ? `box-input-${label.replace(/\s+/g, '-').toLowerCase()}` : undefined);
+  // useId, not the label text: two fields labelled alike ("Email" in two forms)
+  // got the same id, and the second label focused the first field.
+  const autoId = useId();
+  const inputId = id ?? `box-input${autoId}`;
   const message = error ?? hint;
+  // The hint or error is read out with the field, not only shown under it.
+  const messageId = message ? `${inputId}-message` : undefined;
+  const describedByIds = [describedBy, messageId].filter(Boolean).join(' ') || undefined;
 
   return (
     <div className="box-field" data-status={error ? 'negative' : undefined}>
@@ -296,9 +303,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         id={inputId}
         className={cx('box-input', className)}
         aria-invalid={error ? true : undefined}
+        aria-describedby={describedByIds}
         {...rest}
       />
-      {message && <span className={cx('box-field__hint', error && 'box-field__hint--error')}>{message}</span>}
+      {message && (
+        <span id={messageId} className={cx('box-field__hint', error && 'box-field__hint--error')}>
+          {message}
+        </span>
+      )}
     </div>
   );
 });
