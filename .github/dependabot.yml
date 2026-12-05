@@ -9,6 +9,11 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    ignore:
+      # Types follow the Node the project runs on (engines >=22, CI 24), not
+      # the newest Node: @types/node 26 would offer APIs Node 22–24 lack.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       storybook:
         patterns:
