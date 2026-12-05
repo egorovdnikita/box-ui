@@ -131,6 +131,21 @@ describe('family data', () => {
       expect(meta.fromFigma, name).toBeLessThanOrEqual(meta.resolved);
     }
   });
+
+  it('carries no ARIA inside the artwork — the <svg> FamilyIcon renders names it', () => {
+    // flag-icons labels San Marino's own <path>s; aria-label on a path is
+    // invalid ARIA (axe: aria-prohibited-attr) and doubles what is read out.
+    for (const [name, data] of Object.entries({ flags: flagData, payments: paymentData, brands: brandData })) {
+      const bodies = (item: { body?: string | null; variants?: Record<string, { body: string }> | null }) => [
+        item.body ?? '',
+        ...Object.values(item.variants ?? {}).map((v) => v.body),
+      ];
+      const offenders = data.items
+        .filter((item) => bodies(item).some((body) => /\s(?:aria-[a-z-]+|role)="/.test(body)))
+        .map((item) => item.slug);
+      expect(offenders, name).toEqual([]);
+    }
+  });
 });
 
 describe('family artwork from Figma', () => {

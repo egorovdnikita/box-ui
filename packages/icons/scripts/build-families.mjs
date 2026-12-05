@@ -66,6 +66,10 @@ function unwrap(svg) {
     .replace(/^[\s\S]*?<svg[^>]*>/, '')
     .replace(/<\/svg>[\s\S]*$/, '')
     .replace(/<title>[\s\S]*?<\/title>/g, '')
+    // The accessible name lives on the <svg> FamilyIcon renders. Upstream
+    // artwork sometimes labels its own shapes (San Marino in flag-icons puts
+    // aria-label on <path>), which is invalid ARIA and doubles what is read out.
+    .replace(/\s(?:aria-[a-z-]+|role)="[^"]*"/g, '')
     .replace(/\s+/g, ' ')
     .trim();
   return { viewBox, body };
