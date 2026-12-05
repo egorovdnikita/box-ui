@@ -29,7 +29,7 @@
     "src"
   ],
   "peerDependencies": {
-    "react": ">=18"
+    "react": "^19.3.1"
   },
   "dependencies": {
     "@box-ui/icons": "0.2.0",
