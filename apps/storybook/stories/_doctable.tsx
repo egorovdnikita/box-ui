@@ -382,13 +382,14 @@ function Specimen({
         onMouseLeave={() => setAt(null)}
         onFocus={show}
         onBlur={() => setAt(null)}
-        // The accessible name starts with the visible text (WCAG 2.5.3, label in name).
-        aria-label={`Aa ${metric('font-size')} / ${metric('line-height')} — образец ${variant}`}
       >
+        {/* The name is the visible text plus a hidden tail, so it always
+            contains what is on screen (WCAG 2.5.3, label in name). */}
         <span className="sb-doc__aa">Aa</span>
         <span className="sb-doc__mono sb-doc__muted">
           {metric('font-size')} / {metric('line-height')}
         </span>
+        <span className="sb-visually-hidden"> — образец {variant}</span>
       </button>
       {at &&
         createPortal(
