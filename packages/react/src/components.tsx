@@ -237,6 +237,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     </button>
   );
 });
+Button.displayName = 'Button';
 
 // --- Badge -------------------------------------------------------------------
 
@@ -301,3 +302,4 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     </div>
   );
 });
+Input.displayName = 'Input';

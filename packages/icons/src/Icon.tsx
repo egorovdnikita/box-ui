@@ -56,3 +56,4 @@ export const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
     />
   );
 });
+Icon.displayName = 'Icon';
