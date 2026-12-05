@@ -1,7 +1,7 @@
 import { createElement as h, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { Badge, Button, Input, Stack, Text } from '../packages/react/src/components';
+import { Badge, Button, Card, Input, Stack, Text } from '../packages/react/src/components';
 
 type Tag = { name: string; attrs: Record<string, string>; text: string };
 
@@ -218,5 +218,24 @@ describe('Stack', () => {
 
   it('lets an own style override the computed one', () => {
     expect(styleOf(stack({ gap: 's', style: { gap: 0 } })).gap).toBe('0');
+  });
+});
+
+describe('Card', () => {
+  const card = (props: Parameters<typeof Card>[0] = {}) => render(h(Card, props, 'Оплата'))[0];
+
+  it('is a raised surface with the stylesheet padding by default', () => {
+    const tag = card();
+    expect(tag.attrs.class).toBe('box-card');
+    expect(tag.attrs.style).toBeUndefined();
+  });
+
+  it('adds a class for the flat and outline variants', () => {
+    expect(card({ variant: 'flat' }).attrs.class).toBe('box-card box-card--flat');
+    expect(card({ variant: 'outline' }).attrs.class).toBe('box-card box-card--outline');
+  });
+
+  it('takes padding from the spacing scale', () => {
+    expect(styleOf(card({ padding: 'l' }))).toEqual({ padding: 'var(--spacing-l)' });
   });
 });
