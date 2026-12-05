@@ -16,4 +16,7 @@ npm run check      # то же, что проверяет CI
 npm run storybook
 ```
 
+Нужен Node 22+ (`.nvmrc` — 24). Правка логики идёт вместе с тестом в `tests/`, который падает
+без неё; что и почему проверяют тесты — [`docs/development.md`](docs/development.md#проверки).
+
 Нашли расхождение с Figma или ошибку — заведите issue по шаблону.
