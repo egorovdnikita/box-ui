@@ -18,7 +18,7 @@
 
 ## Запуск
 
-Нужен Node 20+.
+Нужен Node 22+ (в CI и `.nvmrc` — 24).
 
 ```bash
 git clone https://github.com/egorovdnikita/box-ui.git
