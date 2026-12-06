@@ -271,8 +271,9 @@ describe('Icon', () => {
   });
 
   it('takes the Figma Style from the nearest provider unless it names its own', () => {
-    expect(icon({ name: 'add' }).attrs['data-icon-style']).toBe('linear');
-    expect(icon({ name: 'add' }, 'bold').attrs['data-icon-style']).toBe('bold');
+    // Without a provider: Bold, the default mode of the Figma Icon collection.
+    expect(icon({ name: 'add' }).attrs['data-icon-style']).toBe('bold');
+    expect(icon({ name: 'add' }, 'linear').attrs['data-icon-style']).toBe('linear');
     expect(icon({ name: 'add', iconStyle: 'broken' }, 'bold').attrs['data-icon-style']).toBe('broken');
   });
 
@@ -323,6 +324,11 @@ describe('BoxUIProvider', () => {
   it('hands the icon style to the icons inside', () => {
     const tags = render(h(BoxUIProvider, { iconStyle: 'bold-duotone' }, h(Icon, { name: 'add' })));
     expect(tags.find((t) => t.name === 'svg')!.attrs['data-icon-style']).toBe('bold-duotone');
+  });
+
+  it('defaults the icons inside to Bold, like the Figma Icon collection', () => {
+    const tags = render(h(BoxUIProvider, { theme: 'dark' }, h(Icon, { name: 'add' })));
+    expect(tags.find((t) => t.name === 'svg')!.attrs['data-icon-style']).toBe('bold');
   });
 
   it('renders no wrapper with target="root" — the attributes go on <html> in an effect', () => {

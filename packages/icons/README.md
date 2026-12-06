@@ -10,12 +10,12 @@ import { Icon, IconStyleProvider } from '@box-ui/icons';
 </IconStyleProvider>;
 ```
 
-| Свойство    | Тип                                                                 | По умолчанию                        |
-| ----------- | ------------------------------------------------------------------- | ----------------------------------- |
-| `name`      | имя иконки из Figma — `arrow-up`, `home-smile`, `card-transfer`, …  | обязательно                         |
-| `iconStyle` | `bold` `bold-duotone` `broken` `line-duotone` `linear` `outline`    | ближайший провайдер, иначе `linear` |
-| `size`      | `min` `3xs` `2xs` `xs` `s` `m` `l` `xl` `2xl` `3xl` `max` или число | `2xs`                               |
-| `title`     | доступное имя; без него иконка получает `aria-hidden`               | —                                   |
+| Свойство    | Тип                                                                 | По умолчанию                      |
+| ----------- | ------------------------------------------------------------------- | --------------------------------- |
+| `name`      | имя иконки из Figma — `arrow-up`, `home-smile`, `card-transfer`, …  | обязательно                       |
+| `iconStyle` | `bold` `bold-duotone` `broken` `line-duotone` `linear` `outline`    | ближайший провайдер, иначе `bold` |
+| `size`      | `min` `3xs` `2xs` `xs` `s` `m` `l` `xl` `2xl` `3xl` `max` или число | `2xs`                             |
+| `title`     | доступное имя; без него иконка получает `aria-hidden`               | —                                 |
 
 Размеры — токены `size/base/*` из коллекции Responsive, поэтому иконки слушаются `data-device`
 наравне со всем остальным. Геометрия красится `currentColor`, так что цвет приходит из

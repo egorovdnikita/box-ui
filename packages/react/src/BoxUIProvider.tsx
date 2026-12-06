@@ -94,7 +94,7 @@ export function BoxUIProvider({ target = 'local', className, children, ...settin
     };
   }, [target, attrs]);
 
-  const content = <IconStyleProvider style={iconStyle ?? 'linear'}>{children}</IconStyleProvider>;
+  const content = <IconStyleProvider style={iconStyle ?? 'bold'}>{children}</IconStyleProvider>;
 
   if (target === 'root') return content;
   return (
