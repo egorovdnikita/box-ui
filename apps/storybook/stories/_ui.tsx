@@ -24,7 +24,7 @@ export { matches, counted, plural } from './_lib';
  *
  * Pinned to Linear: chrome must not follow the reader's Icon style choice.
  */
-function ChromeIcon(props: IconProps) {
+export function ChromeIcon(props: IconProps) {
   return <Icon iconStyle="linear" {...props} />;
 }
 

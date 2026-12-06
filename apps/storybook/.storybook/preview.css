@@ -1257,6 +1257,176 @@ button.sb-select svg {
   color: var(--sb-accent);
 }
 
+/* Cards: the overview reads across, not top to bottom. */
+.sb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.sb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius);
+  background: var(--sb-raised-bg);
+  color: var(--sb-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.sb-card--link {
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.sb-card--link:hover {
+  border-color: var(--sb-accent);
+  box-shadow: 0 4px 16px var(--sb-shadow);
+}
+
+.sb-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sb-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--sb-radius);
+  background: color-mix(in srgb, var(--sb-accent) 14%, transparent);
+  color: var(--sb-accent);
+}
+
+.sb-card__arrow {
+  display: inline-flex;
+  color: var(--sb-text-muted);
+  transition:
+    color 120ms ease,
+    transform 120ms ease;
+}
+
+.sb-card--link:hover .sb-card__arrow {
+  color: var(--sb-accent);
+  transform: translateX(2px);
+}
+
+.sb-card__title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sb-card__meta {
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--sb-text-muted);
+  font-family: var(--sb-font-code);
+  font-size: 11px;
+}
+
+/* Headline numbers under the lead. */
+.sb-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: -12px;
+}
+
+.sb-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius);
+  background: var(--sb-raised-bg);
+}
+
+.sb-stat__value {
+  color: var(--sb-text);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Setup steps side by side; code sits sunk into the card. */
+.sb-steps {
+  display: grid;
+  /* The outer steps carry the long lines: the clone URL and the CSS. */
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 12px;
+}
+
+.sb-step__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-step__n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sb-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sb-step__code {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sb-step__code .sb-codeblock {
+  background: var(--sb-content-bg);
+}
+
+/* A narrow step wraps a long line instead of hiding it behind a scrollbar. */
+.sb-step__code pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Mode table beside its example. */
+.sb-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .sb-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .sb-steps,
+  .sb-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .sb-modes {
   display: grid;
   border: 1px solid var(--sb-border);
