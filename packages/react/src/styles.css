@@ -315,8 +315,9 @@
   cursor: progress;
 }
 
+/* opacity, not visibility: the label stays the button's accessible name. */
 .box-button--loading > :not(.box-button__spinner) {
-  visibility: hidden;
+  opacity: 0;
 }
 
 .box-button__spinner {
