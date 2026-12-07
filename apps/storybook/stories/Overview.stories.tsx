@@ -77,7 +77,7 @@ cd box-ui
 npm install`}
             />
           </Step>
-          <Step n={2} title="Подключить" text="Пакет токенов ставится по пути, CSS импортируется один раз.">
+          <Step n={2} title="Подключить" text="Пакет ставится по пути, CSS — одним импортом.">
             <CodeBlock label="Терминал" code="npm i ../box-ui/packages/tokens" />
             <CodeBlock label="JS" code="import '@box-ui/tokens/css';" />
           </Step>
