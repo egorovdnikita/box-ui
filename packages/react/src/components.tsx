@@ -197,8 +197,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   state?: ControlState;
   size?: ButtonSize;
   iconOnly?: boolean;
-  /** Figma Sublabel: a muted second line under the label. Ignored when icon-only. */
-  sublabel?: ReactNode;
+  /** Figma Loading: a spinner over the content; the button keeps its width and is busy. */
+  loading?: boolean;
+  /** Stretches the button to the width of its container, content centred. */
+  fullWidth?: boolean;
   startIcon?: ReactNode;
   endIcon?: ReactNode;
 }
@@ -211,7 +213,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     state = 'default',
     size = 'm',
     iconOnly,
-    sublabel,
+    loading,
+    fullWidth,
     startIcon,
     endIcon,
     className,
@@ -230,21 +233,17 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         `box-control--${family}`,
         `box-button--${size}`,
         iconOnly && 'box-button--icon-only',
+        loading && 'box-button--loading',
+        fullWidth && 'box-button--full-width',
         className,
       )}
       {...controlAttributes(family, appearance, state, status)}
+      aria-busy={loading || undefined}
       {...rest}
     >
+      {loading && <span className="box-button__spinner" aria-hidden="true" />}
       {startIcon}
-      {!iconOnly &&
-        (sublabel == null || sublabel === false ? (
-          children
-        ) : (
-          <span className="box-button__text">
-            <span>{children}</span>
-            <span className="box-button__sublabel">{sublabel}</span>
-          </span>
-        ))}
+      {!iconOnly && <span className="box-button__label">{children}</span>}
       {endIcon}
     </button>
   );

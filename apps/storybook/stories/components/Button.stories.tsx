@@ -12,16 +12,19 @@ import {
 
 /**
  * One button, switched the way the Figma component is: its variant properties
- * (Type, Size, Only ❖) and the token modes it reads (Status, Appearance,
- * State) are all args of this story, not page-wide modes.
+ * (Type, Size, Icon), its booleans (Loading, Focus) and the token modes it reads
+ * (Status, Appearance, State) are all args of this story, not page-wide modes.
  */
+type IconPlacement = 'none' | 'left' | 'right' | 'both' | 'only';
+
 interface ButtonArgs {
   type: ControlFamily;
   size: ButtonSize;
-  onlyIcon: boolean;
+  icon: IconPlacement;
   label: string;
-  showSublabel: boolean;
-  sublabel: string;
+  loading: boolean;
+  focus: boolean;
+  fullWidth: boolean;
   status: StatusTone;
   appearance: ControlAppearance;
   state: ControlState;
@@ -30,6 +33,7 @@ interface ButtonArgs {
 
 const VARIANTS = 'Варианты компонента';
 const MODES = 'Моды токенов';
+const CODE = 'Только в коде';
 
 const meta: Meta<ButtonArgs> = {
   id: 'components-button',
@@ -48,16 +52,17 @@ const meta: Meta<ButtonArgs> = {
     docs: { codePanel: true },
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=11191-46083',
+      url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=11596-7067',
     },
   },
   args: {
     type: 'accent',
     size: 'm',
-    onlyIcon: false,
+    icon: 'none',
     label: 'Button',
-    showSublabel: false,
-    sublabel: 'Sublabel',
+    loading: false,
+    focus: false,
+    fullWidth: false,
     status: 'positive',
     appearance: 'solid',
     state: 'default',
@@ -92,31 +97,39 @@ const meta: Meta<ButtonArgs> = {
       options: ['xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl'],
       table: { category: VARIANTS },
     },
-    onlyIcon: {
-      name: 'Only ❖',
-      description: 'Свойство варианта в Figma: только иконка.',
-      control: 'boolean',
+    icon: {
+      name: 'Icon',
+      description: 'Свойство варианта в Figma: где иконки. При Only — только иконка, Label становится aria-label.',
+      control: {
+        type: 'inline-radio',
+        labels: { none: 'None', left: 'Left', right: 'Right', both: 'Both', only: 'Only' },
+      },
+      options: ['none', 'left', 'right', 'both', 'only'],
       table: { category: VARIANTS },
     },
     label: {
       name: 'Label',
-      description: 'Текст кнопки; при Only ❖ — её доступное имя (aria-label).',
+      description: 'Текст кнопки; длинный обрезается многоточием. При Icon = Only — доступное имя (aria-label).',
       control: 'text',
       table: { category: VARIANTS },
     },
-    showSublabel: {
-      name: 'Sublabel',
-      description: 'Свойство компонента в Figma: вторая строка подписи.',
+    loading: {
+      name: 'Loading',
+      description: 'Свойство компонента в Figma: спиннер вместо содержимого, ширина сохраняется.',
       control: 'boolean',
-      if: { arg: 'onlyIcon', truthy: false },
       table: { category: VARIANTS },
     },
-    sublabel: {
-      name: '↪︎ Text',
-      description: 'Текст второй строки подписи.',
-      control: 'text',
-      if: { arg: 'showSublabel' },
+    focus: {
+      name: 'Focus',
+      description: 'Свойство компонента в Figma: кольцо фокуса. В интерфейсе появляется само при фокусе с клавиатуры.',
+      control: 'boolean',
       table: { category: VARIANTS },
+    },
+    fullWidth: {
+      name: 'Full width',
+      description: 'На всю ширину контейнера. В Figma — ширина экземпляра Fill container.',
+      control: 'boolean',
+      table: { category: CODE },
     },
     status: {
       name: 'Status',
@@ -157,27 +170,34 @@ export default meta;
 
 export const Variants: StoryObj<ButtonArgs> = {
   name: 'Button',
-  render: ({ type, size, onlyIcon, label, showSublabel, sublabel, status, appearance, state, onClick }) => (
-    <Button
-      family={type}
-      size={size}
-      status={status}
-      appearance={appearance}
-      state={state}
-      disabled={state === 'disabled'}
-      onClick={onClick}
-      iconOnly={onlyIcon}
-      sublabel={showSublabel ? sublabel : undefined}
-      aria-label={onlyIcon ? label : undefined}
-      startIcon={onlyIcon ? <Icon name="default" /> : undefined}
-    >
-      {label}
-    </Button>
-  ),
+  render: ({ type, size, icon, label, loading, focus, fullWidth, status, appearance, state, onClick }) => {
+    const only = icon === 'only';
+    const button = (
+      <Button
+        family={type}
+        size={size}
+        status={status}
+        appearance={appearance}
+        state={state}
+        disabled={state === 'disabled'}
+        onClick={onClick}
+        iconOnly={only}
+        loading={loading}
+        fullWidth={fullWidth}
+        data-focus-visible={focus || undefined}
+        aria-label={only ? label : undefined}
+        startIcon={only || icon === 'left' || icon === 'both' ? <Icon name="default" /> : undefined}
+        endIcon={icon === 'right' || icon === 'both' ? <Icon name="default" /> : undefined}
+      >
+        {label}
+      </Button>
+    );
+    return fullWidth ? <div style={{ width: 360 }}>{button}</div> : button;
+  },
   // Shown in the Interactions tab: the button is found by its name and a click
   // reaches onClick — or, when State is Disabled, does not.
   play: async ({ args, canvas, userEvent }) => {
-    const button = canvas.getByRole('button', { name: (name) => name.startsWith(args.label) });
+    const button = canvas.getByRole('button', { name: args.label });
     await userEvent.click(button);
     if (args.state === 'disabled') await expect(args.onClick).not.toHaveBeenCalled();
     else await expect(args.onClick).toHaveBeenCalledOnce();

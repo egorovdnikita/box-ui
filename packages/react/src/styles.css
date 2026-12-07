@@ -202,6 +202,7 @@
     border-color 120ms ease,
     color 120ms ease;
   white-space: nowrap;
+  max-width: 100%;
 }
 
 .box-button--xxs {
@@ -213,9 +214,6 @@
   font-size: var(--type-caption-l-font-size);
   line-height: var(--type-caption-l-line-height);
   letter-spacing: var(--type-caption-l-letter-spacing);
-  --box-button-sublabel-font-size: var(--type-caption-m-font-size);
-  --box-button-sublabel-line-height: var(--type-caption-m-line-height);
-  --box-button-sublabel-letter-spacing: var(--type-caption-m-letter-spacing);
 }
 
 .box-button--xs {
@@ -227,9 +225,6 @@
   font-size: var(--type-caption-l-font-size);
   line-height: var(--type-caption-l-line-height);
   letter-spacing: var(--type-caption-l-letter-spacing);
-  --box-button-sublabel-font-size: var(--type-caption-m-font-size);
-  --box-button-sublabel-line-height: var(--type-caption-m-line-height);
-  --box-button-sublabel-letter-spacing: var(--type-caption-m-letter-spacing);
 }
 
 .box-button--s {
@@ -241,9 +236,6 @@
   font-size: var(--type-body-m-font-size);
   line-height: var(--type-body-m-line-height);
   letter-spacing: var(--type-body-m-letter-spacing);
-  --box-button-sublabel-font-size: var(--type-caption-l-font-size);
-  --box-button-sublabel-line-height: var(--type-caption-l-line-height);
-  --box-button-sublabel-letter-spacing: var(--type-caption-l-letter-spacing);
 }
 
 .box-button--m {
@@ -255,9 +247,6 @@
   font-size: var(--type-body-m-font-size);
   line-height: var(--type-body-m-line-height);
   letter-spacing: var(--type-body-m-letter-spacing);
-  --box-button-sublabel-font-size: var(--type-caption-l-font-size);
-  --box-button-sublabel-line-height: var(--type-caption-l-line-height);
-  --box-button-sublabel-letter-spacing: var(--type-caption-l-letter-spacing);
 }
 
 .box-button--l {
@@ -269,9 +258,6 @@
   font-size: var(--type-body-m-font-size);
   line-height: var(--type-body-m-line-height);
   letter-spacing: var(--type-body-m-letter-spacing);
-  --box-button-sublabel-font-size: var(--type-caption-l-font-size);
-  --box-button-sublabel-line-height: var(--type-caption-l-line-height);
-  --box-button-sublabel-letter-spacing: var(--type-caption-l-letter-spacing);
 }
 
 .box-button--xl {
@@ -283,9 +269,6 @@
   font-size: var(--type-body-l-font-size);
   line-height: var(--type-body-l-line-height);
   letter-spacing: var(--type-body-l-letter-spacing);
-  --box-button-sublabel-font-size: var(--type-body-m-font-size);
-  --box-button-sublabel-line-height: var(--type-body-m-line-height);
-  --box-button-sublabel-letter-spacing: var(--type-body-m-letter-spacing);
 }
 
 .box-button--xxl {
@@ -297,12 +280,10 @@
   font-size: var(--type-body-l-font-size);
   line-height: var(--type-body-l-line-height);
   letter-spacing: var(--type-body-l-letter-spacing);
-  --box-button-sublabel-font-size: var(--type-body-m-font-size);
-  --box-button-sublabel-line-height: var(--type-body-m-line-height);
-  --box-button-sublabel-letter-spacing: var(--type-body-m-letter-spacing);
 }
 
-.box-button:focus-visible {
+.box-button:focus-visible,
+.box-button[data-focus-visible] {
   outline: 2px solid var(--accent-border-default);
   outline-offset: 2px;
 }
@@ -316,19 +297,51 @@
   aspect-ratio: 1;
 }
 
-/* Label over an optional Sublabel, as the Figma «Text» frame: centred, no gap. */
-.box-button__text {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
+/* Label: one line, cut with an ellipsis when the button is narrower than it. */
+.box-button__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.box-button__sublabel {
-  color: var(--box-ctl-content-muted);
-  font-size: var(--box-button-sublabel-font-size);
-  line-height: var(--box-button-sublabel-line-height);
-  letter-spacing: var(--box-button-sublabel-letter-spacing);
-  font-weight: var(--type-font-weight-medium);
+.box-button--full-width {
+  display: flex;
+  width: 100%;
+}
+
+/* Figma «Loading»: the content keeps the width but is hidden under a spinner. */
+.box-button--loading {
+  position: relative;
+  cursor: progress;
+}
+
+.box-button--loading > :not(.box-button__spinner) {
+  visibility: hidden;
+}
+
+.box-button__spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--box-button-icon-size);
+  height: var(--box-button-icon-size);
+  box-sizing: border-box;
+  border: calc(var(--box-button-icon-size) / 10) solid currentColor;
+  border-left-color: transparent;
+  border-radius: 50%;
+  animation: box-button-spin 800ms linear infinite;
+}
+
+@keyframes box-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box-button__spinner {
+    animation-duration: 2400ms;
+  }
 }
 
 /* --- Badge --------------------------------------------------------------- */

@@ -74,5 +74,5 @@ size/base/m :: Desktop=@prim-size:size/36 | Mobile=@prim-size:size/36
 size/base/l :: Desktop=@prim-size:size/40 | Mobile=@prim-size:size/40
 size/base/xl :: Desktop=@prim-size:size/44 | Mobile=@prim-size:size/44
 size/base/2xl :: Desktop=@prim-size:size/48 | Mobile=@prim-size:size/48
-size/base/3xl :: Desktop=@prim-size:size/56 | Mobile=@prim-size:size/52
-size/base/max :: Desktop=@prim-size:size/64 | Mobile=@prim-size:size/60
+size/base/3xl :: Desktop=@prim-size:size/56 | Mobile=@prim-size:size/56
+size/base/max :: Desktop=@prim-size:size/64 | Mobile=@prim-size:size/64

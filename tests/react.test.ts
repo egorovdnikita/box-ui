@@ -115,17 +115,25 @@ describe('Button', () => {
     expect(tags.some((t) => t.name === 'svg' && t.attrs['data-icon'] === 'add')).toBe(true);
   });
 
-  it('puts a Sublabel under the label, and drops it when icon-only', () => {
-    const tags = render(h(Button, { sublabel: 'от 990 ₽' }, 'Купить'));
-    const sub = tags.find((t) => t.name === 'span' && t.attrs.class === 'box-button__sublabel')!;
-    expect(sub.text).toBe('от 990 ₽');
-    expect(tags.some((t) => t.attrs.class === 'box-button__text')).toBe(true);
-    const iconOnly = render(h(Button, { iconOnly: true, 'aria-label': 'Купить', sublabel: 'от 990 ₽' }, 'Купить'));
-    expect(iconOnly.some((t) => t.attrs.class === 'box-button__sublabel')).toBe(false);
+  it('wraps the label so a long one is cut with an ellipsis', () => {
+    const label = render(h(Button, {}, 'Купить')).find((t) => t.attrs.class === 'box-button__label')!;
+    expect(label.text).toBe('Купить');
   });
 
-  it('renders the bare label when there is no Sublabel', () => {
-    expect(render(h(Button, {}, 'Купить')).some((t) => t.attrs.class === 'box-button__text')).toBe(false);
+  it('shows a spinner and marks the button busy while loading', () => {
+    const tags = render(h(Button, { loading: true, startIcon: h('svg', { 'data-icon': 'add' }) }, 'Купить'));
+    const root = tags.find((t) => t.name === 'button')!;
+    expect(root.attrs.class).toContain('box-button--loading');
+    expect(root.attrs['aria-busy']).toBe('true');
+    expect(tags.some((t) => t.attrs.class === 'box-button__spinner')).toBe(true);
+    // The label stays in the DOM: it keeps the width and the accessible name.
+    expect(tags.some((t) => t.attrs.class === 'box-button__label')).toBe(true);
+    expect(render(h(Button, {}, 'Купить')).some((t) => t.attrs.class === 'box-button__spinner')).toBe(false);
+  });
+
+  it('stretches to the container when fullWidth', () => {
+    expect(button({ fullWidth: true }).attrs.class).toContain('box-button--full-width');
+    expect(button().attrs.class).not.toContain('box-button--full-width');
   });
 
   it('passes native attributes through, and an explicit type wins', () => {
