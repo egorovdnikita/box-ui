@@ -242,7 +242,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       )}
       {...controlAttributes(family, appearance, state, status)}
       aria-busy={loading || undefined}
-      aria-disabled={loading || rest['aria-disabled']}
       {...rest}
       // While loading the button stays focusable but does nothing: no second submit.
       onClick={loading ? (event) => event.preventDefault() : onClick}

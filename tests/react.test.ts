@@ -158,7 +158,8 @@ describe('Button', () => {
     element.props.onClick({ preventDefault: () => (prevented = true) });
     expect(calls).toBe(0);
     expect(prevented).toBe(true);
-    expect(element.props['aria-disabled']).toBe(true);
+    // Not aria-disabled: controls.css would paint it as Disabled, Figma keeps the colours.
+    expect(element.props['aria-disabled']).toBeUndefined();
   });
 
   it('stretches to the container when fullWidth', () => {
