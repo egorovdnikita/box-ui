@@ -208,7 +208,8 @@
 .box-button--xxs {
   --box-button-icon-size: var(--size-min);
   height: var(--size-s);
-  padding-inline: var(--spacing-3xs);
+  padding-inline: var(--spacing-2xs);
+  --box-button-icon-side-padding: var(--spacing-3xs);
   gap: var(--spacing-4xs);
   border-radius: var(--rounding-m);
   font-size: var(--type-caption-l-font-size);
@@ -220,6 +221,7 @@
   --box-button-icon-size: var(--size-min);
   height: var(--size-m);
   padding-inline: var(--spacing-2xs);
+  --box-button-icon-side-padding: var(--spacing-3xs);
   gap: var(--spacing-4xs);
   border-radius: var(--rounding-m);
   font-size: var(--type-caption-l-font-size);
@@ -231,6 +233,7 @@
   --box-button-icon-size: var(--size-3xs);
   height: var(--size-l);
   padding-inline: var(--spacing-xs);
+  --box-button-icon-side-padding: var(--spacing-2xs);
   gap: var(--spacing-3xs);
   border-radius: var(--rounding-l);
   font-size: var(--type-body-m-font-size);
@@ -242,6 +245,7 @@
   --box-button-icon-size: var(--size-3xs);
   height: var(--size-xl);
   padding-inline: var(--spacing-xs);
+  --box-button-icon-side-padding: var(--spacing-2xs);
   gap: var(--spacing-3xs);
   border-radius: var(--rounding-l);
   font-size: var(--type-body-m-font-size);
@@ -253,6 +257,7 @@
   --box-button-icon-size: var(--size-3xs);
   height: var(--size-2xl);
   padding-inline: var(--spacing-xs);
+  --box-button-icon-side-padding: var(--spacing-2xs);
   gap: var(--spacing-3xs);
   border-radius: var(--rounding-l);
   font-size: var(--type-body-m-font-size);
@@ -264,6 +269,7 @@
   --box-button-icon-size: var(--size-2xs);
   height: var(--size-3xl);
   padding-inline: var(--spacing-s);
+  --box-button-icon-side-padding: var(--spacing-xs);
   gap: var(--spacing-3xs);
   border-radius: var(--rounding-xl);
   font-size: var(--type-body-l-font-size);
@@ -275,6 +281,7 @@
   --box-button-icon-size: var(--size-2xs);
   height: var(--size-max);
   padding-inline: var(--spacing-m);
+  --box-button-icon-side-padding: var(--spacing-s);
   gap: var(--spacing-3xs);
   border-radius: var(--rounding-2xl);
   font-size: var(--type-body-l-font-size);
@@ -290,6 +297,15 @@
 
 .box-button:disabled {
   cursor: not-allowed;
+}
+
+/* The side with an icon is one spacing step tighter, as in Figma. */
+.box-button--start-icon {
+  padding-inline-start: var(--box-button-icon-side-padding);
+}
+
+.box-button--end-icon {
+  padding-inline-end: var(--box-button-icon-side-padding);
 }
 
 .box-button--icon-only {

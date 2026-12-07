@@ -233,6 +233,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         `box-control--${family}`,
         `box-button--${size}`,
         iconOnly && 'box-button--icon-only',
+        !iconOnly && startIcon != null && 'box-button--start-icon',
+        !iconOnly && endIcon != null && 'box-button--end-icon',
         loading && 'box-button--loading',
         fullWidth && 'box-button--full-width',
         className,

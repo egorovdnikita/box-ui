@@ -102,7 +102,7 @@ const meta: Meta<ButtonArgs> = {
       description: 'Свойство варианта в Figma: где иконки. При Only — только иконка, Label становится aria-label.',
       control: {
         type: 'inline-radio',
-        labels: { none: 'None', left: 'Left', right: 'Right', both: 'Both', only: 'Only' },
+        labels: { none: 'None', left: '❖ Left', right: 'Right ❖', both: '❖ Both ❖', only: 'Only' },
       },
       options: ['none', 'left', 'right', 'both', 'only'],
       table: { category: VARIANTS },

@@ -10,6 +10,8 @@
 - Figma, breaking для свойств компонента: булевы ❖ Left / ❖ Right и вариант Only ❖ заменены вариантом Icon = None · Left · Right · Both · Only (140 вариантов); добавлены булевы Loading (спиннер, содержимое скрыто маской, ширина сохраняется) и Focus (кольцо 2 px `accent/border/default` со смещением 2 px, как в коде). Label обрезается многоточием, максимум 240 px.
 - Responsive: `size/base/3xl` и `size/base/max` в моде Mobile = Desktop (56 и 64) — высота кнопок XL и XXL больше не меняется. Дамп сверен по FNV.
 - Код: у Button `loading` (спиннер, `aria-busy`), `fullWidth`, подпись в `.box-button__label` с многоточием; в Storybook контролы Icon, Loading, Focus, Full width. Тесты на загрузку, подпись и ширину.
+- Владелец сделал отступ со стороны иконки на шаг меньше (у Priority), а у XXS без иконок — `spacing/base/2xs`; перенесено на Status, Static, Neutral и в код (`box-button--start-icon` / `--end-icon`). Значения Icon переименованы: `❖ Left`, `Right ❖`, `❖ Both ❖`; кнопки в сетке набора — по центру ячеек.
+- Токены `content-muted` оставлены по решению владельца: их назначают иконкам вручную (скоупы Shape и Text fill).
 - Сознательно не делаем: компонентные токены и счётчик в кнопке.
 
 ## 2026-12-08 — аудит компонента Button (Figma) и правки

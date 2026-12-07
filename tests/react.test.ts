@@ -115,6 +115,14 @@ describe('Button', () => {
     expect(tags.some((t) => t.name === 'svg' && t.attrs['data-icon'] === 'add')).toBe(true);
   });
 
+  it('marks the sides that carry an icon, for the tighter padding there', () => {
+    const svg = h('svg');
+    expect(button({ startIcon: svg }).attrs.class).toContain('box-button--start-icon');
+    expect(button({ startIcon: svg }).attrs.class).not.toContain('box-button--end-icon');
+    expect(button({ endIcon: svg }).attrs.class).toContain('box-button--end-icon');
+    expect(button({ iconOnly: true, startIcon: svg }).attrs.class).not.toContain('box-button--start-icon');
+  });
+
   it('wraps the label so a long one is cut with an ellipsis', () => {
     const label = render(h(Button, {}, 'Купить')).find((t) => t.attrs.class === 'box-button__label')!;
     expect(label.text).toBe('Купить');
