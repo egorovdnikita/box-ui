@@ -20,6 +20,8 @@ interface ButtonArgs {
   size: ButtonSize;
   onlyIcon: boolean;
   label: string;
+  showSublabel: boolean;
+  sublabel: string;
   status: StatusTone;
   appearance: ControlAppearance;
   state: ControlState;
@@ -54,6 +56,8 @@ const meta: Meta<ButtonArgs> = {
     size: 'm',
     onlyIcon: false,
     label: 'Button',
+    showSublabel: false,
+    sublabel: 'Sublabel',
     status: 'positive',
     appearance: 'solid',
     state: 'default',
@@ -100,6 +104,20 @@ const meta: Meta<ButtonArgs> = {
       control: 'text',
       table: { category: VARIANTS },
     },
+    showSublabel: {
+      name: 'Sublabel',
+      description: 'Свойство компонента в Figma: вторая строка подписи.',
+      control: 'boolean',
+      if: { arg: 'onlyIcon', truthy: false },
+      table: { category: VARIANTS },
+    },
+    sublabel: {
+      name: '↪︎ Text',
+      description: 'Текст второй строки подписи.',
+      control: 'text',
+      if: { arg: 'showSublabel' },
+      table: { category: VARIANTS },
+    },
     status: {
       name: 'Status',
       description: 'Мода коллекции ❖ Status, для Type = Status.',
@@ -139,7 +157,7 @@ export default meta;
 
 export const Variants: StoryObj<ButtonArgs> = {
   name: 'Button',
-  render: ({ type, size, onlyIcon, label, status, appearance, state, onClick }) => (
+  render: ({ type, size, onlyIcon, label, showSublabel, sublabel, status, appearance, state, onClick }) => (
     <Button
       family={type}
       size={size}
@@ -149,6 +167,7 @@ export const Variants: StoryObj<ButtonArgs> = {
       disabled={state === 'disabled'}
       onClick={onClick}
       iconOnly={onlyIcon}
+      sublabel={showSublabel ? sublabel : undefined}
       aria-label={onlyIcon ? label : undefined}
       startIcon={onlyIcon ? <Icon name="default" /> : undefined}
     >
@@ -158,7 +177,7 @@ export const Variants: StoryObj<ButtonArgs> = {
   // Shown in the Interactions tab: the button is found by its name and a click
   // reaches onClick — or, when State is Disabled, does not.
   play: async ({ args, canvas, userEvent }) => {
-    const button = canvas.getByRole('button', { name: args.label });
+    const button = canvas.getByRole('button', { name: (name) => name.startsWith(args.label) });
     await userEvent.click(button);
     if (args.state === 'disabled') await expect(args.onClick).not.toHaveBeenCalled();
     else await expect(args.onClick).toHaveBeenCalledOnce();

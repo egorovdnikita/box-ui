@@ -37,3 +37,7 @@ disabled/content :: Solid=@sys-theme:interaction/disabled/content | Soft=@sys-th
 disabled/border :: Solid=@sys-color:color/transparent | Soft=@sys-color:color/transparent | Outline=@sys-theme:interaction/disabled/border
 static/fill/disabled :: Solid=@sys-theme:interaction/on-accent/control-alpha/32 | Soft=@sys-theme:interaction/on-accent/control-alpha/24 | Outline=@sys-color:color/transparent
 static/border/disabled :: Solid=@sys-color:color/transparent | Soft=@sys-color:color/transparent | Outline=@sys-theme:interaction/on-accent/control-alpha/32
+accent/content/muted :: Solid=@sys-theme:interaction/accent/solid/content/muted | Soft=@sys-theme:interaction/accent/soft/content/muted | Outline=@sys-theme:interaction/accent/outline/content/muted
+status/content/muted :: Solid=@sys-theme:interaction/status/solid/content/muted | Soft=@sys-theme:interaction/status/soft/content/muted | Outline=@sys-theme:interaction/status/outline/content/muted
+static/content/muted :: Solid=@sys-theme:interaction/static/solid/content/muted | Soft=@sys-theme:interaction/static/content/on-surface/muted | Outline=@sys-theme:interaction/static/content/on-surface/muted
+neutral/content/muted :: Solid=@sys-theme:interaction/neutral/grayscale/solid/content/muted | Soft=@sys-theme:interaction/neutral/grayscale/soft/content/muted | Outline=@sys-theme:interaction/neutral/grayscale/outline/content/muted

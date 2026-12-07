@@ -4,6 +4,14 @@
 
 **Последний аудит-коммит:** `1d84e5f` (06.12.2026). Следующий аудит — по `git diff 1d84e5f..HEAD`.
 
+## 2026-12-08 — аудит компонента Button (Figma) и правки
+
+- Аудит по запросу владельца, хотя Button в разработке. Владелец сам выровнял в Figma отступы, gap и скругления Only ❖; оставшееся скругление Neutral · XXL · Only ❖ (20 → `rounding/base/2xl`) исправлено.
+- Sublabel был залит литералом (белый 60/50 %, чёрный 50 %) и пропадал на Neutral в светлой теме. Добавлено 19 переменных без breaking: Theme `interaction/*/content/muted` и `interaction/static/content/on-surface/muted` (11), Appearance `*/content/muted` (4), State `*/content-muted` (4, `--control-*-content-muted`); Sublabel во всех 28 вариантах привязан к State. Таблицы документации Theme, State, Appearance дополнены; дампы и `meta.json` сверены по FNV.
+- Код синхронизирован с Figma: размеры XXS (padding 8), XS/XXS (иконка 16), S (Body/M, иконка 20), M/L (иконка 20), XL (padding 20), XXL (скругление 24); у Button появился `sublabel`, в Storybook — контролы Sublabel и ↪︎ Text. Регрессионные тесты на Sublabel добавлены.
+- Карточка документации Button и описание набора написаны заново.
+- Сознательно не трогаем: `ghost` есть только в коде — он для других компонентов, не для кнопки.
+
 ## 2026-12-07 — демо-ролик убран
 
 - По решению владельца из README убран демо-ролик `docs/assets/box-ui-demo.webp` и скрипт его записи `scripts/promo/`; поддерживать ролик больше не нужно, в аудитах его отсутствие не поднимать.

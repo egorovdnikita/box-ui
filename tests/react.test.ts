@@ -115,6 +115,19 @@ describe('Button', () => {
     expect(tags.some((t) => t.name === 'svg' && t.attrs['data-icon'] === 'add')).toBe(true);
   });
 
+  it('puts a Sublabel under the label, and drops it when icon-only', () => {
+    const tags = render(h(Button, { sublabel: 'от 990 ₽' }, 'Купить'));
+    const sub = tags.find((t) => t.name === 'span' && t.attrs.class === 'box-button__sublabel')!;
+    expect(sub.text).toBe('от 990 ₽');
+    expect(tags.some((t) => t.attrs.class === 'box-button__text')).toBe(true);
+    const iconOnly = render(h(Button, { iconOnly: true, 'aria-label': 'Купить', sublabel: 'от 990 ₽' }, 'Купить'));
+    expect(iconOnly.some((t) => t.attrs.class === 'box-button__sublabel')).toBe(false);
+  });
+
+  it('renders the bare label when there is no Sublabel', () => {
+    expect(render(h(Button, {}, 'Купить')).some((t) => t.attrs.class === 'box-button__text')).toBe(false);
+  });
+
   it('passes native attributes through, and an explicit type wins', () => {
     const { attrs } = button({ type: 'submit', disabled: true, className: 'own' });
     expect(attrs.type).toBe('submit');

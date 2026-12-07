@@ -154,26 +154,31 @@
 .box-control--accent {
   --box-ctl-fill: var(--control-accent-fill);
   --box-ctl-content: var(--control-accent-content);
+  --box-ctl-content-muted: var(--control-accent-content-muted);
   --box-ctl-border: var(--control-accent-border);
 }
 .box-control--status {
   --box-ctl-fill: var(--control-status-fill);
   --box-ctl-content: var(--control-status-content);
+  --box-ctl-content-muted: var(--control-status-content-muted);
   --box-ctl-border: var(--control-status-border);
 }
 .box-control--static {
   --box-ctl-fill: var(--control-static-fill);
   --box-ctl-content: var(--control-static-content);
+  --box-ctl-content-muted: var(--control-static-content-muted);
   --box-ctl-border: var(--control-static-border);
 }
 .box-control--neutral {
   --box-ctl-fill: var(--control-neutral-fill);
   --box-ctl-content: var(--control-neutral-content);
+  --box-ctl-content-muted: var(--control-neutral-content-muted);
   --box-ctl-border: var(--control-neutral-border);
 }
 .box-control--ghost {
   --box-ctl-fill: var(--control-ghost-fill);
   --box-ctl-content: var(--control-ghost-content);
+  --box-ctl-content-muted: var(--control-ghost-content);
   --box-ctl-border: var(--system-color-transparent);
 }
 
@@ -200,18 +205,21 @@
 }
 
 .box-button--xxs {
-  --box-button-icon-size: var(--size-3xs);
+  --box-button-icon-size: var(--size-min);
   height: var(--size-s);
-  padding-inline: var(--spacing-2xs);
+  padding-inline: var(--spacing-3xs);
   gap: var(--spacing-4xs);
   border-radius: var(--rounding-m);
   font-size: var(--type-caption-l-font-size);
   line-height: var(--type-caption-l-line-height);
   letter-spacing: var(--type-caption-l-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-caption-m-font-size);
+  --box-button-sublabel-line-height: var(--type-caption-m-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-caption-m-letter-spacing);
 }
 
 .box-button--xs {
-  --box-button-icon-size: var(--size-3xs);
+  --box-button-icon-size: var(--size-min);
   height: var(--size-m);
   padding-inline: var(--spacing-2xs);
   gap: var(--spacing-4xs);
@@ -219,6 +227,9 @@
   font-size: var(--type-caption-l-font-size);
   line-height: var(--type-caption-l-line-height);
   letter-spacing: var(--type-caption-l-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-caption-m-font-size);
+  --box-button-sublabel-line-height: var(--type-caption-m-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-caption-m-letter-spacing);
 }
 
 .box-button--s {
@@ -227,13 +238,16 @@
   padding-inline: var(--spacing-xs);
   gap: var(--spacing-3xs);
   border-radius: var(--rounding-l);
-  font-size: var(--type-caption-l-font-size);
-  line-height: var(--type-caption-l-line-height);
-  letter-spacing: var(--type-caption-l-letter-spacing);
+  font-size: var(--type-body-m-font-size);
+  line-height: var(--type-body-m-line-height);
+  letter-spacing: var(--type-body-m-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-caption-l-font-size);
+  --box-button-sublabel-line-height: var(--type-caption-l-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-caption-l-letter-spacing);
 }
 
 .box-button--m {
-  --box-button-icon-size: var(--size-2xs);
+  --box-button-icon-size: var(--size-3xs);
   height: var(--size-xl);
   padding-inline: var(--spacing-xs);
   gap: var(--spacing-3xs);
@@ -241,10 +255,13 @@
   font-size: var(--type-body-m-font-size);
   line-height: var(--type-body-m-line-height);
   letter-spacing: var(--type-body-m-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-caption-l-font-size);
+  --box-button-sublabel-line-height: var(--type-caption-l-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-caption-l-letter-spacing);
 }
 
 .box-button--l {
-  --box-button-icon-size: var(--size-2xs);
+  --box-button-icon-size: var(--size-3xs);
   height: var(--size-2xl);
   padding-inline: var(--spacing-xs);
   gap: var(--spacing-3xs);
@@ -252,17 +269,23 @@
   font-size: var(--type-body-m-font-size);
   line-height: var(--type-body-m-line-height);
   letter-spacing: var(--type-body-m-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-caption-l-font-size);
+  --box-button-sublabel-line-height: var(--type-caption-l-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-caption-l-letter-spacing);
 }
 
 .box-button--xl {
   --box-button-icon-size: var(--size-2xs);
   height: var(--size-3xl);
-  padding-inline: var(--spacing-m);
+  padding-inline: var(--spacing-s);
   gap: var(--spacing-3xs);
   border-radius: var(--rounding-xl);
   font-size: var(--type-body-l-font-size);
   line-height: var(--type-body-l-line-height);
   letter-spacing: var(--type-body-l-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-body-m-font-size);
+  --box-button-sublabel-line-height: var(--type-body-m-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-body-m-letter-spacing);
 }
 
 .box-button--xxl {
@@ -270,10 +293,13 @@
   height: var(--size-max);
   padding-inline: var(--spacing-m);
   gap: var(--spacing-3xs);
-  border-radius: var(--rounding-xl);
+  border-radius: var(--rounding-2xl);
   font-size: var(--type-body-l-font-size);
   line-height: var(--type-body-l-line-height);
   letter-spacing: var(--type-body-l-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-body-m-font-size);
+  --box-button-sublabel-line-height: var(--type-body-m-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-body-m-letter-spacing);
 }
 
 .box-button:focus-visible {
@@ -288,6 +314,21 @@
 .box-button--icon-only {
   padding-inline: 0;
   aspect-ratio: 1;
+}
+
+/* Label over an optional Sublabel, as the Figma «Text» frame: centred, no gap. */
+.box-button__text {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.box-button__sublabel {
+  color: var(--box-ctl-content-muted);
+  font-size: var(--box-button-sublabel-font-size);
+  line-height: var(--box-button-sublabel-line-height);
+  letter-spacing: var(--box-button-sublabel-letter-spacing);
+  font-weight: var(--type-font-weight-medium);
 }
 
 /* --- Badge --------------------------------------------------------------- */

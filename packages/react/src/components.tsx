@@ -197,6 +197,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   state?: ControlState;
   size?: ButtonSize;
   iconOnly?: boolean;
+  /** Figma Sublabel: a muted second line under the label. Ignored when icon-only. */
+  sublabel?: ReactNode;
   startIcon?: ReactNode;
   endIcon?: ReactNode;
 }
@@ -209,6 +211,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     state = 'default',
     size = 'm',
     iconOnly,
+    sublabel,
     startIcon,
     endIcon,
     className,
@@ -233,7 +236,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {...rest}
     >
       {startIcon}
-      {!iconOnly && children}
+      {!iconOnly &&
+        (sublabel == null || sublabel === false ? (
+          children
+        ) : (
+          <span className="box-button__text">
+            <span>{children}</span>
+            <span className="box-button__sublabel">{sublabel}</span>
+          </span>
+        ))}
       {endIcon}
     </button>
   );

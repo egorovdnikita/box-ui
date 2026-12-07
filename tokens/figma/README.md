@@ -12,11 +12,11 @@
 | `prim-spacing.txt`   | ◉ Spacing             |         29 | Value                                      |
 | `prim-size.txt`      | ◉ Size                |         29 | Value                                      |
 | `sys-color.txt`      | ❖ Color                   |         76 | Value                                      |
-| `sys-theme.txt`      | ❖ Theme                   |         96 | Light, Dark                                |
+| `sys-theme.txt`      | ❖ Theme                   |        107 | Light, Dark                                |
 | `sys-responsive.txt` | ❖ Responsive              |         75 | Desktop, Mobile                            |
 | `sys-status.txt`     | ❖ Status                  |         11 | Positive, Warning, Negative, Information   |
-| `sys-appearance.txt` | ❖ Appearance  |         36 | Solid, Soft, Outline                       |
-| `sys-state.txt`      | ❖ State       |         16 | Default, Hover, Active, Disabled           |
+| `sys-appearance.txt` | ❖ Appearance  |         40 | Solid, Soft, Outline                       |
+| `sys-state.txt`      | ❖ State       |         20 | Default, Hover, Active, Disabled           |
 | `brand-color.txt`    | ★ Color                    |         47 | Deep, Bright, Monochrome                   |
 | `brand-rounding.txt` | ★ Rounding                 |         11 | Low, Medium, High                          |
 | `brand-type.txt`     | ★ Typography               |          2 | Inter, Inter Display, Inter Tight, Variable |

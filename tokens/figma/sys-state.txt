@@ -17,3 +17,7 @@ static/border :: Default=@sys-appearance:static/border/default | Hover=@sys-appe
 neutral/fill :: Default=@sys-appearance:neutral/fill/default | Hover=@sys-appearance:neutral/fill/hover | Active=@sys-appearance:neutral/fill/active | Disabled=@sys-appearance:disabled/fill
 neutral/content :: Default=@sys-appearance:neutral/content/default | Hover=@sys-appearance:neutral/content/default | Active=@sys-appearance:neutral/content/default | Disabled=@sys-appearance:disabled/content
 neutral/border :: Default=@sys-appearance:neutral/border/default | Hover=@sys-appearance:neutral/border/hover | Active=@sys-appearance:neutral/border/active | Disabled=@sys-appearance:disabled/border
+accent/content-muted :: Default=@sys-appearance:accent/content/muted | Hover=@sys-appearance:accent/content/muted | Active=@sys-appearance:accent/content/muted | Disabled=@sys-appearance:disabled/content
+status/content-muted :: Default=@sys-appearance:status/content/muted | Hover=@sys-appearance:status/content/muted | Active=@sys-appearance:status/content/muted | Disabled=@sys-appearance:disabled/content
+static/content-muted :: Default=@sys-appearance:static/content/muted | Hover=@sys-appearance:static/content/muted | Active=@sys-appearance:static/content/muted | Disabled=@sys-appearance:static/content/disabled
+neutral/content-muted :: Default=@sys-appearance:neutral/content/muted | Hover=@sys-appearance:neutral/content/muted | Active=@sys-appearance:neutral/content/muted | Disabled=@sys-appearance:disabled/content
