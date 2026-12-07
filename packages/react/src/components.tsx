@@ -180,7 +180,7 @@ export function Card({ variant = 'raised', padding, className, style, children, 
 
 // --- Button ------------------------------------------------------------------
 
-/** Figma variant sizes: XXS (32), XS (36), S (40), M (44), L (48), XL (56), XXL (64). */
+/** Figma variant sizes: XXS (32), XS (36), S (40), M (44), L (48), XL (56), XXL (64). Default XXL, as in Figma. */
 export type ButtonSize = 'xxs' | 'xs' | 's' | 'm' | 'l' | 'xl' | 'xxl';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -211,7 +211,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     appearance = 'solid',
     status = 'positive',
     state = 'default',
-    size = 'm',
+    size = 'xxl',
     iconOnly,
     loading,
     fullWidth,
@@ -220,6 +220,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     className,
     children,
     type = 'button',
+    onClick,
     ...rest
   },
   ref,
@@ -241,7 +242,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       )}
       {...controlAttributes(family, appearance, state, status)}
       aria-busy={loading || undefined}
+      aria-disabled={loading || rest['aria-disabled']}
       {...rest}
+      // While loading the button stays focusable but does nothing: no second submit.
+      onClick={loading ? (event) => event.preventDefault() : onClick}
     >
       {loading && <span className="box-button__spinner" aria-hidden="true" />}
       {startIcon}

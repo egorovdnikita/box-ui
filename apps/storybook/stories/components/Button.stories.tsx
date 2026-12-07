@@ -57,9 +57,9 @@ const meta: Meta<ButtonArgs> = {
   },
   args: {
     type: 'accent',
-    size: 'm',
+    size: 'xxl',
     icon: 'none',
-    label: 'Button',
+    label: 'Label',
     loading: false,
     focus: false,
     fullWidth: false,
@@ -195,11 +195,11 @@ export const Variants: StoryObj<ButtonArgs> = {
     return fullWidth ? <div style={{ width: 360 }}>{button}</div> : button;
   },
   // Shown in the Interactions tab: the button is found by its name and a click
-  // reaches onClick — or, when State is Disabled, does not.
+  // reaches onClick — or, when State is Disabled or it is Loading, does not.
   play: async ({ args, canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: args.label });
     await userEvent.click(button);
-    if (args.state === 'disabled') await expect(args.onClick).not.toHaveBeenCalled();
+    if (args.state === 'disabled' || args.loading) await expect(args.onClick).not.toHaveBeenCalled();
     else await expect(args.onClick).toHaveBeenCalledOnce();
     // Leave the canvas as it opened: without this the click left a focus ring.
     button.blur();

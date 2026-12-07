@@ -82,10 +82,10 @@ describe('Button', () => {
   const button = (props: Parameters<typeof Button>[0] = {}) =>
     render(h(Button, props, props.children ?? 'Купить')).find((t) => t.name === 'button')!;
 
-  it('defaults to a Priority · Solid · M button that does not submit a form', () => {
+  it('defaults to a Priority · Solid · XXL button (as in Figma) that does not submit a form', () => {
     const { attrs } = button();
     expect(attrs.type).toBe('button');
-    expect(attrs.class.split(' ')).toEqual(['box-button', 'box-control--accent', 'box-button--m']);
+    expect(attrs.class.split(' ')).toEqual(['box-button', 'box-control--accent', 'box-button--xxl']);
     expect(attrs['data-box-control']).toBe('');
     expect(attrs['data-appearance']).toBe('solid');
     expect(attrs['data-state']).toBe('default');
@@ -137,6 +137,28 @@ describe('Button', () => {
     // The label stays in the DOM: it keeps the width and the accessible name.
     expect(tags.some((t) => t.attrs.class === 'box-button__label')).toBe(true);
     expect(render(h(Button, {}, 'Купить')).some((t) => t.attrs.class === 'box-button__spinner')).toBe(false);
+  });
+
+  it('does not call onClick while loading', () => {
+    let calls = 0;
+    const onClick = () => {
+      calls += 1;
+    };
+    // forwardRef keeps the component in .render: call it to read the props it gives <button>.
+    const { render: renderButton } = Button as unknown as {
+      render: (
+        props: object,
+        ref: null,
+      ) => {
+        props: { onClick: (event: { preventDefault: () => void }) => void; 'aria-disabled'?: boolean };
+      };
+    };
+    const element = renderButton({ loading: true, onClick, children: 'Купить' }, null);
+    let prevented = false;
+    element.props.onClick({ preventDefault: () => (prevented = true) });
+    expect(calls).toBe(0);
+    expect(prevented).toBe(true);
+    expect(element.props['aria-disabled']).toBe(true);
   });
 
   it('stretches to the container when fullWidth', () => {

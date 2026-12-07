@@ -346,12 +346,17 @@
   border: calc(var(--box-button-icon-size) / 10) solid currentColor;
   border-left-color: transparent;
   border-radius: 50%;
+  /* Turned 45° so the gap sits between left and top, as the Figma arc. */
+  transform: rotate(45deg);
   animation: box-button-spin 800ms linear infinite;
 }
 
 @keyframes box-button-spin {
+  from {
+    transform: rotate(45deg);
+  }
   to {
-    transform: rotate(360deg);
+    transform: rotate(405deg);
   }
 }
 
