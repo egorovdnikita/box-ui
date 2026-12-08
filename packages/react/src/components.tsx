@@ -207,7 +207,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   position?: ControlPosition;
   /** Figma Loading: a spinner over the content; the button keeps its width and is busy. */
   loading?: boolean;
-  /** Figma Width = Fill: the button takes the width of its container, the label is cut to fit. */
+  /** Figma Full Width: the button takes the width of its container; icons stay next to the text, the group lines up by `textJustify`, the label is cut to fit. */
   fullWidth?: boolean;
   /** Figma Sublabel: a muted second line under the label. */
   sublabel?: ReactNode;

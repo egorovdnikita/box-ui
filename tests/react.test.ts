@@ -238,6 +238,14 @@ describe('Button', () => {
     expect(css).not.toMatch(/\.box-button--full-width[^{]*::(before|after)/);
   });
 
+  it('keeps the icons next to the text when fullWidth, lined up by textJustify, as in Figma', () => {
+    const css = readFileSync(join(__dirname, '../packages/react/src/styles.css'), 'utf8');
+    // The text block must not stretch: Figma Full Width hugs its content, so the icons travel with the text.
+    expect(css).not.toMatch(/\.box-button--full-width \.box-button__text\s*\{[^}]*flex:\s*1/);
+    expect(css).toMatch(/\.box-button--full-width\.box-button--justify-left\s*\{[^}]*justify-content:\s*flex-start/);
+    expect(css).toMatch(/\.box-button--full-width\.box-button--justify-right\s*\{[^}]*justify-content:\s*flex-end/);
+  });
+
   it('passes native attributes through, and an explicit type wins', () => {
     const { attrs } = button({ type: 'submit', disabled: true, className: 'own' });
     expect(attrs.type).toBe('submit');
