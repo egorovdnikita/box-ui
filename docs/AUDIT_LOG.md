@@ -16,6 +16,7 @@
 - Подписи сетки по свойствам наборов: слева Width (Hug, Fill), справа Icon, над колонкой — Button и тип; Type больше не свойство.
 - Storybook по просьбе владельца: Controls компактные — без колонок Description и Default (была пустой), переключатели остались радиокнопками. Перенос одной вкладки Controls вправо Storybook не поддерживает — панель оставлена внизу.
 - Storybook: разделы бокового меню и группы Controls по-английски (Tokens, Icons, Components; Variants, Modes), строка onClick убрана из Controls — клики видны в Actions; панель аддонов закреплена внизу и открыта только на компонентах. ID историй не менялись.
+- Width переименован в Full width = False · True — в Figma это переключатель; в Storybook — булево Full width, как `fullWidth` в коде.
 - Код: вернулся `sublabel` (`.box-button__text`, `.box-button__sublabel`); в Hug подпись не шире 240 px, при `fullWidth` (Width = Fill) текст занимает место между иконками и обрезается по нему. В Storybook контролы Width, Sublabel, ↪︎ Text; ссылка Design ведёт на сетку всех четырёх наборов. Тест на Sublabel.
 
 ## 2026-12-08 — Button: раскладка иконок, загрузка, фокус, обрезка подписи

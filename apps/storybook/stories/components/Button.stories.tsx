@@ -12,18 +12,17 @@ import {
 
 /**
  * One button, switched the way the Figma component is: its set (Type — a separate
- * Figma set per type, swapped with Swap), its variant properties (Size, Icon, Width),
+ * Figma set per type, swapped with Swap), its variant properties (Size, Icon, Full width),
  * its booleans and texts (Label, Sublabel, Loading, Focus) and the token modes it reads
  * (Status, Appearance, State) are all args of this story, not page-wide modes.
  */
 type IconPlacement = 'none' | 'left' | 'right' | 'both' | 'only';
-type Width = 'hug' | 'fill';
 
 interface ButtonArgs {
   type: ControlFamily;
   size: ButtonSize;
   icon: IconPlacement;
-  width: Width;
+  fullWidth: boolean;
   label: string;
   sublabel: boolean;
   sublabelText: string;
@@ -82,7 +81,7 @@ const meta: Meta<ButtonArgs> = {
     type: 'accent',
     size: 'xxl',
     icon: 'none',
-    width: 'hug',
+    fullWidth: false,
     label: 'Label',
     sublabel: true,
     sublabelText: 'Sublabel',
@@ -132,12 +131,11 @@ const meta: Meta<ButtonArgs> = {
       options: ['none', 'left', 'right', 'both', 'only'],
       table: { category: VARIANTS },
     },
-    width: {
-      name: 'Width',
+    fullWidth: {
+      name: 'Full width',
       description:
-        'Свойство варианта в Figma. Fill — на всю ширину контейнера (здесь 360 px), подпись обрезается по ней; Hug — по содержимому, подпись не шире 240 px.',
-      control: { type: 'inline-radio', labels: { hug: 'Hug', fill: 'Fill' } },
-      options: ['hug', 'fill'],
+        'Свойство варианта в Figma (True / False): на всю ширину контейнера (здесь 360 px), подпись обрезается по ней. Без него подпись не шире 240 px.',
+      control: 'boolean',
       table: { category: VARIANTS },
     },
     label: {
@@ -212,7 +210,7 @@ export const Variants: StoryObj<ButtonArgs> = {
     type,
     size,
     icon,
-    width,
+    fullWidth,
     label,
     sublabel,
     sublabelText,
@@ -224,7 +222,6 @@ export const Variants: StoryObj<ButtonArgs> = {
     onClick,
   }) => {
     const only = icon === 'only';
-    const fullWidth = width === 'fill';
     const button = (
       <Button
         family={type}
