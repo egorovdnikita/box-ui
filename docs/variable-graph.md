@@ -28,7 +28,7 @@
     ├─ ☯︎ Brand · Typography    2   [data-font]        Inter · Display · Tight · Variable
     ├─ ☯︎ Brand · Icon          1   [data-icon-style]  Bold … Outline
     │
-    └─ ◑ System · Responsive  73   [data-device]      MD · XS · SM · LG
+    └─ ◑ System · Responsive  73   [data-device]      MD · SM · XS
 ```
 
 Один цвет от начала до конца:
@@ -55,7 +55,7 @@
 Радиус проходит через два переключаемых слоя:
 
 ```
---rounding-xl           [data-device]  System · Responsive  MD, LG → xl · SM → xl-plus · XS → 2xl
+--rounding-xl           [data-device]  System · Responsive  MD → xl · SM → xl-plus · XS → 2xl
   └─ var(--brand-rounding-xl)        [data-radius]  Brand · Rounding     Low 20 · Medium 24 · High 32
        └─ var(--rounding-20)                Primitives · Rounding
             └─ 20px
@@ -108,7 +108,7 @@
 ```
 
 `@box-ui/tokens/css/adaptive.css` необязателен: он берёт тёмную тему из
-`prefers-color-scheme`, а брейкпоинты XS (до 767px), SM (768–1279px) и LG (от 1921px) — по ширине окна, но только когда документ сам не выставил эти
+`prefers-color-scheme`, а брейкпоинты XS (до 767px) и SM (768–1279px) — по ширине окна; шире 1279px действует MD, но только когда документ сам не выставил эти
 атрибуты.
 
 Прозрачные ступени палитры Figma хранит не как отдельный цвет, а как «вот эта ступень, на

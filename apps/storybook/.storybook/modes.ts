@@ -78,7 +78,7 @@ export const MODE_CONTROLS: ModeControl[] = [
     collection: 'System · Responsive',
     attribute: 'data-device',
     group: 'main',
-    items: items(['xs', 'XS 360–767'], ['sm', 'SM 768–1279'], ['md', 'MD 1280–1920'], ['lg', 'LG 1921–5120']),
+    items: items(['md', 'MD 1280–1920'], ['sm', 'SM 768–1279'], ['xs', 'XS 360–767']),
   },
   {
     id: 'iconStyle',

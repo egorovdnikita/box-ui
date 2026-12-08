@@ -17,7 +17,7 @@
  *     ^-- ☯︎ Brand · Rounding     [data-radius]      Low Medium High
  *     ^-- ☯︎ Brand · Typography   [data-font]        Inter, Inter Display, Inter Tight, Inter Variable
  *     ^-- ☯︎ Brand · Icon         [data-icon-style]  Bold … Outline
- *          ^-- ◑ System · Responsive  [data-device]      MD XS SM LG (брейкпоинты)
+ *          ^-- ◑ System · Responsive  [data-device]      MD SM XS (брейкпоинты)
  *               ^-- ◑ System · Position  [data-position]  Single, Row First, Row Last, Column First, Column Last, Middle
  */
 
@@ -382,7 +382,6 @@ const adaptive = [header('box-ui — автоматический выбор м�
   const BREAKPOINTS = [
     ['XS 360–767', '(max-width: 767px)'],
     ['SM 768–1279', '(min-width: 768px) and (max-width: 1279px)'],
-    ['LG 1921–5120', '(min-width: 1921px)'],
   ];
   for (const [mode, query] of BREAKPOINTS) {
     const lines = Object.entries(byId['sys-responsive'].variables).map(([p, v]) =>

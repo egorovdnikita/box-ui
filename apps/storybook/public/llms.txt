@@ -37,7 +37,7 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 - `data-icon-style`: bold | bold-duotone | broken | line-duotone | linear | outline (по умолчанию `bold`) — коллекция Figma «★ Icon»
 - `data-status`: positive | warning | negative | information (по умолчанию `positive`) — коллекция Figma «❖ Status»
 - `data-theme`: light | dark (по умолчанию `light`) — коллекция Figma «❖ Theme»
-- `data-device`: xs | sm | md | lg (по умолчанию `md`) — коллекция Figma «❖ Responsive»
+- `data-device`: md | sm | xs (по умолчанию `md`) — коллекция Figma «❖ Responsive»
 - `data-position`: single | row-first | row-last | column-first | column-last | middle (по умолчанию `single`) — коллекция Figma «❖ Position»
 - `data-appearance`: solid | soft | outline (по умолчанию `solid`) — коллекция Figma «❖ Appearance»
 - `data-state`: default | hover | active | disabled (по умолчанию `default`) — коллекция Figma «❖ State»
@@ -67,7 +67,7 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 - `brand-icon` — переменных: 1, мод: 6, из «★ Icon»
 - `sys-status` — переменных: 11, мод: 4, из «❖ Status»
 - `sys-theme` — переменных: 107, мод: 2, из «❖ Theme»
-- `sys-responsive` — переменных: 75, мод: 4, из «❖ Responsive»
+- `sys-responsive` — переменных: 75, мод: 3, из «❖ Responsive»
 - `sys-position` — переменных: 40, мод: 6, из «❖ Position»
 - `sys-appearance` — переменных: 40, мод: 3, из «❖ Appearance»
 - `sys-state` — переменных: 20, мод: 4, из «❖ State»
