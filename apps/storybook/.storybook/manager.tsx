@@ -43,9 +43,6 @@ addons.register('box-ui/panel', (api) => {
     const story = api.getCurrentStoryData();
     if (!story || story.id === shown) return;
     shown = story.id;
-    // The addon panel lives under the canvas, even where a browser remembered it on
-    // the right. Set first: moving the panel shows it, so visibility goes last.
-    api.togglePanelPosition('bottom');
     api.togglePanel(story.tags?.includes('component') ?? false);
   };
   api.on(STORY_RENDERED, follow);
