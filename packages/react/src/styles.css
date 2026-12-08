@@ -376,6 +376,23 @@
   max-width: none;
 }
 
+/* With one icon the text stays centred on the button: an empty slot of the icon's
+   size mirrors it on the other side, as the invisible icon in Figma. */
+.box-button--full-width.box-button--start-icon:not(.box-button--end-icon) {
+  padding-inline-end: var(--box-button-icon-side-padding);
+}
+
+.box-button--full-width.box-button--end-icon:not(.box-button--start-icon) {
+  padding-inline-start: var(--box-button-icon-side-padding);
+}
+
+.box-button--full-width.box-button--start-icon:not(.box-button--end-icon)::after,
+.box-button--full-width.box-button--end-icon:not(.box-button--start-icon)::before {
+  content: '';
+  flex: none;
+  width: var(--box-button-icon-size);
+}
+
 /* Figma «Loading»: the content keeps the width but is hidden under a spinner. */
 .box-button--loading {
   position: relative;
