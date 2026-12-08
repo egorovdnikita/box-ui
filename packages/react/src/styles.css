@@ -375,29 +375,17 @@
   font-weight: var(--type-font-weight-medium);
 }
 
-/* Figma Full Width = True: the button takes the container's width; the icons stay
-   next to the text and the group lines up by Text Justify. The text is cut at the
-   button's edge. */
+/* Figma Full Width = True: the text takes the space left by the icons and is cut by it. */
 .box-button--full-width {
   display: flex;
   width: 100%;
 }
 
+/* The text block fills the space; Label and Sublabel hug their text inside it, as
+   in Figma, and are cut at its edge. */
 .box-button--full-width .box-button__text {
+  flex: 1 1 0;
   max-width: none;
-}
-
-/* With Text Wrap the lines wrap at 240 px, as in the hugging button. */
-.box-button--full-width.box-button--wrap .box-button__text {
-  max-width: 240px;
-}
-
-.box-button--full-width.box-button--justify-left {
-  justify-content: flex-start;
-}
-
-.box-button--full-width.box-button--justify-right {
-  justify-content: flex-end;
 }
 
 /* Figma Text Justify: the lines of Label and Sublabel line up left or right
