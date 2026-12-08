@@ -132,13 +132,13 @@ const meta: Meta<ButtonArgs> = {
     iconLeft: {
       name: 'Icon left',
       description:
-        'Свойство компонента в Figma: иконка слева. В Full width её место остаётся и без иконки. Кнопка только с иконкой — отдельный компонент Icon Button.',
+        'Свойство компонента в Figma: иконка слева. Кнопка только с иконкой — отдельный компонент Icon Button.',
       control: 'boolean',
       table: { category: VARIANTS },
     },
     iconRight: {
       name: 'Icon right',
-      description: 'Свойство компонента в Figma: иконка справа. В Full width её место остаётся и без иконки.',
+      description: 'Свойство компонента в Figma: иконка справа.',
       control: 'boolean',
       table: { category: VARIANTS },
     },

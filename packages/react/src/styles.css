@@ -388,20 +388,6 @@
   max-width: none;
 }
 
-/* Full width keeps both icon slots, as in Figma: Icon left / Icon right only hide
-   the icon, the slot stays. So the text keeps its place whichever icons are on —
-   an empty slot of the icon's size stands in for a missing icon. */
-.box-button--full-width {
-  padding-inline: var(--box-button-icon-side-padding);
-}
-
-.box-button--full-width:not(.box-button--start-icon)::before,
-.box-button--full-width:not(.box-button--end-icon)::after {
-  content: '';
-  flex: none;
-  width: var(--box-button-icon-size);
-}
-
 /* Figma Text Justify: the lines of Label and Sublabel line up left or right
    instead of centred — in the hugging block and across the Full width one. */
 .box-button--justify-left .box-button__text {
