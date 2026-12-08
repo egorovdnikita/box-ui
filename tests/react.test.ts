@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { createElement as h, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -170,6 +172,16 @@ describe('Button', () => {
     const iconOnly = render(h(Button, { iconOnly: true, 'aria-label': 'Купить', sublabel: 'от 990 ₽' }, 'Купить'));
     expect(iconOnly.some((t) => t.attrs.class === 'box-button__sublabel')).toBe(false);
     expect(render(h(Button, {}, 'Купить')).some((t) => t.attrs.class === 'box-button__sublabel')).toBe(false);
+  });
+
+  it('cuts a long label at the button edge, not only at 240 px', () => {
+    // No layout engine here: guard the rule itself. A 240 px cap on the lines let a
+    // label stay 240 px wide inside a 150 px button; the cap sits on the text block,
+    // which shrinks with the button, and the lines take its width.
+    const css = readFileSync(join(__dirname, '../packages/react/src/styles.css'), 'utf8');
+    const rule = (selector: string) => css.match(new RegExp(`\\n${selector} \\{([^}]*)\\}`))?.[1] ?? '';
+    expect(rule('\\.box-button__text')).toMatch(/min-width: 0;[\s\S]*max-width: 240px;/);
+    expect(rule('\\.box-button__label,\\n\\.box-button__sublabel')).toContain('max-width: 100%;');
   });
 
   it('stretches to the container when fullWidth', () => {

@@ -340,12 +340,15 @@
   flex-direction: column;
   align-items: center;
   min-width: 0;
+  /* Hug: 240 px, as in Figma. On the block, not the lines, so the button hugs it. */
+  max-width: 240px;
 }
 
-/* One line each, cut with an ellipsis. Width = Hug caps them at 240 px, as in Figma. */
+/* One line each, cut with an ellipsis at the edge of the text block — 240 px, or
+   the button's edge when the container is narrower. */
 .box-button__label,
 .box-button__sublabel {
-  max-width: 240px;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -358,7 +361,7 @@
   font-weight: var(--type-font-weight-medium);
 }
 
-/* Figma Width = Fill: the text takes the space left by the icons and is cut by it. */
+/* Figma Full width = True: the text takes the space left by the icons and is cut by it. */
 .box-button--full-width {
   display: flex;
   width: 100%;
@@ -366,13 +369,9 @@
 
 .box-button--full-width .box-button__text {
   flex: 1 1 0;
+  max-width: none;
   align-items: stretch;
   text-align: center;
-}
-
-.box-button--full-width .box-button__label,
-.box-button--full-width .box-button__sublabel {
-  max-width: none;
 }
 
 /* With one icon the text stays centred on the button: an empty slot of the icon's
