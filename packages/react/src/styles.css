@@ -195,7 +195,7 @@
   border-radius: var(--rounding-s);
   color: var(--box-ctl-content);
   font-family: var(--font-family-body);
-  font-weight: var(--type-font-weight-semibold);
+  font-weight: var(--type-font-weight-medium);
   cursor: pointer;
   transition:
     background-color 120ms ease,
