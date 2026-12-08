@@ -208,8 +208,8 @@ const meta: Meta<ButtonArgs> = {
     appearance: {
       name: 'Appearance',
       description: 'Мода коллекции ❖ Appearance.',
-      control: { type: 'inline-radio', labels: { solid: 'Solid', soft: 'Soft', outline: 'Outline' } },
-      options: ['solid', 'soft', 'outline'],
+      control: { type: 'inline-radio', labels: { solid: 'Solid', soft: 'Soft', outline: 'Outline', ghost: 'Ghost' } },
+      options: ['solid', 'soft', 'outline', 'ghost'],
       table: { category: MODES },
     },
     // Not a control: the click is shown in the Actions tab.

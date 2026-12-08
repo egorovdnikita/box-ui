@@ -22,7 +22,7 @@ const space = (token: SpaceToken) => `var(--spacing-${token})`;
 export type ControlFamily = 'accent' | 'status' | 'static' | 'neutral' | 'ghost';
 
 /** Modes of `Controls · Appearance`. */
-export type ControlAppearance = 'solid' | 'soft' | 'outline';
+export type ControlAppearance = 'solid' | 'soft' | 'outline' | 'ghost';
 
 /** Modes of `System · Status`. */
 export type StatusTone = 'positive' | 'warning' | 'negative' | 'information';

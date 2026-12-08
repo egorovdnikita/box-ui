@@ -3,12 +3,12 @@ import { IconStyleProvider, type IconStyle } from '@box-ui/icons';
 
 export type ThemeMode = 'light' | 'dark';
 export type AccentMode = 'deep' | 'bright' | 'monochrome';
-export type RadiusMode = 'low' | 'medium' | 'high';
+export type RadiusMode = 'low' | 'medium' | 'high' | 'full';
 export type FontMode = 'inter' | 'inter-display' | 'inter-tight' | 'inter-variable';
-/** Breakpoints of ❖ Responsive: MD 1280+ (default), SM 768–1279, XS 360–767. */
-export type DeviceMode = 'md' | 'sm' | 'xs';
+/** Breakpoints of ❖ Responsive: MD 1024–1439 (default), SM 768–1023, XS 360–767, LG 1440+. */
+export type DeviceMode = 'md' | 'sm' | 'xs' | 'lg';
 export type StatusMode = 'positive' | 'warning' | 'negative' | 'information';
-export type AppearanceMode = 'solid' | 'soft' | 'outline';
+export type AppearanceMode = 'solid' | 'soft' | 'outline' | 'ghost';
 export type StateMode = 'default' | 'hover' | 'active' | 'disabled';
 
 export interface BoxUISettings {

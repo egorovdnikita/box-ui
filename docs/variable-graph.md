@@ -20,15 +20,15 @@
     │      │        │
     │      └────────┴─ ◑ System · Theme   96  [data-theme]  Light · Dark
     │                        │
-    │                        └─ ◑ Controls · Appearance  36  [data-appearance]  Solid · Soft · Outline
+    │                        └─ ◑ Controls · Appearance  36  [data-appearance]  Solid · Soft · Outline · Ghost
     │                                   │
     │                                   └─ ◑ Controls · State  16  [data-state]
     │                                            Default · Hover · Active · Disabled
-    ├─ ☯︎ Brand · Rounding     11   [data-radius]      Low · Medium · High
+    ├─ ☯︎ Brand · Rounding     11   [data-radius]      Low · Medium · High · Full
     ├─ ☯︎ Brand · Typography    2   [data-font]        Inter · Display · Tight · Variable
     ├─ ☯︎ Brand · Icon          1   [data-icon-style]  Bold … Outline
     │
-    └─ ◑ System · Responsive  73   [data-device]      MD · SM · XS
+    └─ ◑ System · Responsive  73   [data-device]      MD · SM · XS · LG
 ```
 
 Один цвет от начала до конца:
@@ -55,8 +55,8 @@
 Радиус проходит через два переключаемых слоя:
 
 ```
---rounding-xl           [data-device]  System · Responsive  MD, SM → xl · XS → xl-plus (+2 px)
-  └─ var(--brand-rounding-xl)        [data-radius]  Brand · Rounding     Low 20 · Medium 24 · High 32
+--rounding-xl           [data-device]  System · Responsive  MD, SM, LG → xl · XS → xl-plus (+2 px)
+  └─ var(--brand-rounding-xl)        [data-radius]  Brand · Rounding     Low 16 · Medium 20 · High 24 · Full 32
        └─ var(--rounding-20)                Primitives · Rounding
             └─ 20px
 ```
@@ -67,11 +67,11 @@
 | ----------------- | --------------------- | ---------------------------------------------------------------- | ------------ |
 | `data-theme`      | System · Theme        | `light` `dark`                                                   | `light`      |
 | `data-accent`     | Brand · Color         | `deep` `bright` `monochrome`                                     | `deep`       |
-| `data-radius`     | Brand · Rounding      | `low` `medium` `high`                                            | `low`        |
+| `data-radius`     | Brand · Rounding      | `low` `medium` `high` `full`                                     | `low`        |
 | `data-font`       | Brand · Typography    | `inter` `inter-display` `inter-tight` `inter-variable`           | `inter`      |
 | `data-device`     | System · Responsive   | `xs` `sm` `md` `lg`                                              | `md`         |
 | `data-status`     | System · Status       | `positive` `warning` `negative` `information`                    | `positive`   |
-| `data-appearance` | Controls · Appearance | `solid` `soft` `outline`                                         | `solid`      |
+| `data-appearance` | Controls · Appearance | `solid` `soft` `outline` `ghost`                                 | `solid`      |
 | `data-state`      | Controls · State      | `default` `hover` `active` `disabled`                            | `default`    |
 | `data-icon-style` | Brand · Icon          | `bold` `bold-duotone` `broken` `line-duotone` `linear` `outline` | `bold`       |
 
@@ -108,7 +108,7 @@
 ```
 
 `@box-ui/tokens/css/adaptive.css` необязателен: он берёт тёмную тему из
-`prefers-color-scheme`, а брейкпоинты XS (до 767px) и SM (768–1279px) — по ширине окна; шире 1279px действует MD, но только когда документ сам не выставил эти
+`prefers-color-scheme`, а брейкпоинты XS (до 767px), SM (768–1023px) и LG (от 1440px) — по ширине окна; в 1024–1439px действует MD, но только когда документ сам не выставил эти
 атрибуты.
 
 Прозрачные ступени палитры Figma хранит не как отдельный цвет, а как «вот эта ступень, на

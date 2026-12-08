@@ -1,21 +1,21 @@
 # collection: brand-rounding
 # figma: ★ Rounding
-# modes: Low, Medium, High
-rounding/none :: Low=@prim-rounding:rounding/0 | Medium=@prim-rounding:rounding/0 | High=@prim-rounding:rounding/0
-rounding/3xs :: Low=@prim-rounding:rounding/2 | Medium=@prim-rounding:rounding/4 | High=@prim-rounding:rounding/6
-rounding/2xs :: Low=@prim-rounding:rounding/4 | Medium=@prim-rounding:rounding/6 | High=@prim-rounding:rounding/8
-rounding/xs :: Low=@prim-rounding:rounding/6 | Medium=@prim-rounding:rounding/8 | High=@prim-rounding:rounding/12
-rounding/xs-plus :: Low=@prim-rounding:rounding/8 | Medium=@prim-rounding:rounding/10 | High=@prim-rounding:rounding/14
-rounding/s :: Low=@prim-rounding:rounding/8 | Medium=@prim-rounding:rounding/12 | High=@prim-rounding:rounding/16
-rounding/s-plus :: Low=@prim-rounding:rounding/10 | Medium=@prim-rounding:rounding/14 | High=@prim-rounding:rounding/18
-rounding/m :: Low=@prim-rounding:rounding/12 | Medium=@prim-rounding:rounding/16 | High=@prim-rounding:rounding/20
-rounding/m-plus :: Low=@prim-rounding:rounding/14 | Medium=@prim-rounding:rounding/18 | High=@prim-rounding:rounding/22
-rounding/l :: Low=@prim-rounding:rounding/16 | Medium=@prim-rounding:rounding/20 | High=@prim-rounding:rounding/24
-rounding/l-plus :: Low=@prim-rounding:rounding/18 | Medium=@prim-rounding:rounding/22 | High=@prim-rounding:rounding/26
-rounding/xl :: Low=@prim-rounding:rounding/20 | Medium=@prim-rounding:rounding/24 | High=@prim-rounding:rounding/32
-rounding/xl-plus :: Low=@prim-rounding:rounding/22 | Medium=@prim-rounding:rounding/26 | High=@prim-rounding:rounding/34
-rounding/2xl :: Low=@prim-rounding:rounding/24 | Medium=@prim-rounding:rounding/32 | High=@prim-rounding:rounding/40
-rounding/2xl-plus :: Low=@prim-rounding:rounding/26 | Medium=@prim-rounding:rounding/34 | High=@prim-rounding:rounding/42
-rounding/3xl :: Low=@prim-rounding:rounding/32 | Medium=@prim-rounding:rounding/40 | High=@prim-rounding:rounding/48
-rounding/3xl-plus :: Low=@prim-rounding:rounding/34 | Medium=@prim-rounding:rounding/42 | High=@prim-rounding:rounding/50
-rounding/full :: Low=@prim-rounding:rounding/full | Medium=@prim-rounding:rounding/full | High=@prim-rounding:rounding/full
+# modes: Low, Medium, High, Full
+rounding/none :: Low=@prim-rounding:rounding/0 | Medium=@prim-rounding:rounding/0 | High=@prim-rounding:rounding/0 | Full=@prim-rounding:rounding/0
+rounding/3xs :: Low=@prim-rounding:rounding/2 | Medium=@prim-rounding:rounding/2 | High=@prim-rounding:rounding/4 | Full=@prim-rounding:rounding/6
+rounding/2xs :: Low=@prim-rounding:rounding/2 | Medium=@prim-rounding:rounding/4 | High=@prim-rounding:rounding/6 | Full=@prim-rounding:rounding/8
+rounding/xs :: Low=@prim-rounding:rounding/4 | Medium=@prim-rounding:rounding/6 | High=@prim-rounding:rounding/8 | Full=@prim-rounding:rounding/12
+rounding/xs-plus :: Low=@prim-rounding:rounding/6 | Medium=@prim-rounding:rounding/8 | High=@prim-rounding:rounding/10 | Full=@prim-rounding:rounding/14
+rounding/s :: Low=@prim-rounding:rounding/6 | Medium=@prim-rounding:rounding/8 | High=@prim-rounding:rounding/12 | Full=@prim-rounding:rounding/16
+rounding/s-plus :: Low=@prim-rounding:rounding/8 | Medium=@prim-rounding:rounding/10 | High=@prim-rounding:rounding/14 | Full=@prim-rounding:rounding/18
+rounding/m :: Low=@prim-rounding:rounding/8 | Medium=@prim-rounding:rounding/12 | High=@prim-rounding:rounding/16 | Full=@prim-rounding:rounding/20
+rounding/m-plus :: Low=@prim-rounding:rounding/10 | Medium=@prim-rounding:rounding/14 | High=@prim-rounding:rounding/18 | Full=@prim-rounding:rounding/22
+rounding/l :: Low=@prim-rounding:rounding/12 | Medium=@prim-rounding:rounding/16 | High=@prim-rounding:rounding/20 | Full=@prim-rounding:rounding/24
+rounding/l-plus :: Low=@prim-rounding:rounding/14 | Medium=@prim-rounding:rounding/18 | High=@prim-rounding:rounding/22 | Full=@prim-rounding:rounding/26
+rounding/xl :: Low=@prim-rounding:rounding/16 | Medium=@prim-rounding:rounding/20 | High=@prim-rounding:rounding/24 | Full=@prim-rounding:rounding/32
+rounding/xl-plus :: Low=@prim-rounding:rounding/18 | Medium=@prim-rounding:rounding/22 | High=@prim-rounding:rounding/26 | Full=@prim-rounding:rounding/34
+rounding/2xl :: Low=@prim-rounding:rounding/20 | Medium=@prim-rounding:rounding/24 | High=@prim-rounding:rounding/32 | Full=@prim-rounding:rounding/40
+rounding/2xl-plus :: Low=@prim-rounding:rounding/22 | Medium=@prim-rounding:rounding/26 | High=@prim-rounding:rounding/34 | Full=@prim-rounding:rounding/42
+rounding/3xl :: Low=@prim-rounding:rounding/24 | Medium=@prim-rounding:rounding/32 | High=@prim-rounding:rounding/40 | Full=@prim-rounding:rounding/48
+rounding/3xl-plus :: Low=@prim-rounding:rounding/26 | Medium=@prim-rounding:rounding/34 | High=@prim-rounding:rounding/42 | Full=@prim-rounding:rounding/50
+rounding/full :: Low=@prim-rounding:rounding/full | Medium=@prim-rounding:rounding/full | High=@prim-rounding:rounding/full | Full=@prim-rounding:rounding/full

@@ -55,7 +55,7 @@ export const MODE_CONTROLS: ModeControl[] = [
     collection: 'Brand · Rounding',
     attribute: 'data-radius',
     group: 'main',
-    items: items(['low', 'Low'], ['medium', 'Medium'], ['high', 'High']),
+    items: items(['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['full', 'Full']),
   },
   {
     id: 'font',
@@ -78,7 +78,7 @@ export const MODE_CONTROLS: ModeControl[] = [
     collection: 'System · Responsive',
     attribute: 'data-device',
     group: 'main',
-    items: items(['md', 'MD 1280+'], ['sm', 'SM 768–1279'], ['xs', 'XS 360–767']),
+    items: items(['md', 'MD 1024–1439'], ['sm', 'SM 768–1023'], ['xs', 'XS 360–767'], ['lg', 'LG 1440+']),
   },
   {
     id: 'iconStyle',
@@ -115,7 +115,7 @@ export const MODE_CONTROLS: ModeControl[] = [
     collection: 'Controls · Appearance',
     attribute: 'data-appearance',
     group: 'controls',
-    items: items(['solid', 'Solid'], ['soft', 'Soft'], ['outline', 'Outline']),
+    items: items(['solid', 'Solid'], ['soft', 'Soft'], ['outline', 'Outline'], ['ghost', 'Ghost']),
   },
   {
     id: 'state',

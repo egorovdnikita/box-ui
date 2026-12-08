@@ -32,14 +32,14 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 ### Переключатели
 
 - `data-accent`: deep | bright | monochrome (по умолчанию `deep`) — коллекция Figma «★ Color»
-- `data-radius`: low | medium | high (по умолчанию `low`) — коллекция Figma «★ Rounding»
+- `data-radius`: low | medium | high | full (по умолчанию `low`) — коллекция Figma «★ Rounding»
 - `data-font`: inter | inter-display | inter-tight | inter-variable (по умолчанию `inter`) — коллекция Figma «★ Typography»
 - `data-icon-style`: bold | bold-duotone | broken | line-duotone | linear | outline (по умолчанию `bold`) — коллекция Figma «★ Icon»
 - `data-status`: positive | warning | negative | information (по умолчанию `positive`) — коллекция Figma «❖ Status»
 - `data-theme`: light | dark (по умолчанию `light`) — коллекция Figma «❖ Theme»
-- `data-device`: md | sm | xs (по умолчанию `md`) — коллекция Figma «❖ Responsive»
+- `data-device`: md | sm | xs | lg (по умолчанию `md`) — коллекция Figma «❖ Responsive»
 - `data-position`: single | row-first | row-last | column-first | column-last | middle (по умолчанию `single`) — коллекция Figma «❖ Position»
-- `data-appearance`: solid | soft | outline (по умолчанию `solid`) — коллекция Figma «❖ Appearance»
+- `data-appearance`: solid | soft | outline | ghost (по умолчанию `solid`) — коллекция Figma «❖ Appearance»
 - `data-state`: default | hover | active | disabled (по умолчанию `default`) — коллекция Figma «❖ State»
 
 Поставьте все 10 на один элемент, чтобы разрешить тему локально: кастомное
@@ -62,14 +62,14 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 - `prim-type` — переменных: 115, мод: 1, из «◉ Typography»
 - `sys-color` — переменных: 76, мод: 1, из «❖ Color»
 - `brand-color` — переменных: 47, мод: 3, из «★ Color»
-- `brand-rounding` — переменных: 18, мод: 3, из «★ Rounding»
+- `brand-rounding` — переменных: 18, мод: 4, из «★ Rounding»
 - `brand-type` — переменных: 2, мод: 4, из «★ Typography»
 - `brand-icon` — переменных: 1, мод: 6, из «★ Icon»
 - `sys-status` — переменных: 11, мод: 4, из «❖ Status»
 - `sys-theme` — переменных: 107, мод: 2, из «❖ Theme»
-- `sys-responsive` — переменных: 82, мод: 3, из «❖ Responsive»
+- `sys-responsive` — переменных: 82, мод: 4, из «❖ Responsive»
 - `sys-position` — переменных: 40, мод: 6, из «❖ Position»
-- `sys-appearance` — переменных: 40, мод: 3, из «❖ Appearance»
+- `sys-appearance` — переменных: 40, мод: 4, из «❖ Appearance»
 - `sys-state` — переменных: 20, мод: 4, из «❖ State»
 
 ## Иконки

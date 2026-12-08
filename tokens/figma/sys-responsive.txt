@@ -1,85 +1,85 @@
 # collection: sys-responsive
 # figma: ❖ Responsive
-# modes: MD 1280+, SM 768–1279, XS 360–767
-typography/font-family/heading :: MD 1280+=@brand-type:font-family/heading | SM 768–1279=@brand-type:font-family/heading | XS 360–767=@brand-type:font-family/heading
-typography/font-family/body :: MD 1280+=@brand-type:font-family/body | SM 768–1279=@brand-type:font-family/body | XS 360–767=@brand-type:font-family/body
-typography/font-weight/medium :: MD 1280+=@prim-type:typography/font-weight/medium | SM 768–1279=@prim-type:typography/font-weight/medium | XS 360–767=@prim-type:typography/font-weight/medium
-typography/font-weight/semibold :: MD 1280+=@prim-type:typography/font-weight/semibold | SM 768–1279=@prim-type:typography/font-weight/semibold | XS 360–767=@prim-type:typography/font-weight/semibold
-typography/display/l/font-size :: MD 1280+=@prim-type:typography/font-size/72 | SM 768–1279=@prim-type:typography/font-size/68 | XS 360–767=@prim-type:typography/font-size/64
-typography/display/l/line-height :: MD 1280+=@prim-type:typography/line-height/80 | SM 768–1279=@prim-type:typography/line-height/76 | XS 360–767=@prim-type:typography/line-height/72
-typography/display/l/letter-spacing :: MD 1280+=@prim-type:typography/letter-spacing/n250 | SM 768–1279=@prim-type:typography/letter-spacing/n250 | XS 360–767=@prim-type:typography/letter-spacing/n250
-typography/display/m/font-size :: MD 1280+=@prim-type:typography/font-size/64 | SM 768–1279=@prim-type:typography/font-size/60 | XS 360–767=@prim-type:typography/font-size/56
-typography/display/m/line-height :: MD 1280+=@prim-type:typography/line-height/72 | SM 768–1279=@prim-type:typography/line-height/68 | XS 360–767=@prim-type:typography/line-height/64
-typography/display/m/letter-spacing :: MD 1280+=@prim-type:typography/letter-spacing/n225 | SM 768–1279=@prim-type:typography/letter-spacing/n225 | XS 360–767=@prim-type:typography/letter-spacing/n225
-typography/display/s/font-size :: MD 1280+=@prim-type:typography/font-size/56 | SM 768–1279=@prim-type:typography/font-size/52 | XS 360–767=@prim-type:typography/font-size/48
-typography/display/s/line-height :: MD 1280+=@prim-type:typography/line-height/64 | SM 768–1279=@prim-type:typography/line-height/60 | XS 360–767=@prim-type:typography/line-height/56
-typography/display/s/letter-spacing :: MD 1280+=@prim-type:typography/letter-spacing/n200 | SM 768–1279=@prim-type:typography/letter-spacing/n200 | XS 360–767=@prim-type:typography/letter-spacing/n200
-typography/heading/h1/font-size :: MD 1280+=@prim-type:typography/font-size/48 | SM 768–1279=@prim-type:typography/font-size/44 | XS 360–767=@prim-type:typography/font-size/40
-typography/heading/h1/line-height :: MD 1280+=@prim-type:typography/line-height/56 | SM 768–1279=@prim-type:typography/line-height/52 | XS 360–767=@prim-type:typography/line-height/48
-typography/heading/h1/letter-spacing :: MD 1280+=@prim-type:typography/letter-spacing/n175 | SM 768–1279=@prim-type:typography/letter-spacing/n175 | XS 360–767=@prim-type:typography/letter-spacing/n175
-typography/heading/h2/font-size :: MD 1280+=@prim-type:typography/font-size/40 | SM 768–1279=@prim-type:typography/font-size/36 | XS 360–767=@prim-type:typography/font-size/32
-typography/heading/h2/line-height :: MD 1280+=@prim-type:typography/line-height/48 | SM 768–1279=@prim-type:typography/line-height/44 | XS 360–767=@prim-type:typography/line-height/40
-typography/heading/h2/letter-spacing :: MD 1280+=@prim-type:typography/letter-spacing/n150 | SM 768–1279=@prim-type:typography/letter-spacing/n150 | XS 360–767=@prim-type:typography/letter-spacing/n150
-typography/heading/h3/font-size :: MD 1280+=@prim-type:typography/font-size/32 | SM 768–1279=@prim-type:typography/font-size/30 | XS 360–767=@prim-type:typography/font-size/28
-typography/heading/h3/line-height :: MD 1280+=@prim-type:typography/line-height/40 | SM 768–1279=@prim-type:typography/line-height/38 | XS 360–767=@prim-type:typography/line-height/36
-typography/heading/h3/letter-spacing :: MD 1280+=@prim-type:typography/letter-spacing/n125 | SM 768–1279=@prim-type:typography/letter-spacing/n125 | XS 360–767=@prim-type:typography/letter-spacing/n125
-typography/heading/h4/font-size :: MD 1280+=@prim-type:typography/font-size/24 | SM 768–1279=@prim-type:typography/font-size/22 | XS 360–767=@prim-type:typography/font-size/20
-typography/heading/h4/line-height :: MD 1280+=@prim-type:typography/line-height/32 | SM 768–1279=@prim-type:typography/line-height/30 | XS 360–767=@prim-type:typography/line-height/28
-typography/heading/h4/letter-spacing :: MD 1280+=@prim-type:typography/letter-spacing/n100 | SM 768–1279=@prim-type:typography/letter-spacing/n100 | XS 360–767=@prim-type:typography/letter-spacing/n100
-typography/heading/h5/font-size :: MD 1280+=@prim-type:typography/font-size/20 | SM 768–1279=@prim-type:typography/font-size/18 | XS 360–767=@prim-type:typography/font-size/16
-typography/heading/h5/line-height :: MD 1280+=@prim-type:typography/line-height/24 | SM 768–1279=@prim-type:typography/line-height/22 | XS 360–767=@prim-type:typography/line-height/20
-typography/heading/h5/letter-spacing :: MD 1280+=@prim-type:typography/letter-spacing/n75 | SM 768–1279=@prim-type:typography/letter-spacing/n75 | XS 360–767=@prim-type:typography/letter-spacing/n75
-typography/body/l/font-size :: MD 1280+=@prim-type:typography/font-size/16 | SM 768–1279=@prim-type:typography/font-size/16 | XS 360–767=@prim-type:typography/font-size/16
-typography/body/l/line-height :: MD 1280+=@prim-type:typography/line-height/20 | SM 768–1279=@prim-type:typography/line-height/20 | XS 360–767=@prim-type:typography/line-height/20
-typography/body/l/letter-spacing :: MD 1280+=@prim-type:typography/letter-spacing/n50 | SM 768–1279=@prim-type:typography/letter-spacing/n50 | XS 360–767=@prim-type:typography/letter-spacing/n50
-typography/body/m/font-size :: MD 1280+=@prim-type:typography/font-size/14 | SM 768–1279=@prim-type:typography/font-size/14 | XS 360–767=@prim-type:typography/font-size/14
-typography/body/m/line-height :: MD 1280+=@prim-type:typography/line-height/18 | SM 768–1279=@prim-type:typography/line-height/18 | XS 360–767=@prim-type:typography/line-height/18
-typography/body/m/letter-spacing :: MD 1280+=@prim-type:typography/letter-spacing/n50 | SM 768–1279=@prim-type:typography/letter-spacing/n50 | XS 360–767=@prim-type:typography/letter-spacing/n50
-typography/caption/l/font-size :: MD 1280+=@prim-type:typography/font-size/12 | SM 768–1279=@prim-type:typography/font-size/12 | XS 360–767=@prim-type:typography/font-size/12
-typography/caption/l/line-height :: MD 1280+=@prim-type:typography/line-height/16 | SM 768–1279=@prim-type:typography/line-height/16 | XS 360–767=@prim-type:typography/line-height/16
-typography/caption/l/letter-spacing :: MD 1280+=@prim-type:typography/letter-spacing/n50 | SM 768–1279=@prim-type:typography/letter-spacing/n50 | XS 360–767=@prim-type:typography/letter-spacing/n50
-typography/caption/m/font-size :: MD 1280+=@prim-type:typography/font-size/10 | SM 768–1279=@prim-type:typography/font-size/10 | XS 360–767=@prim-type:typography/font-size/10
-typography/caption/m/line-height :: MD 1280+=@prim-type:typography/line-height/12 | SM 768–1279=@prim-type:typography/line-height/12 | XS 360–767=@prim-type:typography/line-height/12
-typography/caption/m/letter-spacing :: MD 1280+=@prim-type:typography/letter-spacing/n50 | SM 768–1279=@prim-type:typography/letter-spacing/n50 | XS 360–767=@prim-type:typography/letter-spacing/n50
-rounding/base/none :: MD 1280+=@brand-rounding:rounding/none | SM 768–1279=@brand-rounding:rounding/none | XS 360–767=@brand-rounding:rounding/none
-rounding/base/3xs :: MD 1280+=@brand-rounding:rounding/3xs | SM 768–1279=@brand-rounding:rounding/3xs | XS 360–767=@brand-rounding:rounding/3xs
-rounding/base/2xs :: MD 1280+=@brand-rounding:rounding/2xs | SM 768–1279=@brand-rounding:rounding/2xs | XS 360–767=@brand-rounding:rounding/2xs
-rounding/base/xs :: MD 1280+=@brand-rounding:rounding/xs | SM 768–1279=@brand-rounding:rounding/xs | XS 360–767=@brand-rounding:rounding/xs-plus
-rounding/base/s :: MD 1280+=@brand-rounding:rounding/s | SM 768–1279=@brand-rounding:rounding/s | XS 360–767=@brand-rounding:rounding/s-plus
-rounding/base/m :: MD 1280+=@brand-rounding:rounding/m | SM 768–1279=@brand-rounding:rounding/m | XS 360–767=@brand-rounding:rounding/m-plus
-rounding/base/l :: MD 1280+=@brand-rounding:rounding/l | SM 768–1279=@brand-rounding:rounding/l | XS 360–767=@brand-rounding:rounding/l-plus
-rounding/base/xl :: MD 1280+=@brand-rounding:rounding/xl | SM 768–1279=@brand-rounding:rounding/xl | XS 360–767=@brand-rounding:rounding/xl-plus
-rounding/base/2xl :: MD 1280+=@brand-rounding:rounding/2xl | SM 768–1279=@brand-rounding:rounding/2xl | XS 360–767=@brand-rounding:rounding/2xl-plus
-rounding/base/3xl :: MD 1280+=@brand-rounding:rounding/3xl | SM 768–1279=@brand-rounding:rounding/3xl | XS 360–767=@brand-rounding:rounding/3xl-plus
-rounding/base/full :: MD 1280+=@brand-rounding:rounding/full | SM 768–1279=@brand-rounding:rounding/full | XS 360–767=@brand-rounding:rounding/full
-spacing/base/min :: MD 1280+=@prim-spacing:spacing/2 | SM 768–1279=@prim-spacing:spacing/2 | XS 360–767=@prim-spacing:spacing/2
-spacing/base/4xs :: MD 1280+=@prim-spacing:spacing/4 | SM 768–1279=@prim-spacing:spacing/4 | XS 360–767=@prim-spacing:spacing/4
-spacing/base/3xs :: MD 1280+=@prim-spacing:spacing/8 | SM 768–1279=@prim-spacing:spacing/8 | XS 360–767=@prim-spacing:spacing/8
-spacing/base/2xs :: MD 1280+=@prim-spacing:spacing/12 | SM 768–1279=@prim-spacing:spacing/12 | XS 360–767=@prim-spacing:spacing/12
-spacing/base/xs :: MD 1280+=@prim-spacing:spacing/16 | SM 768–1279=@prim-spacing:spacing/16 | XS 360–767=@prim-spacing:spacing/16
-spacing/base/s :: MD 1280+=@prim-spacing:spacing/20 | SM 768–1279=@prim-spacing:spacing/20 | XS 360–767=@prim-spacing:spacing/20
-spacing/base/m :: MD 1280+=@prim-spacing:spacing/24 | SM 768–1279=@prim-spacing:spacing/24 | XS 360–767=@prim-spacing:spacing/24
-spacing/base/l :: MD 1280+=@prim-spacing:spacing/32 | SM 768–1279=@prim-spacing:spacing/30 | XS 360–767=@prim-spacing:spacing/28
-spacing/base/xl :: MD 1280+=@prim-spacing:spacing/40 | SM 768–1279=@prim-spacing:spacing/38 | XS 360–767=@prim-spacing:spacing/36
-spacing/base/2xl :: MD 1280+=@prim-spacing:spacing/48 | SM 768–1279=@prim-spacing:spacing/46 | XS 360–767=@prim-spacing:spacing/44
-spacing/base/3xl :: MD 1280+=@prim-spacing:spacing/56 | SM 768–1279=@prim-spacing:spacing/54 | XS 360–767=@prim-spacing:spacing/52
-spacing/base/4xl :: MD 1280+=@prim-spacing:spacing/64 | SM 768–1279=@prim-spacing:spacing/62 | XS 360–767=@prim-spacing:spacing/60
-spacing/base/max :: MD 1280+=@prim-spacing:spacing/96 | SM 768–1279=@prim-spacing:spacing/92 | XS 360–767=@prim-spacing:spacing/88
-size/base/min :: MD 1280+=@prim-size:size/16 | SM 768–1279=@prim-size:size/18 | XS 360–767=@prim-size:size/20
-size/base/3xs :: MD 1280+=@prim-size:size/20 | SM 768–1279=@prim-size:size/22 | XS 360–767=@prim-size:size/24
-size/base/2xs :: MD 1280+=@prim-size:size/24 | SM 768–1279=@prim-size:size/26 | XS 360–767=@prim-size:size/28
-size/base/xs :: MD 1280+=@prim-size:size/28 | SM 768–1279=@prim-size:size/30 | XS 360–767=@prim-size:size/32
-size/base/s :: MD 1280+=@prim-size:size/32 | SM 768–1279=@prim-size:size/34 | XS 360–767=@prim-size:size/36
-size/base/m :: MD 1280+=@prim-size:size/36 | SM 768–1279=@prim-size:size/38 | XS 360–767=@prim-size:size/40
-size/base/l :: MD 1280+=@prim-size:size/40 | SM 768–1279=@prim-size:size/42 | XS 360–767=@prim-size:size/44
-size/base/xl :: MD 1280+=@prim-size:size/44 | SM 768–1279=@prim-size:size/46 | XS 360–767=@prim-size:size/48
-size/base/2xl :: MD 1280+=@prim-size:size/48 | SM 768–1279=@prim-size:size/50 | XS 360–767=@prim-size:size/52
-size/base/3xl :: MD 1280+=@prim-size:size/56 | SM 768–1279=@prim-size:size/58 | XS 360–767=@prim-size:size/60
-size/base/max :: MD 1280+=@prim-size:size/64 | SM 768–1279=@prim-size:size/66 | XS 360–767=@prim-size:size/68
-size/min-width/max :: MD 1280+=@prim-size:size/90 | SM 768–1279=@prim-size:size/90 | XS 360–767=@prim-size:size/90
-size/min-width/3xl :: MD 1280+=@prim-size:size/82 | SM 768–1279=@prim-size:size/82 | XS 360–767=@prim-size:size/82
-size/min-width/2xl :: MD 1280+=@prim-size:size/70 | SM 768–1279=@prim-size:size/70 | XS 360–767=@prim-size:size/70
-size/min-width/xl :: MD 1280+=@prim-size:size/70 | SM 768–1279=@prim-size:size/70 | XS 360–767=@prim-size:size/70
-size/min-width/l :: MD 1280+=@prim-size:size/70 | SM 768–1279=@prim-size:size/70 | XS 360–767=@prim-size:size/70
-size/min-width/m :: MD 1280+=@prim-size:size/56 | SM 768–1279=@prim-size:size/56 | XS 360–767=@prim-size:size/56
-size/min-width/s :: MD 1280+=@prim-size:size/56 | SM 768–1279=@prim-size:size/56 | XS 360–767=@prim-size:size/56
+# modes: MD 1024–1439, SM 768–1023, XS 360–767, LG 1440+
+typography/font-family/heading :: MD 1024–1439=@brand-type:font-family/heading | SM 768–1023=@brand-type:font-family/heading | XS 360–767=@brand-type:font-family/heading | LG 1440+=@brand-type:font-family/heading
+typography/font-family/body :: MD 1024–1439=@brand-type:font-family/body | SM 768–1023=@brand-type:font-family/body | XS 360–767=@brand-type:font-family/body | LG 1440+=@brand-type:font-family/body
+typography/font-weight/medium :: MD 1024–1439=@prim-type:typography/font-weight/medium | SM 768–1023=@prim-type:typography/font-weight/medium | XS 360–767=@prim-type:typography/font-weight/medium | LG 1440+=@prim-type:typography/font-weight/medium
+typography/font-weight/semibold :: MD 1024–1439=@prim-type:typography/font-weight/semibold | SM 768–1023=@prim-type:typography/font-weight/semibold | XS 360–767=@prim-type:typography/font-weight/semibold | LG 1440+=@prim-type:typography/font-weight/semibold
+typography/display/l/font-size :: MD 1024–1439=@prim-type:typography/font-size/72 | SM 768–1023=@prim-type:typography/font-size/68 | XS 360–767=@prim-type:typography/font-size/64 | LG 1440+=@prim-type:typography/font-size/72
+typography/display/l/line-height :: MD 1024–1439=@prim-type:typography/line-height/80 | SM 768–1023=@prim-type:typography/line-height/76 | XS 360–767=@prim-type:typography/line-height/72 | LG 1440+=@prim-type:typography/line-height/80
+typography/display/l/letter-spacing :: MD 1024–1439=@prim-type:typography/letter-spacing/n250 | SM 768–1023=@prim-type:typography/letter-spacing/n250 | XS 360–767=@prim-type:typography/letter-spacing/n250 | LG 1440+=@prim-type:typography/letter-spacing/n250
+typography/display/m/font-size :: MD 1024–1439=@prim-type:typography/font-size/64 | SM 768–1023=@prim-type:typography/font-size/60 | XS 360–767=@prim-type:typography/font-size/56 | LG 1440+=@prim-type:typography/font-size/64
+typography/display/m/line-height :: MD 1024–1439=@prim-type:typography/line-height/72 | SM 768–1023=@prim-type:typography/line-height/68 | XS 360–767=@prim-type:typography/line-height/64 | LG 1440+=@prim-type:typography/line-height/72
+typography/display/m/letter-spacing :: MD 1024–1439=@prim-type:typography/letter-spacing/n225 | SM 768–1023=@prim-type:typography/letter-spacing/n225 | XS 360–767=@prim-type:typography/letter-spacing/n225 | LG 1440+=@prim-type:typography/letter-spacing/n225
+typography/display/s/font-size :: MD 1024–1439=@prim-type:typography/font-size/56 | SM 768–1023=@prim-type:typography/font-size/52 | XS 360–767=@prim-type:typography/font-size/48 | LG 1440+=@prim-type:typography/font-size/56
+typography/display/s/line-height :: MD 1024–1439=@prim-type:typography/line-height/64 | SM 768–1023=@prim-type:typography/line-height/60 | XS 360–767=@prim-type:typography/line-height/56 | LG 1440+=@prim-type:typography/line-height/64
+typography/display/s/letter-spacing :: MD 1024–1439=@prim-type:typography/letter-spacing/n200 | SM 768–1023=@prim-type:typography/letter-spacing/n200 | XS 360–767=@prim-type:typography/letter-spacing/n200 | LG 1440+=@prim-type:typography/letter-spacing/n200
+typography/heading/h1/font-size :: MD 1024–1439=@prim-type:typography/font-size/48 | SM 768–1023=@prim-type:typography/font-size/44 | XS 360–767=@prim-type:typography/font-size/40 | LG 1440+=@prim-type:typography/font-size/48
+typography/heading/h1/line-height :: MD 1024–1439=@prim-type:typography/line-height/56 | SM 768–1023=@prim-type:typography/line-height/52 | XS 360–767=@prim-type:typography/line-height/48 | LG 1440+=@prim-type:typography/line-height/56
+typography/heading/h1/letter-spacing :: MD 1024–1439=@prim-type:typography/letter-spacing/n175 | SM 768–1023=@prim-type:typography/letter-spacing/n175 | XS 360–767=@prim-type:typography/letter-spacing/n175 | LG 1440+=@prim-type:typography/letter-spacing/n175
+typography/heading/h2/font-size :: MD 1024–1439=@prim-type:typography/font-size/40 | SM 768–1023=@prim-type:typography/font-size/36 | XS 360–767=@prim-type:typography/font-size/32 | LG 1440+=@prim-type:typography/font-size/40
+typography/heading/h2/line-height :: MD 1024–1439=@prim-type:typography/line-height/48 | SM 768–1023=@prim-type:typography/line-height/44 | XS 360–767=@prim-type:typography/line-height/40 | LG 1440+=@prim-type:typography/line-height/48
+typography/heading/h2/letter-spacing :: MD 1024–1439=@prim-type:typography/letter-spacing/n150 | SM 768–1023=@prim-type:typography/letter-spacing/n150 | XS 360–767=@prim-type:typography/letter-spacing/n150 | LG 1440+=@prim-type:typography/letter-spacing/n150
+typography/heading/h3/font-size :: MD 1024–1439=@prim-type:typography/font-size/32 | SM 768–1023=@prim-type:typography/font-size/30 | XS 360–767=@prim-type:typography/font-size/28 | LG 1440+=@prim-type:typography/font-size/32
+typography/heading/h3/line-height :: MD 1024–1439=@prim-type:typography/line-height/40 | SM 768–1023=@prim-type:typography/line-height/38 | XS 360–767=@prim-type:typography/line-height/36 | LG 1440+=@prim-type:typography/line-height/40
+typography/heading/h3/letter-spacing :: MD 1024–1439=@prim-type:typography/letter-spacing/n125 | SM 768–1023=@prim-type:typography/letter-spacing/n125 | XS 360–767=@prim-type:typography/letter-spacing/n125 | LG 1440+=@prim-type:typography/letter-spacing/n125
+typography/heading/h4/font-size :: MD 1024–1439=@prim-type:typography/font-size/24 | SM 768–1023=@prim-type:typography/font-size/22 | XS 360–767=@prim-type:typography/font-size/20 | LG 1440+=@prim-type:typography/font-size/24
+typography/heading/h4/line-height :: MD 1024–1439=@prim-type:typography/line-height/32 | SM 768–1023=@prim-type:typography/line-height/30 | XS 360–767=@prim-type:typography/line-height/28 | LG 1440+=@prim-type:typography/line-height/32
+typography/heading/h4/letter-spacing :: MD 1024–1439=@prim-type:typography/letter-spacing/n100 | SM 768–1023=@prim-type:typography/letter-spacing/n100 | XS 360–767=@prim-type:typography/letter-spacing/n100 | LG 1440+=@prim-type:typography/letter-spacing/n100
+typography/heading/h5/font-size :: MD 1024–1439=@prim-type:typography/font-size/20 | SM 768–1023=@prim-type:typography/font-size/18 | XS 360–767=@prim-type:typography/font-size/16 | LG 1440+=@prim-type:typography/font-size/20
+typography/heading/h5/line-height :: MD 1024–1439=@prim-type:typography/line-height/24 | SM 768–1023=@prim-type:typography/line-height/22 | XS 360–767=@prim-type:typography/line-height/20 | LG 1440+=@prim-type:typography/line-height/24
+typography/heading/h5/letter-spacing :: MD 1024–1439=@prim-type:typography/letter-spacing/n75 | SM 768–1023=@prim-type:typography/letter-spacing/n75 | XS 360–767=@prim-type:typography/letter-spacing/n75 | LG 1440+=@prim-type:typography/letter-spacing/n75
+typography/body/l/font-size :: MD 1024–1439=@prim-type:typography/font-size/16 | SM 768–1023=@prim-type:typography/font-size/16 | XS 360–767=@prim-type:typography/font-size/16 | LG 1440+=@prim-type:typography/font-size/16
+typography/body/l/line-height :: MD 1024–1439=@prim-type:typography/line-height/20 | SM 768–1023=@prim-type:typography/line-height/20 | XS 360–767=@prim-type:typography/line-height/20 | LG 1440+=@prim-type:typography/line-height/20
+typography/body/l/letter-spacing :: MD 1024–1439=@prim-type:typography/letter-spacing/n50 | SM 768–1023=@prim-type:typography/letter-spacing/n50 | XS 360–767=@prim-type:typography/letter-spacing/n50 | LG 1440+=@prim-type:typography/letter-spacing/n50
+typography/body/m/font-size :: MD 1024–1439=@prim-type:typography/font-size/14 | SM 768–1023=@prim-type:typography/font-size/14 | XS 360–767=@prim-type:typography/font-size/14 | LG 1440+=@prim-type:typography/font-size/14
+typography/body/m/line-height :: MD 1024–1439=@prim-type:typography/line-height/18 | SM 768–1023=@prim-type:typography/line-height/18 | XS 360–767=@prim-type:typography/line-height/18 | LG 1440+=@prim-type:typography/line-height/18
+typography/body/m/letter-spacing :: MD 1024–1439=@prim-type:typography/letter-spacing/n50 | SM 768–1023=@prim-type:typography/letter-spacing/n50 | XS 360–767=@prim-type:typography/letter-spacing/n50 | LG 1440+=@prim-type:typography/letter-spacing/n50
+typography/caption/l/font-size :: MD 1024–1439=@prim-type:typography/font-size/12 | SM 768–1023=@prim-type:typography/font-size/12 | XS 360–767=@prim-type:typography/font-size/12 | LG 1440+=@prim-type:typography/font-size/12
+typography/caption/l/line-height :: MD 1024–1439=@prim-type:typography/line-height/16 | SM 768–1023=@prim-type:typography/line-height/16 | XS 360–767=@prim-type:typography/line-height/16 | LG 1440+=@prim-type:typography/line-height/16
+typography/caption/l/letter-spacing :: MD 1024–1439=@prim-type:typography/letter-spacing/n50 | SM 768–1023=@prim-type:typography/letter-spacing/n50 | XS 360–767=@prim-type:typography/letter-spacing/n50 | LG 1440+=@prim-type:typography/letter-spacing/n50
+typography/caption/m/font-size :: MD 1024–1439=@prim-type:typography/font-size/10 | SM 768–1023=@prim-type:typography/font-size/10 | XS 360–767=@prim-type:typography/font-size/10 | LG 1440+=@prim-type:typography/font-size/10
+typography/caption/m/line-height :: MD 1024–1439=@prim-type:typography/line-height/12 | SM 768–1023=@prim-type:typography/line-height/12 | XS 360–767=@prim-type:typography/line-height/12 | LG 1440+=@prim-type:typography/line-height/12
+typography/caption/m/letter-spacing :: MD 1024–1439=@prim-type:typography/letter-spacing/n50 | SM 768–1023=@prim-type:typography/letter-spacing/n50 | XS 360–767=@prim-type:typography/letter-spacing/n50 | LG 1440+=@prim-type:typography/letter-spacing/n50
+rounding/base/none :: MD 1024–1439=@brand-rounding:rounding/none | SM 768–1023=@brand-rounding:rounding/none | XS 360–767=@brand-rounding:rounding/none | LG 1440+=@brand-rounding:rounding/none
+rounding/base/3xs :: MD 1024–1439=@brand-rounding:rounding/3xs | SM 768–1023=@brand-rounding:rounding/3xs | XS 360–767=@brand-rounding:rounding/3xs | LG 1440+=@brand-rounding:rounding/3xs
+rounding/base/2xs :: MD 1024–1439=@brand-rounding:rounding/2xs | SM 768–1023=@brand-rounding:rounding/2xs | XS 360–767=@brand-rounding:rounding/2xs | LG 1440+=@brand-rounding:rounding/2xs
+rounding/base/xs :: MD 1024–1439=@brand-rounding:rounding/xs | SM 768–1023=@brand-rounding:rounding/xs | XS 360–767=@brand-rounding:rounding/xs-plus | LG 1440+=@brand-rounding:rounding/xs
+rounding/base/s :: MD 1024–1439=@brand-rounding:rounding/s | SM 768–1023=@brand-rounding:rounding/s | XS 360–767=@brand-rounding:rounding/s-plus | LG 1440+=@brand-rounding:rounding/s
+rounding/base/m :: MD 1024–1439=@brand-rounding:rounding/m | SM 768–1023=@brand-rounding:rounding/m | XS 360–767=@brand-rounding:rounding/m-plus | LG 1440+=@brand-rounding:rounding/m
+rounding/base/l :: MD 1024–1439=@brand-rounding:rounding/l | SM 768–1023=@brand-rounding:rounding/l | XS 360–767=@brand-rounding:rounding/l-plus | LG 1440+=@brand-rounding:rounding/l
+rounding/base/xl :: MD 1024–1439=@brand-rounding:rounding/xl | SM 768–1023=@brand-rounding:rounding/xl | XS 360–767=@brand-rounding:rounding/xl-plus | LG 1440+=@brand-rounding:rounding/xl
+rounding/base/2xl :: MD 1024–1439=@brand-rounding:rounding/2xl | SM 768–1023=@brand-rounding:rounding/2xl | XS 360–767=@brand-rounding:rounding/2xl-plus | LG 1440+=@brand-rounding:rounding/2xl
+rounding/base/3xl :: MD 1024–1439=@brand-rounding:rounding/3xl | SM 768–1023=@brand-rounding:rounding/3xl | XS 360–767=@brand-rounding:rounding/3xl-plus | LG 1440+=@brand-rounding:rounding/3xl
+rounding/base/full :: MD 1024–1439=@brand-rounding:rounding/full | SM 768–1023=@brand-rounding:rounding/full | XS 360–767=@brand-rounding:rounding/full | LG 1440+=@brand-rounding:rounding/full
+spacing/base/min :: MD 1024–1439=@prim-spacing:spacing/2 | SM 768–1023=@prim-spacing:spacing/2 | XS 360–767=@prim-spacing:spacing/2 | LG 1440+=@prim-spacing:spacing/2
+spacing/base/4xs :: MD 1024–1439=@prim-spacing:spacing/4 | SM 768–1023=@prim-spacing:spacing/4 | XS 360–767=@prim-spacing:spacing/4 | LG 1440+=@prim-spacing:spacing/4
+spacing/base/3xs :: MD 1024–1439=@prim-spacing:spacing/8 | SM 768–1023=@prim-spacing:spacing/8 | XS 360–767=@prim-spacing:spacing/8 | LG 1440+=@prim-spacing:spacing/8
+spacing/base/2xs :: MD 1024–1439=@prim-spacing:spacing/12 | SM 768–1023=@prim-spacing:spacing/12 | XS 360–767=@prim-spacing:spacing/12 | LG 1440+=@prim-spacing:spacing/12
+spacing/base/xs :: MD 1024–1439=@prim-spacing:spacing/16 | SM 768–1023=@prim-spacing:spacing/16 | XS 360–767=@prim-spacing:spacing/16 | LG 1440+=@prim-spacing:spacing/16
+spacing/base/s :: MD 1024–1439=@prim-spacing:spacing/20 | SM 768–1023=@prim-spacing:spacing/20 | XS 360–767=@prim-spacing:spacing/20 | LG 1440+=@prim-spacing:spacing/20
+spacing/base/m :: MD 1024–1439=@prim-spacing:spacing/24 | SM 768–1023=@prim-spacing:spacing/24 | XS 360–767=@prim-spacing:spacing/24 | LG 1440+=@prim-spacing:spacing/24
+spacing/base/l :: MD 1024–1439=@prim-spacing:spacing/32 | SM 768–1023=@prim-spacing:spacing/30 | XS 360–767=@prim-spacing:spacing/28 | LG 1440+=@prim-spacing:spacing/32
+spacing/base/xl :: MD 1024–1439=@prim-spacing:spacing/40 | SM 768–1023=@prim-spacing:spacing/38 | XS 360–767=@prim-spacing:spacing/36 | LG 1440+=@prim-spacing:spacing/40
+spacing/base/2xl :: MD 1024–1439=@prim-spacing:spacing/48 | SM 768–1023=@prim-spacing:spacing/46 | XS 360–767=@prim-spacing:spacing/44 | LG 1440+=@prim-spacing:spacing/48
+spacing/base/3xl :: MD 1024–1439=@prim-spacing:spacing/56 | SM 768–1023=@prim-spacing:spacing/54 | XS 360–767=@prim-spacing:spacing/52 | LG 1440+=@prim-spacing:spacing/56
+spacing/base/4xl :: MD 1024–1439=@prim-spacing:spacing/64 | SM 768–1023=@prim-spacing:spacing/62 | XS 360–767=@prim-spacing:spacing/60 | LG 1440+=@prim-spacing:spacing/64
+spacing/base/max :: MD 1024–1439=@prim-spacing:spacing/96 | SM 768–1023=@prim-spacing:spacing/92 | XS 360–767=@prim-spacing:spacing/88 | LG 1440+=@prim-spacing:spacing/96
+size/base/min :: MD 1024–1439=@prim-size:size/16 | SM 768–1023=@prim-size:size/18 | XS 360–767=@prim-size:size/20 | LG 1440+=@prim-size:size/16
+size/base/3xs :: MD 1024–1439=@prim-size:size/20 | SM 768–1023=@prim-size:size/22 | XS 360–767=@prim-size:size/24 | LG 1440+=@prim-size:size/20
+size/base/2xs :: MD 1024–1439=@prim-size:size/24 | SM 768–1023=@prim-size:size/26 | XS 360–767=@prim-size:size/28 | LG 1440+=@prim-size:size/24
+size/base/xs :: MD 1024–1439=@prim-size:size/28 | SM 768–1023=@prim-size:size/30 | XS 360–767=@prim-size:size/32 | LG 1440+=@prim-size:size/28
+size/base/s :: MD 1024–1439=@prim-size:size/32 | SM 768–1023=@prim-size:size/34 | XS 360–767=@prim-size:size/36 | LG 1440+=@prim-size:size/32
+size/base/m :: MD 1024–1439=@prim-size:size/36 | SM 768–1023=@prim-size:size/38 | XS 360–767=@prim-size:size/40 | LG 1440+=@prim-size:size/36
+size/base/l :: MD 1024–1439=@prim-size:size/40 | SM 768–1023=@prim-size:size/42 | XS 360–767=@prim-size:size/44 | LG 1440+=@prim-size:size/40
+size/base/xl :: MD 1024–1439=@prim-size:size/44 | SM 768–1023=@prim-size:size/46 | XS 360–767=@prim-size:size/48 | LG 1440+=@prim-size:size/44
+size/base/2xl :: MD 1024–1439=@prim-size:size/48 | SM 768–1023=@prim-size:size/50 | XS 360–767=@prim-size:size/52 | LG 1440+=@prim-size:size/48
+size/base/3xl :: MD 1024–1439=@prim-size:size/56 | SM 768–1023=@prim-size:size/58 | XS 360–767=@prim-size:size/60 | LG 1440+=@prim-size:size/56
+size/base/max :: MD 1024–1439=@prim-size:size/64 | SM 768–1023=@prim-size:size/66 | XS 360–767=@prim-size:size/68 | LG 1440+=@prim-size:size/64
+size/min-width/max :: MD 1024–1439=@prim-size:size/90 | SM 768–1023=@prim-size:size/90 | XS 360–767=@prim-size:size/90 | LG 1440+=@prim-size:size/90
+size/min-width/3xl :: MD 1024–1439=@prim-size:size/82 | SM 768–1023=@prim-size:size/82 | XS 360–767=@prim-size:size/82 | LG 1440+=@prim-size:size/82
+size/min-width/2xl :: MD 1024–1439=@prim-size:size/70 | SM 768–1023=@prim-size:size/70 | XS 360–767=@prim-size:size/70 | LG 1440+=@prim-size:size/70
+size/min-width/xl :: MD 1024–1439=@prim-size:size/70 | SM 768–1023=@prim-size:size/70 | XS 360–767=@prim-size:size/70 | LG 1440+=@prim-size:size/70
+size/min-width/l :: MD 1024–1439=@prim-size:size/70 | SM 768–1023=@prim-size:size/70 | XS 360–767=@prim-size:size/70 | LG 1440+=@prim-size:size/70
+size/min-width/m :: MD 1024–1439=@prim-size:size/56 | SM 768–1023=@prim-size:size/56 | XS 360–767=@prim-size:size/56 | LG 1440+=@prim-size:size/56
+size/min-width/s :: MD 1024–1439=@prim-size:size/56 | SM 768–1023=@prim-size:size/56 | XS 360–767=@prim-size:size/56 | LG 1440+=@prim-size:size/56

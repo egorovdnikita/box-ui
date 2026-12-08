@@ -210,3 +210,21 @@ describe('Figma dumps', () => {
     expect(shared.length).toBeGreaterThan(0);
   });
 });
+
+describe('adaptive.css breakpoints', () => {
+  // ❖ Responsive: XS 360–767 · SM 768–1023 · MD 1024–1439 (по умолчанию) · LG 1440+.
+  it('switches XS, SM and LG by viewport width and leaves MD as the default', () => {
+    const adaptive = css('adaptive.css');
+    expect(adaptive).toContain('@media (max-width: 767px)');
+    expect(adaptive).toContain('@media (min-width: 768px) and (max-width: 1023px)');
+    expect(adaptive).toContain('@media (min-width: 1440px)');
+    expect(adaptive).not.toContain('1279px');
+  });
+
+  it('declares the new modes as attribute values', () => {
+    const theme = css('theme.css');
+    for (const selector of ['[data-device="lg"]', '[data-radius="full"]', '[data-appearance="ghost"]']) {
+      expect(theme).toContain(selector);
+    }
+  });
+});

@@ -12,12 +12,12 @@
  *          ^-- ◑ System · Status      [data-status]      Positive Warning Negative Information
  *     ^-- ☯︎ Brand · Color        [data-accent]      Deep Bright Monochrome
  *          ^-- ◑ System · Theme       [data-theme]       Light Dark
- *               ^-- ◑ System · Controls · Appearance  [data-appearance]  Solid Soft Outline
+ *               ^-- ◑ System · Controls · Appearance  [data-appearance]  Solid Soft Outline Ghost
  *                    ^-- ◑ System · Controls · State  [data-state]       Default Hover Active Disabled
- *     ^-- ☯︎ Brand · Rounding     [data-radius]      Low Medium High
+ *     ^-- ☯︎ Brand · Rounding     [data-radius]      Low Medium High Full
  *     ^-- ☯︎ Brand · Typography   [data-font]        Inter, Inter Display, Inter Tight, Inter Variable
  *     ^-- ☯︎ Brand · Icon         [data-icon-style]  Bold … Outline
- *          ^-- ◑ System · Responsive  [data-device]      MD SM XS (брейкпоинты)
+ *          ^-- ◑ System · Responsive  [data-device]      MD SM XS LG (брейкпоинты)
  *               ^-- ◑ System · Position  [data-position]  Single, Row First, Row Last, Column First, Column Last, Middle
  */
 
@@ -72,7 +72,7 @@ const LAYERS = {
   'brand-icon': { label: 'Стиль иконок', switch: { attr: 'data-icon-style', default: 'Bold' } },
 
   'sys-theme': { label: 'Тема', switch: { attr: 'data-theme', default: 'Light' } },
-  'sys-responsive': { label: 'Устройство', switch: { attr: 'data-device', default: 'MD 1280+' } },
+  'sys-responsive': { label: 'Устройство', switch: { attr: 'data-device', default: 'MD 1024–1439' } },
   'sys-status': {
     label: 'Статус',
     switch: { attr: 'data-status', default: 'Positive' },
@@ -377,11 +377,12 @@ const adaptive = [header('box-ui — автоматический выбор м�
     )}}\n`,
   );
 
-  // Breakpoints of ❖ Responsive: MD 1280+ is the default mode, the others
+  // Breakpoints of ❖ Responsive: MD 1024–1439 is the default mode, the others
   // take over by viewport width unless the document names a device itself.
   const BREAKPOINTS = [
     ['XS 360–767', '(max-width: 767px)'],
-    ['SM 768–1279', '(min-width: 768px) and (max-width: 1279px)'],
+    ['SM 768–1023', '(min-width: 768px) and (max-width: 1023px)'],
+    ['LG 1440+', '(min-width: 1440px)'],
   ];
   for (const [mode, query] of BREAKPOINTS) {
     const lines = Object.entries(byId['sys-responsive'].variables).map(([p, v]) =>
