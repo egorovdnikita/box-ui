@@ -238,6 +238,12 @@ describe('Button', () => {
     expect(css).not.toMatch(/\.box-button--full-width[^{]*::(before|after)/);
   });
 
+  it('gives every button a min width of 1.75 × its height, as in Figma, but keeps IconButton square', () => {
+    const css = readFileSync(join(__dirname, '../packages/react/src/styles.css'), 'utf8');
+    expect(css).toMatch(/\.box-button\s*\{[^}]*min-width:\s*calc\(var\(--box-button-height\)\s*\*\s*1\.75\)/);
+    expect(css).toMatch(/\.box-button--icon-only\s*\{[^}]*min-width:\s*0/);
+  });
+
   it('passes native attributes through, and an explicit type wins', () => {
     const { attrs } = button({ type: 'submit', disabled: true, className: 'own' });
     expect(attrs.type).toBe('submit');

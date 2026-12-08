@@ -203,6 +203,9 @@
     color 120ms ease;
   white-space: nowrap;
   max-width: 100%;
+  /* Figma: min width 1.75 × the height, so every button of one size is the same
+     width with a short label. It follows the height across the breakpoints. */
+  min-width: calc(var(--box-button-height) * 1.75);
 }
 
 .box-button--xxs {
@@ -346,6 +349,7 @@
 .box-button--icon-only {
   padding-inline: 0;
   aspect-ratio: 1;
+  min-width: 0;
 }
 
 /* Figma «Text»: Label over an optional Sublabel, centred, no gap. */
