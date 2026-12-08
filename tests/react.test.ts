@@ -8,7 +8,17 @@ import type { FamilyIconEntry } from '../packages/icons/src/families';
 import { Icon } from '../packages/icons/src/Icon';
 import { IconStyleProvider } from '../packages/icons/src/IconStyleProvider';
 import { BoxUIProvider } from '../packages/react/src/BoxUIProvider';
-import { Badge, Button, Card, IconButton, Input, Stack, Text } from '../packages/react/src/components';
+import {
+  Badge,
+  Button,
+  Card,
+  IconButton,
+  Input,
+  Stack,
+  Text,
+  type ButtonProps,
+  type IconButtonProps,
+} from '../packages/react/src/components';
 
 type Tag = { name: string; attrs: Record<string, string>; text: string };
 
@@ -106,15 +116,12 @@ describe('Button', () => {
     expect(button({ family: 'accent', status: 'warning' }).attrs['data-status']).toBeUndefined();
   });
 
-  it('drops the label but keeps the icon and the accessible name when icon-only', () => {
-    const tags = render(
-      h(Button, { iconOnly: true, 'aria-label': 'Добавить', startIcon: h('svg', { 'data-icon': 'add' }) }, 'Добавить'),
-    );
-    const root = tags.find((t) => t.name === 'button')!;
-    expect(root.attrs.class).toContain('box-button--icon-only');
-    expect(root.attrs['aria-label']).toBe('Добавить');
-    expect(root.text).toBe('');
-    expect(tags.some((t) => t.name === 'svg' && t.attrs['data-icon'] === 'add')).toBe(true);
+  it('has no icon-only Button: that is IconButton, whose accessible name is required', () => {
+    // @ts-expect-error — Button rendered without its label would have no accessible name.
+    const iconOnly: ButtonProps = { iconOnly: true };
+    // @ts-expect-error — IconButton without aria-label.
+    const nameless: IconButtonProps = { icon: null };
+    expect([iconOnly, nameless]).toHaveLength(2);
   });
 
   it('IconButton is the icon-only button: icon, accessible name, size and type, no label', () => {
@@ -141,7 +148,9 @@ describe('Button', () => {
     expect(button({ startIcon: svg }).attrs.class).toContain('box-button--start-icon');
     expect(button({ startIcon: svg }).attrs.class).not.toContain('box-button--end-icon');
     expect(button({ endIcon: svg }).attrs.class).toContain('box-button--end-icon');
-    expect(button({ iconOnly: true, startIcon: svg }).attrs.class).not.toContain('box-button--start-icon');
+    expect(render(h(IconButton, { icon: svg, 'aria-label': 'x' }))[0].attrs.class).not.toContain(
+      'box-button--start-icon',
+    );
   });
 
   it('wraps the label so a long one is cut with an ellipsis', () => {
@@ -166,15 +175,16 @@ describe('Button', () => {
       calls += 1;
     };
     // forwardRef keeps the component in .render: call it to read the props it gives <button>.
-    const { render: renderButton } = Button as unknown as {
-      render: (
-        props: object,
-        ref: null,
-      ) => {
-        props: { onClick: (event: { preventDefault: () => void }) => void; 'aria-disabled'?: boolean };
-      };
+    // Button renders the shared ButtonBase, so the <button> is one level down.
+    type Rendered = {
+      type: { render?: (props: object, ref: null) => Rendered };
+      props: { onClick: (event: { preventDefault: () => void }) => void; 'aria-disabled'?: boolean };
     };
-    const element = renderButton({ loading: true, onClick, children: 'Купить' }, null);
+    const outer = (Button as unknown as { render: (props: object, ref: null) => Rendered }).render(
+      { loading: true, onClick, children: 'Купить' },
+      null,
+    );
+    const element = outer.type.render!(outer.props, null);
     let prevented = false;
     element.props.onClick({ preventDefault: () => (prevented = true) });
     expect(calls).toBe(0);
@@ -183,13 +193,11 @@ describe('Button', () => {
     expect(element.props['aria-disabled']).toBeUndefined();
   });
 
-  it('puts a Sublabel under the label, and drops it when icon-only or empty', () => {
+  it('puts a Sublabel under the label, and drops it when empty', () => {
     const tags = render(h(Button, { sublabel: 'от 990 ₽' }, 'Купить'));
     const sub = tags.find((t) => t.name === 'span' && t.attrs.class === 'box-button__sublabel')!;
     expect(sub.text).toBe('от 990 ₽');
     expect(tags.some((t) => t.attrs.class === 'box-button__label')).toBe(true);
-    const iconOnly = render(h(Button, { iconOnly: true, 'aria-label': 'Купить', sublabel: 'от 990 ₽' }, 'Купить'));
-    expect(iconOnly.some((t) => t.attrs.class === 'box-button__sublabel')).toBe(false);
     expect(render(h(Button, {}, 'Купить')).some((t) => t.attrs.class === 'box-button__sublabel')).toBe(false);
   });
 

@@ -196,19 +196,22 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    */
   state?: ControlState;
   size?: ButtonSize;
-  /** Only the icon, no label. Prefer `IconButton` — the Figma Icon Button component. */
-  iconOnly?: boolean;
   /** Figma Loading: a spinner over the content; the button keeps its width and is busy. */
   loading?: boolean;
   /** Figma Width = Fill: the button takes the width of its container, the label is cut to fit. */
   fullWidth?: boolean;
-  /** Figma Sublabel: a muted second line under the label. Ignored when icon-only. */
+  /** Figma Sublabel: a muted second line under the label. */
   sublabel?: ReactNode;
   startIcon?: ReactNode;
   endIcon?: ReactNode;
 }
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+/**
+ * Shared by Button and IconButton. `iconOnly` is not public: a button with only
+ * an icon is IconButton, which requires the accessible name — through Button it
+ * could be left without one, since the label is not rendered.
+ */
+const ButtonBase = forwardRef<HTMLButtonElement, ButtonProps & { iconOnly?: boolean }>(function ButtonBase(
   {
     family = 'accent',
     appearance = 'solid',
@@ -262,25 +265,31 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     </button>
   );
 });
+
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(props, ref) {
+  return <ButtonBase ref={ref} {...props} />;
+});
 Button.displayName = 'Button';
 
 // --- Icon Button -------------------------------------------------------------
 
 /**
- * Figma Icon Button: a square button with one icon and no label, in its own
+ * Figma Icon Button: a button with one icon and no label, in its own
  * component sets (Icon Button/Priority, Status, Static, Neutral) — so no Full
- * width, Sublabel or icon placement. The accessible name is required.
+ * width, Sublabel or icon placement. Square by default — the height comes from
+ * the size token, and a width set in layout wins, as in Figma. The accessible
+ * name is required.
  */
 export interface IconButtonProps extends Omit<
   ButtonProps,
-  'iconOnly' | 'fullWidth' | 'sublabel' | 'startIcon' | 'endIcon' | 'children'
+  'fullWidth' | 'sublabel' | 'startIcon' | 'endIcon' | 'children'
 > {
   icon: ReactNode;
   'aria-label': string;
 }
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton({ icon, ...rest }, ref) {
-  return <Button ref={ref} {...rest} iconOnly startIcon={icon} />;
+  return <ButtonBase ref={ref} {...rest} iconOnly startIcon={icon} />;
 });
 IconButton.displayName = 'IconButton';
 
