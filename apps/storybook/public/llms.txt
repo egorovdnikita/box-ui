@@ -37,7 +37,7 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 - `data-icon-style`: bold | bold-duotone | broken | line-duotone | linear | outline (по умолчанию `bold`) — коллекция Figma «★ Icon»
 - `data-status`: positive | warning | negative | information (по умолчанию `positive`) — коллекция Figma «❖ Status»
 - `data-theme`: light | dark (по умолчанию `light`) — коллекция Figma «❖ Theme»
-- `data-device`: md | xs | sm | lg (по умолчанию `md`) — коллекция Figma «❖ Responsive»
+- `data-device`: xs | sm | md | lg (по умолчанию `md`) — коллекция Figma «❖ Responsive»
 - `data-position`: single | row-first | row-last | column-first | column-last | middle (по умолчанию `single`) — коллекция Figma «❖ Position»
 - `data-appearance`: solid | soft | outline (по умолчанию `solid`) — коллекция Figma «❖ Appearance»
 - `data-state`: default | hover | active | disabled (по умолчанию `default`) — коллекция Figma «❖ State»
