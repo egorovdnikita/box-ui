@@ -52,6 +52,8 @@
 
 Страницы Figma: `⌘ Overview` · `◉ PRIMITIVES` · `☯︎ BRAND` · `◑ SYSTEM` · `★ ICONS` (Master, System, Flags, Payments, Brands, Tech) · `❖ COMPONENTS` (Button, Icon Button) · `File` (masters DocTable) · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
 
+Настройки страницы (панель Page, без выделения) — одинаковые на всех страницах, кроме `Cover` и `File`, и обязательны для новой: фон `#1E1E1E`, моды ★ Color = Deep, ★ Icon = Bold, ★ Rounding = Low, ★ Typography = Inter, ❖ Theme = Dark.
+
 ## Конвенции переменных
 
 - **Пути:** через `/`, нижний регистр, kebab-case; `<область>/<роль>/<свойство>/<вариант|состояние>`. Состояния только `default · hover · active · disabled`.
