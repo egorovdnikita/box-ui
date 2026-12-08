@@ -7,10 +7,10 @@
 | Файл                 | Коллекция Figma                     | Переменных | Моды                                       |
 | -------------------- | ----------------------------------- | ---------: | ------------------------------------------ |
 | `prim-color.txt`     | ◉ Color               |        585 | Value                                      |
-| `prim-type.txt`      | ◉ Typography          |         86 | Value                                      |
-| `prim-rounding.txt`  | ◉ Rounding            |         31 | Value                                      |
-| `prim-spacing.txt`   | ◉ Spacing             |         29 | Value                                      |
-| `prim-size.txt`      | ◉ Size                |         39 | Value                                      |
+| `prim-type.txt`      | ◉ Typography          |        114 | Value                                      |
+| `prim-rounding.txt`  | ◉ Rounding            |         50 | Value                                      |
+| `prim-spacing.txt`   | ◉ Spacing             |         48 | Value                                      |
+| `prim-size.txt`      | ◉ Size                |         48 | Value                                      |
 | `sys-color.txt`      | ❖ Color                   |         76 | Value                                      |
 | `sys-theme.txt`      | ❖ Theme                   |        107 | Light, Dark                                |
 | `sys-responsive.txt` | ❖ Responsive              |         75 | MD, XS, SM, LG                             |
@@ -19,7 +19,7 @@
 | `sys-state.txt`      | ❖ State       |         20 | Default, Hover, Active, Disabled           |
 | `sys-position.txt`   | ❖ Position                |         40 | Single, Row First, Row Last, Column First, Column Last, Middle |
 | `brand-color.txt`    | ★ Color                    |         47 | Deep, Bright, Monochrome                   |
-| `brand-rounding.txt` | ★ Rounding                 |         11 | Low, Medium, High                          |
+| `brand-rounding.txt` | ★ Rounding                 |         19 | Low, Medium, High                          |
 | `brand-type.txt`     | ★ Typography               |          2 | Inter, Inter Display, Inter Tight, Variable |
 | `brand-icon.txt`     | ★ Icon                     |          1 | Bold … Outline                             |
 
