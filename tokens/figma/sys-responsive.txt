@@ -76,3 +76,10 @@ size/base/xl :: MD 1280+=@prim-size:size/44 | SM 768–1279=@prim-size:size/46 |
 size/base/2xl :: MD 1280+=@prim-size:size/48 | SM 768–1279=@prim-size:size/50 | XS 360–767=@prim-size:size/52
 size/base/3xl :: MD 1280+=@prim-size:size/56 | SM 768–1279=@prim-size:size/58 | XS 360–767=@prim-size:size/60
 size/base/max :: MD 1280+=@prim-size:size/64 | SM 768–1279=@prim-size:size/66 | XS 360–767=@prim-size:size/68
+size/min-width/max :: MD 1280+=@prim-size:size/90 | SM 768–1279=@prim-size:size/90 | XS 360–767=@prim-size:size/90
+size/min-width/3xl :: MD 1280+=@prim-size:size/82 | SM 768–1279=@prim-size:size/82 | XS 360–767=@prim-size:size/82
+size/min-width/2xl :: MD 1280+=@prim-size:size/70 | SM 768–1279=@prim-size:size/70 | XS 360–767=@prim-size:size/70
+size/min-width/xl :: MD 1280+=@prim-size:size/70 | SM 768–1279=@prim-size:size/70 | XS 360–767=@prim-size:size/70
+size/min-width/l :: MD 1280+=@prim-size:size/70 | SM 768–1279=@prim-size:size/70 | XS 360–767=@prim-size:size/70
+size/min-width/m :: MD 1280+=@prim-size:size/56 | SM 768–1279=@prim-size:size/56 | XS 360–767=@prim-size:size/56
+size/min-width/s :: MD 1280+=@prim-size:size/56 | SM 768–1279=@prim-size:size/56 | XS 360–767=@prim-size:size/56

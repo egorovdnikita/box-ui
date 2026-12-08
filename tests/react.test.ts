@@ -238,9 +238,14 @@ describe('Button', () => {
     expect(css).not.toMatch(/\.box-button--full-width[^{]*::(before|after)/);
   });
 
-  it('gives every button a min width of 1.75 × its height, as in Figma, but keeps IconButton square', () => {
+  it('takes the min width from ❖ Responsive size/min-width per size, as in Figma, but keeps IconButton square', () => {
     const css = readFileSync(join(__dirname, '../packages/react/src/styles.css'), 'utf8');
-    expect(css).toMatch(/\.box-button\s*\{[^}]*min-width:\s*calc\(var\(--box-button-height\)\s*\*\s*1\.75\)/);
+    expect(css).toMatch(/\.box-button\s*\{[^}]*min-width:\s*var\(--box-button-min-width\)/);
+    const map = { xxs: 's', xs: 'm', s: 'l', m: 'xl', l: '2xl', xl: '3xl', xxl: 'max' };
+    for (const [size, step] of Object.entries(map))
+      expect(css).toMatch(
+        new RegExp(`\\.box-button--${size}\\s*\\{[^}]*--box-button-min-width:\\s*var\\(--size-min-width-${step}\\)`),
+      );
     expect(css).toMatch(/\.box-button--icon-only\s*\{[^}]*min-width:\s*0/);
   });
 

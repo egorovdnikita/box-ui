@@ -203,12 +203,13 @@
     color 120ms ease;
   white-space: nowrap;
   max-width: 100%;
-  /* Figma: min width 1.75 × the height, so every button of one size is the same
-     width with a short label. It follows the height across the breakpoints. */
-  min-width: calc(var(--box-button-height) * 1.75);
+  /* Figma ❖ Responsive size/min-width/*: every button of one size is the same
+     width with a short label. */
+  min-width: var(--box-button-min-width);
 }
 
 .box-button--xxs {
+  --box-button-min-width: var(--size-min-width-s);
   --box-button-icon-size: var(--size-min);
   --box-button-height: var(--size-s);
   height: var(--box-button-height);
@@ -226,6 +227,7 @@
 }
 
 .box-button--xs {
+  --box-button-min-width: var(--size-min-width-m);
   --box-button-icon-size: var(--size-min);
   --box-button-height: var(--size-m);
   height: var(--box-button-height);
@@ -243,6 +245,7 @@
 }
 
 .box-button--s {
+  --box-button-min-width: var(--size-min-width-l);
   --box-button-icon-size: var(--size-3xs);
   --box-button-height: var(--size-l);
   height: var(--box-button-height);
@@ -260,6 +263,7 @@
 }
 
 .box-button--m {
+  --box-button-min-width: var(--size-min-width-xl);
   --box-button-icon-size: var(--size-3xs);
   --box-button-height: var(--size-xl);
   height: var(--box-button-height);
@@ -277,6 +281,7 @@
 }
 
 .box-button--l {
+  --box-button-min-width: var(--size-min-width-2xl);
   --box-button-icon-size: var(--size-3xs);
   --box-button-height: var(--size-2xl);
   height: var(--box-button-height);
@@ -294,6 +299,7 @@
 }
 
 .box-button--xl {
+  --box-button-min-width: var(--size-min-width-3xl);
   --box-button-icon-size: var(--size-2xs);
   --box-button-height: var(--size-3xl);
   height: var(--box-button-height);
@@ -311,6 +317,7 @@
 }
 
 .box-button--xxl {
+  --box-button-min-width: var(--size-min-width-max);
   --box-button-icon-size: var(--size-2xs);
   --box-button-height: var(--size-max);
   height: var(--box-button-height);
