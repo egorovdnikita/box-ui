@@ -7,6 +7,7 @@
 ## 2026-12-09 — Icon Button отдельным компонентом
 
 - Figma, breaking по просьбе владельца: варианты Icon = Only убраны из наборов Button (теперь по 56 вариантов: Size × Icon None · Left · Right · Both × Full width) и вынесены в наборы Icon Button/Priority (`11734:1616`), Status (`11734:1680`), Static (`11734:1744`), Neutral (`11734:1808`) — Size × 7, свойства Loading и Focus, без Full width; своя тёмная секция на странице Button. Подписи с именем компонента над секциями убраны.
+- Icon Button перенесён на свою страницу `     Icon Button` (`11755:1581`, сразу после Button): своя панель с описанием и changelog 1.0.0, тёмная тема страницы как у Button. ID наборов не менялись — ссылки Design в Storybook те же.
 - Код: компонент `IconButton` (`icon`, обязательный `aria-label`, без `fullWidth` / `sublabel`) поверх `Button iconOnly`; `iconOnly` у `Button` оставлен для совместимости. Тест на разметку.
 - Storybook: история Components/Icon Button (Type, Size, aria-label, Loading, Focus; моды Status, Appearance, State; Design — четыре набора); у Button в Icon больше нет Only.
 

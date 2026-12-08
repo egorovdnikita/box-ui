@@ -50,7 +50,7 @@
 
 Граф алиасов: Primitives → System · Color → Brand · Color → Theme → Appearance → State; Status ← System · Color, Theme ← Status; Responsive ← Primitives, Brand · Rounding / Typography. System · Color по факту — фундамент _под_ Brand (именованные шкалы и ахроматика для Monochrome). Brand ссылается только на Primitives и System · Color.
 
-Страницы Figma: `⌘ Overview` · `◉ PRIMITIVES` · `☯︎ BRAND` · `◑ SYSTEM` · `★ ICONS` (Master, System, Flags, Payments, Brands, Tech) · `❖ COMPONENTS` (Button) · `File` (masters DocTable) · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
+Страницы Figma: `⌘ Overview` · `◉ PRIMITIVES` · `☯︎ BRAND` · `◑ SYSTEM` · `★ ICONS` (Master, System, Flags, Payments, Brands, Tech) · `❖ COMPONENTS` (Button, Icon Button) · `File` (masters DocTable) · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
 
 ## Конвенции переменных
 
