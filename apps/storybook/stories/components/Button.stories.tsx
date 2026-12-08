@@ -25,6 +25,8 @@ interface ButtonArgs {
   size: ButtonSize;
   icon: IconPlacement;
   fullWidth: boolean;
+  textJustify: 'left' | 'center' | 'right';
+  textWrap: boolean;
   label: string;
   sublabel: boolean;
   sublabelText: string;
@@ -85,6 +87,8 @@ const meta: Meta<ButtonArgs> = {
     size: 'xxl',
     icon: 'none',
     fullWidth: false,
+    textJustify: 'center',
+    textWrap: false,
     label: 'Label',
     sublabel: true,
     sublabelText: 'Sublabel',
@@ -139,6 +143,20 @@ const meta: Meta<ButtonArgs> = {
       name: 'Full width',
       description:
         'Свойство варианта в Figma (True / False): на всю ширину контейнера (здесь 360 px), подпись обрезается по ней. Без него подпись не шире 240 px.',
+      control: 'boolean',
+      table: { category: VARIANTS },
+    },
+    textJustify: {
+      name: 'Text Justify',
+      description: 'Свойство варианта в Figma: выравнивание Label и Sublabel.',
+      control: { type: 'inline-radio', labels: { left: 'Left', center: 'Center', right: 'Right' } },
+      options: ['left', 'center', 'right'],
+      table: { category: VARIANTS },
+    },
+    textWrap: {
+      name: 'Text Wrap',
+      description:
+        'Свойство варианта в Figma (True / False): текст переносится, а не обрезается; кнопка растёт по высоте от своего размера.',
       control: 'boolean',
       table: { category: VARIANTS },
     },
@@ -231,6 +249,8 @@ export const Variants: StoryObj<ButtonArgs> = {
     size,
     icon,
     fullWidth,
+    textJustify,
+    textWrap,
     label,
     sublabel,
     sublabelText,
@@ -254,6 +274,8 @@ export const Variants: StoryObj<ButtonArgs> = {
         onClick={onClick}
         loading={loading}
         fullWidth={fullWidth}
+        textJustify={textJustify}
+        textWrap={textWrap}
         sublabel={sublabel ? sublabelText : undefined}
         data-focus-visible={focus || undefined}
         startIcon={icon === 'left' || icon === 'both' ? <Icon name="default" /> : undefined}

@@ -207,7 +207,8 @@
 
 .box-button--xxs {
   --box-button-icon-size: var(--size-min);
-  height: var(--size-s);
+  --box-button-height: var(--size-s);
+  height: var(--box-button-height);
   padding-inline: var(--spacing-2xs);
   --box-button-icon-side-padding: var(--spacing-3xs);
   gap: var(--spacing-4xs);
@@ -223,7 +224,8 @@
 
 .box-button--xs {
   --box-button-icon-size: var(--size-min);
-  height: var(--size-m);
+  --box-button-height: var(--size-m);
+  height: var(--box-button-height);
   padding-inline: var(--spacing-2xs);
   --box-button-icon-side-padding: var(--spacing-3xs);
   gap: var(--spacing-4xs);
@@ -239,7 +241,8 @@
 
 .box-button--s {
   --box-button-icon-size: var(--size-3xs);
-  height: var(--size-l);
+  --box-button-height: var(--size-l);
+  height: var(--box-button-height);
   padding-inline: var(--spacing-xs);
   --box-button-icon-side-padding: var(--spacing-2xs);
   gap: var(--spacing-3xs);
@@ -255,7 +258,8 @@
 
 .box-button--m {
   --box-button-icon-size: var(--size-3xs);
-  height: var(--size-xl);
+  --box-button-height: var(--size-xl);
+  height: var(--box-button-height);
   padding-inline: var(--spacing-xs);
   --box-button-icon-side-padding: var(--spacing-2xs);
   gap: var(--spacing-3xs);
@@ -271,7 +275,8 @@
 
 .box-button--l {
   --box-button-icon-size: var(--size-3xs);
-  height: var(--size-2xl);
+  --box-button-height: var(--size-2xl);
+  height: var(--box-button-height);
   padding-inline: var(--spacing-xs);
   --box-button-icon-side-padding: var(--spacing-2xs);
   gap: var(--spacing-3xs);
@@ -287,7 +292,8 @@
 
 .box-button--xl {
   --box-button-icon-size: var(--size-2xs);
-  height: var(--size-3xl);
+  --box-button-height: var(--size-3xl);
+  height: var(--box-button-height);
   padding-inline: var(--spacing-s);
   --box-button-icon-side-padding: var(--spacing-xs);
   gap: var(--spacing-3xs);
@@ -303,7 +309,8 @@
 
 .box-button--xxl {
   --box-button-icon-size: var(--size-2xs);
-  height: var(--size-max);
+  --box-button-height: var(--size-max);
+  height: var(--box-button-height);
   padding-inline: var(--spacing-m);
   --box-button-icon-side-padding: var(--spacing-s);
   gap: var(--spacing-3xs);
@@ -396,6 +403,31 @@
   content: '';
   flex: none;
   width: var(--box-button-icon-size);
+}
+
+/* Figma Text Justify: the lines of Label and Sublabel line up left or right
+   instead of centred — in the hugging block and across the Full width one. */
+.box-button--justify-left .box-button__text {
+  align-items: flex-start;
+  text-align: start;
+}
+
+.box-button--justify-right .box-button__text {
+  align-items: flex-end;
+  text-align: end;
+}
+
+/* Figma Text Wrap = True: Label and Sublabel wrap instead of being cut, and the
+   button grows from its size token up (Figma: height Hug, min height the token). */
+.box-button--wrap {
+  height: auto;
+  min-height: var(--box-button-height);
+}
+
+.box-button--wrap .box-button__label,
+.box-button--wrap .box-button__sublabel {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Figma «Loading»: the content keeps the width but is hidden under a spinner. */

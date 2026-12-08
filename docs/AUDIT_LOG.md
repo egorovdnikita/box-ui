@@ -4,6 +4,15 @@
 
 **Последний аудит-коммит:** `66795bf` (09.12.2026). Следующий аудит — по `git diff 66795bf..HEAD`.
 
+## 2026-12-09 — Button: Text Justify и Text Wrap
+
+- Figma, по просьбе владельца (минимальный набор): в наборах Button варианты Text Justify = Left · Center · Right и Text Wrap = False · True — по 336 вариантов в наборе (было 56), по умолчанию Center · False. Text Width не добавлялся: это уже Full width (Min-Content = False, Full = True).
+- Text Wrap = True: подпись без обрезки, высота кнопки Hug, минимальная высота привязана к тому же токену `size/base/*`, что и высота; с одной строкой кнопка того же размера. Вертикальных отступов нет — многострочный текст доходит до края, как подпись с Sublabel сейчас.
+- Свойства у клонов восстановлены копированием `componentPropertyReferences` (клон их теряет); проверено на варианте XXS.
+- Сетка: блоки по 8 строк в порядке Center, Left, Right × False, True; слева колонка блоков Text Justify · Text Wrap, подписи Full width и Icon повторены на каждый блок.
+- Код: пропсы `textJustify` и `textWrap` у `Button` (у `IconButton` их нет), высота размера вынесена в `--box-button-height`, при переносе она — `min-height`. Тест на классы и правило. Storybook: Text Justify и Text Wrap в Variants.
+- Changelog 3.0.0 и описание Button в Figma дополнены (Text Justify, Text Wrap, Position).
+
 ## 2026-12-09 — ❖ Responsive: брейкпоинты вместо Desktop / Mobile
 
 - Figma, breaking по решению владельца: моды ❖ Responsive — MD (бывший Desktop, `6566:0`, по умолчанию) · XS (бывший Mobile, `6566:1`) · SM (новая, значения XS) · LG (новая, значения MD). ID старых мод сохранены — всё, что было закреплено на Desktop/Mobile, стоит на MD/XS. Диапазоны: XS 360–767, SM 768–1279, MD 1280–1920, LG 1921–5120.

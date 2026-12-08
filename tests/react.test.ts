@@ -143,6 +143,15 @@ describe('Button', () => {
     expect(tags.some((t) => t.name === 'svg' && t.attrs['data-icon'] === 'add')).toBe(true);
   });
 
+  it('maps Text Justify and Text Wrap onto classes, centred and cut by default', () => {
+    expect(button({}).attrs.class).not.toMatch(/box-button--justify|box-button--wrap/);
+    expect(button({ textJustify: 'left' }).attrs.class).toContain('box-button--justify-left');
+    expect(button({ textJustify: 'right', textWrap: true }).attrs.class).toContain('box-button--wrap');
+    const css = readFileSync(join(__dirname, '../packages/react/src/styles.css'), 'utf8');
+    // Wrapping lets the button grow from the size token, as Figma's min height.
+    expect(css).toMatch(/\.box-button--wrap \{\s*height: auto;\s*min-height: var\(--box-button-height\);/);
+  });
+
   it('sets data-position only when the button is placed in a group', () => {
     expect(button({ position: 'row-first' }).attrs['data-position']).toBe('row-first');
     expect(button({}).attrs['data-position']).toBeUndefined();

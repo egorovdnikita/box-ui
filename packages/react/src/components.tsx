@@ -211,6 +211,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   fullWidth?: boolean;
   /** Figma Sublabel: a muted second line under the label. */
   sublabel?: ReactNode;
+  /** Figma Text Justify: how Label and Sublabel line up. Default `center`. */
+  textJustify?: 'left' | 'center' | 'right';
+  /** Figma Text Wrap: Label and Sublabel wrap instead of being cut; the button grows from its size. */
+  textWrap?: boolean;
   startIcon?: ReactNode;
   endIcon?: ReactNode;
 }
@@ -232,6 +236,8 @@ const ButtonBase = forwardRef<HTMLButtonElement, ButtonProps & { iconOnly?: bool
     loading,
     fullWidth,
     sublabel,
+    textJustify = 'center',
+    textWrap,
     startIcon,
     endIcon,
     className,
@@ -255,6 +261,8 @@ const ButtonBase = forwardRef<HTMLButtonElement, ButtonProps & { iconOnly?: bool
         !iconOnly && endIcon != null && 'box-button--end-icon',
         loading && 'box-button--loading',
         fullWidth && 'box-button--full-width',
+        textJustify !== 'center' && `box-button--justify-${textJustify}`,
+        textWrap && 'box-button--wrap',
         className,
       )}
       {...controlAttributes(family, appearance, state, status)}
@@ -293,7 +301,7 @@ Button.displayName = 'Button';
  */
 export interface IconButtonProps extends Omit<
   ButtonProps,
-  'fullWidth' | 'sublabel' | 'startIcon' | 'endIcon' | 'children'
+  'fullWidth' | 'sublabel' | 'textJustify' | 'textWrap' | 'startIcon' | 'endIcon' | 'children'
 > {
   icon: ReactNode;
   'aria-label': string;
