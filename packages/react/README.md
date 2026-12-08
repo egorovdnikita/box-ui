@@ -8,7 +8,7 @@
 import '@box-ui/react/styles.css';
 import { Badge, BoxUIProvider, Button, Card, Input, Stack, Text } from '@box-ui/react';
 
-<BoxUIProvider theme="dark" accent="bright" radius="high" device="mobile" iconStyle="bold">
+<BoxUIProvider theme="dark" accent="bright" radius="high" device="xs" iconStyle="bold">
   <Card>
     <Text variant="h4">Оплата</Text>
     <Badge family="status" status="positive">

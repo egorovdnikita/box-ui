@@ -28,7 +28,7 @@
     ├─ ☯︎ Brand · Typography    2   [data-font]        Inter · Display · Tight · Variable
     ├─ ☯︎ Brand · Icon          1   [data-icon-style]  Bold … Outline
     │
-    └─ ◑ System · Responsive  73   [data-device]      Desktop · Mobile
+    └─ ◑ System · Responsive  73   [data-device]      MD · XS · SM · LG
 ```
 
 Один цвет от начала до конца:
@@ -55,7 +55,7 @@
 Радиус проходит через два переключаемых слоя:
 
 ```
---rounding-xl           [data-device]  System · Responsive  Desktop → xl · Mobile → l
+--rounding-xl           [data-device]  System · Responsive  MD, LG → xl · XS, SM → l
   └─ var(--brand-rounding-xl)        [data-radius]  Brand · Rounding     Low 20 · Medium 24 · High 32
        └─ var(--rounding-20)                Primitives · Rounding
             └─ 20px
@@ -69,7 +69,7 @@
 | `data-accent`     | Brand · Color         | `deep` `bright` `monochrome`                                     | `deep`       |
 | `data-radius`     | Brand · Rounding      | `low` `medium` `high`                                            | `low`        |
 | `data-font`       | Brand · Typography    | `inter` `inter-display` `inter-tight` `inter-variable`           | `inter`      |
-| `data-device`     | System · Responsive   | `desktop` `mobile`                                               | `desktop`    |
+| `data-device`     | System · Responsive   | `xs` `sm` `md` `lg`                                              | `md`         |
 | `data-status`     | System · Status       | `positive` `warning` `negative` `information`                    | `positive`   |
 | `data-appearance` | Controls · Appearance | `solid` `soft` `outline`                                         | `solid`      |
 | `data-state`      | Controls · State      | `default` `hover` `active` `disabled`                            | `default`    |
@@ -83,7 +83,7 @@
 
 <!-- prettier-ignore -->
 ```html
-<html data-theme="dark" data-accent="bright" data-radius="high" data-device="mobile">
+<html data-theme="dark" data-accent="bright" data-radius="high" data-device="xs">
 ```
 
 ## Переключение для части страницы
@@ -100,7 +100,7 @@
 <!-- prettier-ignore -->
 ```html
 <!-- работает: вся цепочка переобъявляется здесь -->
-<div data-theme="dark" data-accent="bright" data-radius="high" data-font="inter" data-device="desktop"
+<div data-theme="dark" data-accent="bright" data-radius="high" data-font="inter" data-device="md"
      data-status="positive" data-appearance="solid" data-state="default">
 
 <!-- не работает: токены System · Theme уже разрешены выше -->
@@ -108,7 +108,7 @@
 ```
 
 `@box-ui/tokens/css/adaptive.css` необязателен: он берёт тёмную тему из
-`prefers-color-scheme`, а Mobile — ниже 768px, но только когда документ сам не выставил эти
+`prefers-color-scheme`, а брейкпоинты XS (до 767px), SM (768–1279px) и LG (от 1921px) — по ширине окна, но только когда документ сам не выставил эти
 атрибуты.
 
 Прозрачные ступени палитры Figma хранит не как отдельный цвет, а как «вот эта ступень, на

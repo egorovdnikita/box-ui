@@ -9,15 +9,15 @@ npm run build -w @box-ui/tokens
 
 `tokens/figma/*.txt` → `packages/tokens/dist/`:
 
-| Файл                      | Содержимое                                                                    |
-| ------------------------- | ----------------------------------------------------------------------------- |
-| `dist/css/primitives.css` | 825 фиксированных значений (`◉ Primitives` и `◑ System ・ Color`), на `:root` |
-| `dist/css/theme.css`      | по блоку на каждую моду Figma, выбираются атрибутами `data-*`                 |
-| `dist/css/controls.css`   | состояния контролов через `:hover` / `:active` / `:disabled`                  |
-| `dist/css/adaptive.css`   | необязательный: `prefers-color-scheme` → тёмная, `max-width: 767px` → mobile  |
-| `dist/css/index.css`      | `primitives.css` + `theme.css`                                                |
-| `dist/index.js` / `.d.ts` | `modes`, `attributes`, `defaults` и вложенные карты `var()`                   |
-| `dist/tokens.json`        | полный граф переменных Figma — для документации и инструментов                |
+| Файл                      | Содержимое                                                                               |
+| ------------------------- | ---------------------------------------------------------------------------------------- |
+| `dist/css/primitives.css` | 825 фиксированных значений (`◉ Primitives` и `◑ System ・ Color`), на `:root`            |
+| `dist/css/theme.css`      | по блоку на каждую моду Figma, выбираются атрибутами `data-*`                            |
+| `dist/css/controls.css`   | состояния контролов через `:hover` / `:active` / `:disabled`                             |
+| `dist/css/adaptive.css`   | необязательный: `prefers-color-scheme` → тёмная, брейкпоинты XS / SM / LG по ширине окна |
+| `dist/css/index.css`      | `primitives.css` + `theme.css`                                                           |
+| `dist/index.js` / `.d.ts` | `modes`, `attributes`, `defaults` и вложенные карты `var()`                              |
+| `dist/tokens.json`        | полный граф переменных Figma — для документации и инструментов                           |
 
 ## CSS
 

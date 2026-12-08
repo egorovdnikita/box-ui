@@ -33,7 +33,7 @@ export type ControlState = 'default' | 'hover' | 'active' | 'disabled';
 /**
  * Modes of `System · Position`: where the element sits in a group of touching
  * elements. The corners at the group's edge keep the full rounding, the inner
- * ones get a small one. `single` — not in a group.
+ * ones none. `single` — not in a group.
  */
 export type ControlPosition = 'single' | 'row-first' | 'row-last' | 'column-first' | 'column-last' | 'middle';
 
@@ -106,7 +106,7 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
 }
 
-/** Type ramp from the Responsive collection — the same token pair resizes on Mobile. */
+/** Type ramp from the Responsive collection — the same token pair resizes on the XS and SM breakpoints. */
 export function Text({ variant = 'body-m', tone = 'primary', as, className, children, ...rest }: TextProps) {
   const Tag = as ?? DEFAULT_TAG[variant];
   const status = isStatusTone(tone);

@@ -110,7 +110,7 @@ npm install`}
   data-theme="dark"
   data-accent="bright"
   data-radius="high"
-  data-device="mobile"
+  data-device="xs"
 >`}
           />
         </div>

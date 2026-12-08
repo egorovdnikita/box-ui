@@ -4,10 +4,17 @@
 
 **Последний аудит-коммит:** `66795bf` (09.12.2026). Следующий аудит — по `git diff 66795bf..HEAD`.
 
+## 2026-12-09 — ❖ Responsive: брейкпоинты вместо Desktop / Mobile
+
+- Figma, breaking по решению владельца: моды ❖ Responsive — MD (бывший Desktop, `6566:0`, по умолчанию) · XS (бывший Mobile, `6566:1`) · SM (новая, значения XS) · LG (новая, значения MD). ID старых мод сохранены — всё, что было закреплено на Desktop/Mobile, стоит на MD/XS. Диапазоны: XS 360–767, SM 768–1279, MD 1280–1920, LG 1921–5120.
+- Код: `data-device` = `xs | sm | md | lg` (было `desktop | mobile`), по умолчанию `md`; `adaptive.css` включает XS, SM и LG по ширине окна, если документ не задал `data-device`. Дамп перевыгружен, FNV совпала с Figma.
+- Документация Figma: на странице Responsive в четырёх таблицах колонки MD · XS · SM · LG (75 строк сверено), тексты панелей без Desktop/Mobile.
+- Порядок мод в Figma — MD, XS, SM, LG: Plugin API не меняет порядок мод. Если перетащить XS первым в панели Variables, модой по умолчанию в Figma станет XS.
+
 ## 2026-12-09 — коллекция ❖ Position (углы по месту в группе)
 
-- Figma, non-breaking: новая коллекция ❖ Position (`VariableCollectionId:11776:1373`), моды Single (по умолчанию) · Row First · Row Last · Column First · Column Last · Middle; 40 переменных `rounding/<шаг>/<угол>` для шагов 3xs…full — у края группы алиас на `rounding/base/<шаг>`, внутри — на `rounding/base/3xs`. Скоуп `CORNER_RADIUS`, code syntax ×3, описания. Битых алиасов, `ALL_SCOPES` и повторов WEB — 0.
-- Углы Button (224 варианта, вместе с кольцом фокуса) и Icon Button (28) привязаны к Position вместо `rounding/base/*`: в моде Single вид прежний. Проверено на экземпляре: Row First даёт 24 / 2 / 24 / 2.
+- Figma, non-breaking: новая коллекция ❖ Position (`VariableCollectionId:11776:1373`), моды Single (по умолчанию) · Row First · Row Last · Column First · Column Last · Middle; 40 переменных `rounding/<шаг>/<угол>` для шагов 3xs…full — у края группы алиас на `rounding/base/<шаг>`, внутри — на `rounding/base/none` (0, по просьбе владельца вместо `3xs`). Скоуп `CORNER_RADIUS`, code syntax ×3, описания. Битых алиасов, `ALL_SCOPES` и повторов WEB — 0.
+- Углы Button (224 варианта, вместе с кольцом фокуса) и Icon Button (28) привязаны к Position вместо `rounding/base/*`: в моде Single вид прежний. Внутренние углы — 0 (Row First: 24 / 0 / 24 / 0).
 - Документация: страница `     Position` (`11778:3270`) после Responsive, таблица DocTable 10 групп × 4 строки × 6 мод; 240 ячеек сверены с переменными, расхождений 0.
 - Код: дамп `sys-position.txt`, `meta.json` и `docs.json` (FNV дампа и meta совпали с Figma), атрибут `data-position`, проп `position` у `Button` и `IconButton`, переключатель Position в Modes историй, страница Tokens/System/Position. Тест на атрибут и на углы всех семи размеров.
 

@@ -17,7 +17,7 @@
  *     ^-- ☯︎ Brand · Rounding     [data-radius]      Low Medium High
  *     ^-- ☯︎ Brand · Typography   [data-font]        Inter, Inter Display, Inter Tight, Inter Variable
  *     ^-- ☯︎ Brand · Icon         [data-icon-style]  Bold … Outline
- *          ^-- ◑ System · Responsive  [data-device]      Desktop Mobile
+ *          ^-- ◑ System · Responsive  [data-device]      MD XS SM LG (брейкпоинты)
  *               ^-- ◑ System · Position  [data-position]  Single, Row First, Row Last, Column First, Column Last, Middle
  */
 
@@ -72,7 +72,7 @@ const LAYERS = {
   'brand-icon': { label: 'Стиль иконок', switch: { attr: 'data-icon-style', default: 'Bold' } },
 
   'sys-theme': { label: 'Тема', switch: { attr: 'data-theme', default: 'Light' } },
-  'sys-responsive': { label: 'Устройство', switch: { attr: 'data-device', default: 'Desktop' } },
+  'sys-responsive': { label: 'Устройство', switch: { attr: 'data-device', default: 'MD' } },
   'sys-status': {
     label: 'Статус',
     switch: { attr: 'data-status', default: 'Positive' },
@@ -375,15 +375,24 @@ const adaptive = [header('box-ui — автоматический выбор м�
     )}}\n`,
   );
 
-  const mobile = Object.entries(byId['sys-responsive'].variables).map(([p, v]) =>
-    declaration('sys-responsive', p, v.values.Mobile),
-  );
-  adaptive.push(
-    `@media (max-width: 767px) {\n${block(
-      ['  :root:not([data-device="desktop"])'],
-      mobile.map((l) => `  ${l}`),
-    )}}\n`,
-  );
+  // Breakpoints of ❖ Responsive: MD (1280–1920) is the default mode, the others
+  // take over by viewport width unless the document names a device itself.
+  const BREAKPOINTS = [
+    ['XS', '(max-width: 767px)'],
+    ['SM', '(min-width: 768px) and (max-width: 1279px)'],
+    ['LG', '(min-width: 1921px)'],
+  ];
+  for (const [mode, query] of BREAKPOINTS) {
+    const lines = Object.entries(byId['sys-responsive'].variables).map(([p, v]) =>
+      declaration('sys-responsive', p, v.values[mode]),
+    );
+    adaptive.push(
+      `@media ${query} {\n${block(
+        ['  :root:not([data-device])'],
+        lines.map((l) => `  ${l}`),
+      )}}\n`,
+    );
+  }
 }
 
 const indexCss = `${header('box-ui — все токены')}@import "./primitives.css";\n@import "./theme.css";\n`;

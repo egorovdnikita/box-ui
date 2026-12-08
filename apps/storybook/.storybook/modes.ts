@@ -78,7 +78,7 @@ export const MODE_CONTROLS: ModeControl[] = [
     collection: 'System · Responsive',
     attribute: 'data-device',
     group: 'main',
-    items: items(['desktop', 'Desktop'], ['mobile', 'Mobile']),
+    items: items(['xs', 'XS 360–767'], ['sm', 'SM 768–1279'], ['md', 'MD 1280–1920'], ['lg', 'LG 1921–5120']),
   },
   {
     id: 'iconStyle',
@@ -151,7 +151,7 @@ export const INITIAL_MODES: Record<string, string> = {
   accent: 'deep',
   radius: 'low',
   font: 'inter',
-  device: 'desktop',
+  device: 'md',
   iconStyle: 'bold',
   status: 'positive',
   appearance: 'solid',

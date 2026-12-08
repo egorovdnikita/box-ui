@@ -102,10 +102,10 @@ describe('generated CSS', () => {
     const cases: [string, string][] = [
       ['[data-theme="light"] [data-accent]:not([data-theme])', '--accent-fill-solid:'],
       ['[data-theme="dark"] [data-accent]:not([data-theme])', '--accent-fill-solid:'],
-      ['[data-device="desktop"] [data-radius]:not([data-device])', '--rounding-m:'],
-      ['[data-device="mobile"] [data-radius]:not([data-device])', '--rounding-m:'],
-      ['[data-device="desktop"] [data-font]:not([data-device])', '--font-family-heading:'],
-      ['[data-device="mobile"] [data-font]:not([data-device])', '--font-family-heading:'],
+      ['[data-device="md"] [data-radius]:not([data-device])', '--rounding-m:'],
+      ['[data-device="xs"] [data-radius]:not([data-device])', '--rounding-m:'],
+      ['[data-device="md"] [data-font]:not([data-device])', '--font-family-heading:'],
+      ['[data-device="xs"] [data-font]:not([data-device])', '--font-family-heading:'],
     ];
     for (const [selector, property] of cases) expect(ruleFor(selector)).toContain(property);
     // The default modes also apply when no ancestor names one.

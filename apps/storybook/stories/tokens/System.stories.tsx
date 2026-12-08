@@ -41,5 +41,5 @@ export const Responsive = tokenStory(
 export const Position = tokenStory(
   'sys-position',
   'Position',
-  'Скругления углов по месту элемента в группе: у края группы — полное, внутри — малое. Один элемент — Single.',
+  'Скругления углов по месту элемента в группе: у края группы — полное, внутри — без скругления. Один элемент — Single.',
 );
