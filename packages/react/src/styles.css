@@ -381,11 +381,11 @@
   width: 100%;
 }
 
+/* The text block fills the space; Label and Sublabel hug their text inside it, as
+   in Figma, and are cut at its edge. */
 .box-button--full-width .box-button__text {
   flex: 1 1 0;
   max-width: none;
-  align-items: stretch;
-  text-align: center;
 }
 
 /* Full width keeps both icon slots, as in Figma: Icon left / Icon right only hide
