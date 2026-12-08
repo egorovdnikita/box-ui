@@ -26,6 +26,7 @@ addons.setConfig({
   sidebar: {
     showRoots: true,
   },
+  panelPosition: 'bottom',
 });
 
 /*
@@ -43,6 +44,8 @@ addons.register('box-ui/panel', (api) => {
     if (!story || story.id === shown) return;
     shown = story.id;
     api.togglePanel(story.tags?.includes('component') ?? false);
+    // The addon panel lives under the canvas, even where a browser remembered it on the right.
+    api.togglePanelPosition('bottom');
   };
   api.on(STORY_RENDERED, follow);
   api.on(DOCS_RENDERED, follow);
