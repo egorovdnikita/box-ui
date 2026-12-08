@@ -49,7 +49,7 @@ const meta: Meta<ButtonArgs> = {
     // Design (the Figma component) and Code.
     layout: 'centered',
     options: { showPanel: true, selectedPanel: 'storybook/controls/panel' },
-    // Compact: name and control only, chosen from dropdowns.
+    // Compact: name and control only, no empty Default column.
     controls: { disable: false, sort: 'none', expanded: false },
     actions: { disable: false },
     interactions: { disable: false },
@@ -98,7 +98,7 @@ const meta: Meta<ButtonArgs> = {
       name: 'Type',
       description: 'В Figma — отдельный набор Button/Priority, Status, Static или Neutral, меняется через Swap.',
       control: {
-        type: 'select',
+        type: 'inline-radio',
         labels: { accent: 'Priority', status: 'Status', static: 'Static', neutral: 'Neutral' },
       },
       options: ['accent', 'status', 'static', 'neutral'],
@@ -108,7 +108,7 @@ const meta: Meta<ButtonArgs> = {
       name: 'Size',
       description: 'Свойство варианта в Figma.',
       control: {
-        type: 'select',
+        type: 'inline-radio',
         labels: {
           xxs: 'XXS (32)',
           xs: 'XS (36)',
@@ -126,7 +126,7 @@ const meta: Meta<ButtonArgs> = {
       name: 'Icon',
       description: 'Свойство варианта в Figma: где иконки. При Only — только иконка, Label становится aria-label.',
       control: {
-        type: 'select',
+        type: 'inline-radio',
         labels: { none: 'None', left: '❖ Left', right: 'Right ❖', both: '❖ Both ❖', only: 'Only' },
       },
       options: ['none', 'left', 'right', 'both', 'only'],
@@ -136,7 +136,7 @@ const meta: Meta<ButtonArgs> = {
       name: 'Width',
       description:
         'Свойство варианта в Figma. Fill — на всю ширину контейнера (здесь 360 px), подпись обрезается по ней; Hug — по содержимому, подпись не шире 240 px.',
-      control: { type: 'select', labels: { hug: 'Hug', fill: 'Fill' } },
+      control: { type: 'inline-radio', labels: { hug: 'Hug', fill: 'Fill' } },
       options: ['hug', 'fill'],
       table: { category: VARIANTS },
     },
@@ -176,7 +176,7 @@ const meta: Meta<ButtonArgs> = {
       name: 'Status',
       description: 'Мода коллекции ❖ Status, для Type = Status.',
       control: {
-        type: 'select',
+        type: 'inline-radio',
         labels: { positive: 'Positive', warning: 'Warning', negative: 'Negative', information: 'Information' },
       },
       options: ['positive', 'warning', 'negative', 'information'],
@@ -186,7 +186,7 @@ const meta: Meta<ButtonArgs> = {
     appearance: {
       name: 'Appearance',
       description: 'Мода коллекции ❖ Appearance.',
-      control: { type: 'select', labels: { solid: 'Solid', soft: 'Soft', outline: 'Outline' } },
+      control: { type: 'inline-radio', labels: { solid: 'Solid', soft: 'Soft', outline: 'Outline' } },
       options: ['solid', 'soft', 'outline'],
       table: { category: MODES },
     },
@@ -199,7 +199,7 @@ const meta: Meta<ButtonArgs> = {
       name: 'State',
       description: 'Мода коллекции ❖ State.',
       control: {
-        type: 'select',
+        type: 'inline-radio',
         labels: { default: 'Default', hover: 'Hover', active: 'Active', disabled: 'Disabled' },
       },
       options: ['default', 'hover', 'active', 'disabled'],
