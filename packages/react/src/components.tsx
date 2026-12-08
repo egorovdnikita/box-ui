@@ -187,7 +187,7 @@ export function Card({ variant = 'raised', padding, className, style, children, 
 
 // --- Button ------------------------------------------------------------------
 
-/** Figma variant sizes: XXS (32), XS (36), S (40), M (44), L (48), XL (56), XXL (64). Default XXL, as in Figma. */
+/** Figma variant sizes XXS … XXL. The height, padding, corners and type come from the Responsive tokens, so they change with the breakpoint. Default XXL, as in Figma. */
 export type ButtonSize = 'xxs' | 'xs' | 's' | 'm' | 'l' | 'xl' | 'xxl';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

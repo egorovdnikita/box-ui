@@ -7,10 +7,10 @@
 | Файл                 | Коллекция Figma                     | Переменных | Моды                                       |
 | -------------------- | ----------------------------------- | ---------: | ------------------------------------------ |
 | `prim-color.txt`     | ◉ Color               |        585 | Value                                      |
-| `prim-type.txt`      | ◉ Typography          |         75 | Value                                      |
+| `prim-type.txt`      | ◉ Typography          |         86 | Value                                      |
 | `prim-rounding.txt`  | ◉ Rounding            |         31 | Value                                      |
 | `prim-spacing.txt`   | ◉ Spacing             |         29 | Value                                      |
-| `prim-size.txt`      | ◉ Size                |         29 | Value                                      |
+| `prim-size.txt`      | ◉ Size                |         39 | Value                                      |
 | `sys-color.txt`      | ❖ Color                   |         76 | Value                                      |
 | `sys-theme.txt`      | ❖ Theme                   |        107 | Light, Dark                                |
 | `sys-responsive.txt` | ❖ Responsive              |         75 | MD, XS, SM, LG                             |
@@ -202,11 +202,12 @@ return JSON.stringify({ d, v: vs.map((v) => [v.name, v.codeSyntax.WEB.slice(4, -
 ☯︎ BRAND        Typography · Rounding · Color
 ◑ SYSTEM       Color · Status · Themes · Controls ・ Appearance · Controls ・ State · Responsive
 ★ ICONS        Master · System · Flags · Payments · Brands · Tech
-❖ COMPONENTS   Button
+❖ COMPONENTS   Button · Icon Button
 ```
 
-Страница `Button` — один набор `Button/Priority` из 56 вариантов: `Type` = Priority ·
-Status · Static · Neutral × `Size` = XXS (32) · XS (36) · S (40) · M (44) · L (48) ·
-XL (56) · XXL (64) × `Only ❖` = False · True. Вид и состояние в варианты не вынесены —
-их задают моды `❖ Appearance` и `❖ State`, поэтому в React это пропсы
-`family`/`appearance`/`state`, а не отдельные классы.
+Страницы `Button` и `Icon Button` — по четыре набора, по одному на тип (Priority · Status ·
+Static · Neutral), тип меняется через Swap. `Size` = XXL · XL · L · M · S · XS · XXS — без
+чисел: высота, отступы, скругления и шрифт берутся из `❖ Responsive` и меняются по
+брейкпоинту. Вид, состояние и место в группе в варианты не вынесены — их задают моды
+`❖ Appearance`, `❖ State` и `❖ Position`, поэтому в React это пропсы
+`family`/`appearance`/`state`/`position`, а не отдельные классы.

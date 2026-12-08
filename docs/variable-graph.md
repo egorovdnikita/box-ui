@@ -55,7 +55,7 @@
 Радиус проходит через два переключаемых слоя:
 
 ```
---rounding-xl           [data-device]  System · Responsive  MD, LG → xl · XS, SM → l
+--rounding-xl           [data-device]  System · Responsive  MD, SM, LG → xl · XS → 2xl
   └─ var(--brand-rounding-xl)        [data-radius]  Brand · Rounding     Low 20 · Medium 24 · High 32
        └─ var(--rounding-20)                Primitives · Rounding
             └─ 20px
