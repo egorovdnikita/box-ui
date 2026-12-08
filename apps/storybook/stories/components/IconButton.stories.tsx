@@ -14,7 +14,7 @@ import {
 /**
  * The icon-only button, a component of its own in Figma (Icon Button/Priority,
  * Status, Static, Neutral — swapped with Swap): square, one icon, no label, so
- * no Full width, Sublabel or icon placement. Its variant properties and booleans
+ * no Full Width, Sublabel or icon placement. Its variant properties and booleans
  * (Size, Loading, Focus) and the token modes it reads (Status, Appearance, State)
  * are args of this story.
  */

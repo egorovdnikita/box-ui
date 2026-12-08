@@ -5,7 +5,7 @@ export type ThemeMode = 'light' | 'dark';
 export type AccentMode = 'deep' | 'bright' | 'monochrome';
 export type RadiusMode = 'low' | 'medium' | 'high';
 export type FontMode = 'inter' | 'inter-display' | 'inter-tight' | 'inter-variable';
-/** Breakpoints of ❖ Responsive: MD 1280–1920 (default, also wider), SM 768–1279, XS 360–767. */
+/** Breakpoints of ❖ Responsive: MD 1280+ (default), SM 768–1279, XS 360–767. */
 export type DeviceMode = 'md' | 'sm' | 'xs';
 export type StatusMode = 'positive' | 'warning' | 'negative' | 'information';
 export type AppearanceMode = 'solid' | 'soft' | 'outline';

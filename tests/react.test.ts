@@ -233,7 +233,7 @@ describe('Button', () => {
     expect(button().attrs.class).not.toContain('box-button--full-width');
   });
 
-  it('drops the icon slot with the icon when fullWidth, as Icon left / Icon right in Figma', () => {
+  it('drops the icon slot with the icon when fullWidth, as Icon Left / Icon Right in Figma', () => {
     const css = readFileSync(join(__dirname, '../packages/react/src/styles.css'), 'utf8');
     expect(css).not.toMatch(/\.box-button--full-width[^{]*::(before|after)/);
   });

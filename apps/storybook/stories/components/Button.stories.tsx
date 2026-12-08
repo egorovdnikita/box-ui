@@ -13,8 +13,8 @@ import {
 
 /**
  * One button, switched the way the Figma component is: its set (Type — a separate
- * Figma set per type, swapped with Swap), its variant properties (Size, Full width),
- * its booleans and texts (Icon left, Icon right, Label, Sublabel, Loading, Focus) and the token modes it reads
+ * Figma set per type, swapped with Swap), its variant properties (Size, Full Width),
+ * its booleans and texts (Icon Left, Icon Right, Label, Sublabel, Loading, Focus) and the token modes it reads
  * (Status, Appearance, State) are all args of this story, not page-wide modes.
  * The icon-only button is its own component — Components/Icon Button.
  */
@@ -130,20 +130,20 @@ const meta: Meta<ButtonArgs> = {
       table: { category: VARIANTS },
     },
     iconLeft: {
-      name: 'Icon left',
+      name: 'Icon Left',
       description:
         'Свойство компонента в Figma: иконка слева. Кнопка только с иконкой — отдельный компонент Icon Button.',
       control: 'boolean',
       table: { category: VARIANTS },
     },
     iconRight: {
-      name: 'Icon right',
+      name: 'Icon Right',
       description: 'Свойство компонента в Figma: иконка справа.',
       control: 'boolean',
       table: { category: VARIANTS },
     },
     fullWidth: {
-      name: 'Full width',
+      name: 'Full Width',
       description:
         'Свойство варианта в Figma (True / False): на всю ширину контейнера (здесь 360 px), подпись обрезается по ней. Без него подпись не шире 240 px.',
       control: 'boolean',
