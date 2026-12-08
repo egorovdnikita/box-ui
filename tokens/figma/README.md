@@ -17,6 +17,7 @@
 | `sys-status.txt`     | ❖ Status                  |         11 | Positive, Warning, Negative, Information   |
 | `sys-appearance.txt` | ❖ Appearance  |         40 | Solid, Soft, Outline                       |
 | `sys-state.txt`      | ❖ State       |         20 | Default, Hover, Active, Disabled           |
+| `sys-position.txt`   | ❖ Position                |         40 | Single, Row First, Row Last, Column First, Column Last, Middle |
 | `brand-color.txt`    | ★ Color                    |         47 | Deep, Bright, Monochrome                   |
 | `brand-rounding.txt` | ★ Rounding                 |         11 | Low, Medium, High                          |
 | `brand-type.txt`     | ★ Typography               |          2 | Inter, Inter Display, Inter Tight, Variable |
@@ -80,6 +81,7 @@ const MAP = {
   'VariableCollectionId:8809:371': 'sys-status',
   'VariableCollectionId:8986:485': 'sys-appearance',
   'VariableCollectionId:7990:245': 'sys-state',
+  'VariableCollectionId:11776:1373': 'sys-position',
 };
 const IDS = ['VariableCollectionId:6562:2']; // что выгружаем
 
@@ -138,7 +140,7 @@ for (const f of fs.readdirSync("tokens/figma").filter(f=>f.endsWith(".txt")).sor
 ```
 
 Совпадать должны и число строк, и длина, и сумма. Последняя синхронизация сверена так по
-всем 15 коллекциям.
+всем 16 коллекциям.
 
 Дальше — `npm run build -w @box-ui/tokens`. Сборка сама упадёт, если появилась коллекция
 без записи в `LAYERS`, если два пути претендуют на одно имя CSS-переменной или если алиас
@@ -165,7 +167,7 @@ return JSON.stringify({ d, v: vs.map((v) => [v.name, v.codeSyntax.WEB.slice(4, -
 ```
 
 Сверка — та же FNV-сумма, но по `JSON.stringify` объекта коллекции: в Figma от результата
-скрипта выше, локально — от `meta[коллекция]`. При последней выгрузке совпали все 15.
+скрипта выше, локально — от `meta[коллекция]`. При последней выгрузке совпали все 16.
 Сборка упадёт, если в `meta.json` нет переменной из дампа или если два пути получили одно
 имя.
 

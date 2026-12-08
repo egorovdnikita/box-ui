@@ -143,6 +143,14 @@ describe('Button', () => {
     expect(tags.some((t) => t.name === 'svg' && t.attrs['data-icon'] === 'add')).toBe(true);
   });
 
+  it('sets data-position only when the button is placed in a group', () => {
+    expect(button({ position: 'row-first' }).attrs['data-position']).toBe('row-first');
+    expect(button({}).attrs['data-position']).toBeUndefined();
+    const css = readFileSync(join(__dirname, '../packages/react/src/styles.css'), 'utf8');
+    // Every size takes its corners from System · Position, so the mode reaches all four.
+    expect(css.match(/border-radius: var\(--position-rounding-/g)?.length).toBe(7);
+  });
+
   it('marks the sides that carry an icon, for the tighter padding there', () => {
     const svg = h('svg');
     expect(button({ startIcon: svg }).attrs.class).toContain('box-button--start-icon');

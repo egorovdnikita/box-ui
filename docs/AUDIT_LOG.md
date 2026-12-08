@@ -4,6 +4,13 @@
 
 **Последний аудит-коммит:** `66795bf` (09.12.2026). Следующий аудит — по `git diff 66795bf..HEAD`.
 
+## 2026-12-09 — коллекция ❖ Position (углы по месту в группе)
+
+- Figma, non-breaking: новая коллекция ❖ Position (`VariableCollectionId:11776:1373`), моды Single (по умолчанию) · Row First · Row Last · Column First · Column Last · Middle; 40 переменных `rounding/<шаг>/<угол>` для шагов 3xs…full — у края группы алиас на `rounding/base/<шаг>`, внутри — на `rounding/base/3xs`. Скоуп `CORNER_RADIUS`, code syntax ×3, описания. Битых алиасов, `ALL_SCOPES` и повторов WEB — 0.
+- Углы Button (224 варианта, вместе с кольцом фокуса) и Icon Button (28) привязаны к Position вместо `rounding/base/*`: в моде Single вид прежний. Проверено на экземпляре: Row First даёт 24 / 2 / 24 / 2.
+- Документация: страница `     Position` (`11778:3270`) после Responsive, таблица DocTable 10 групп × 4 строки × 6 мод; 240 ячеек сверены с переменными, расхождений 0.
+- Код: дамп `sys-position.txt`, `meta.json` и `docs.json` (FNV дампа и meta совпали с Figma), атрибут `data-position`, проп `position` у `Button` и `IconButton`, переключатель Position в Modes историй, страница Tokens/System/Position. Тест на атрибут и на углы всех семи размеров.
+
 ## 2026-12-09 — повторный аудит Icon Button
 
 - P1, исправлено (breaking в коде): `<Button iconOnly startIcon={…}>Добавить</Button>` давал кнопку без доступного имени — подпись не выводилась, а `aria-label` у `Button` необязателен. `iconOnly` убран из публичного API `Button`; кнопка с одной иконкой — только `IconButton` с обязательным `aria-label`. Общая разметка — внутренний `ButtonBase`. Тест на типы (`@ts-expect-error`; `tests/` не входит в `npm run typecheck`, проверено отдельным прогоном `tsc`).

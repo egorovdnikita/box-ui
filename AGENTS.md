@@ -28,27 +28,28 @@
 
 ## Коллекции
 
-| Коллекция (имя в Figma) | ID (`VariableCollectionId:…`) | Дамп           | Моды → атрибут                                                   |
-| ----------------------- | ----------------------------- | -------------- | ---------------------------------------------------------------- |
-| ◉ Color                 | 7101:11364                    | prim-color     | Value                                                            |
-| ◉ Typography            | 7101:11365                    | prim-type      | Value                                                            |
-| ◉ Rounding              | 7101:11366                    | prim-rounding  | Value                                                            |
-| ◉ Spacing               | 7101:11367                    | prim-spacing   | Value                                                            |
-| ◉ Size                  | 7101:11368                    | prim-size      | Value                                                            |
-| ❖ Color                 | 6561:2                        | sys-color      | Value                                                            |
-| ★ Color                 | 7149:11357                    | brand-color    | Deep · Bright · Monochrome → data-accent                         |
-| ★ Rounding              | 6564:2                        | brand-rounding | Low · Medium · High → data-radius                                |
-| ★ Typography            | 6564:14                       | brand-type     | Inter · Inter Display · Inter Tight · Inter Variable → data-font |
-| ★ Icon                  | 6567:2                        | brand-icon     | Bold … Outline → data-icon-style                                 |
-| ❖ Theme                 | 6562:2                        | sys-theme      | Light · Dark → data-theme                                        |
-| ❖ Responsive            | 6566:2                        | sys-responsive | Desktop · Mobile → data-device                                   |
-| ❖ Status                | 8809:371                      | sys-status     | Positive · Warning · Negative · Information → data-status        |
-| ❖ Appearance            | 8986:485                      | sys-appearance | Solid · Soft · Outline → data-appearance                         |
-| ❖ State                 | 7990:245                      | sys-state      | Default · Hover · Active · Disabled → data-state                 |
+| Коллекция (имя в Figma) | ID (`VariableCollectionId:…`) | Дамп           | Моды → атрибут                                                                      |
+| ----------------------- | ----------------------------- | -------------- | ----------------------------------------------------------------------------------- |
+| ◉ Color                 | 7101:11364                    | prim-color     | Value                                                                               |
+| ◉ Typography            | 7101:11365                    | prim-type      | Value                                                                               |
+| ◉ Rounding              | 7101:11366                    | prim-rounding  | Value                                                                               |
+| ◉ Spacing               | 7101:11367                    | prim-spacing   | Value                                                                               |
+| ◉ Size                  | 7101:11368                    | prim-size      | Value                                                                               |
+| ❖ Color                 | 6561:2                        | sys-color      | Value                                                                               |
+| ★ Color                 | 7149:11357                    | brand-color    | Deep · Bright · Monochrome → data-accent                                            |
+| ★ Rounding              | 6564:2                        | brand-rounding | Low · Medium · High → data-radius                                                   |
+| ★ Typography            | 6564:14                       | brand-type     | Inter · Inter Display · Inter Tight · Inter Variable → data-font                    |
+| ★ Icon                  | 6567:2                        | brand-icon     | Bold … Outline → data-icon-style                                                    |
+| ❖ Theme                 | 6562:2                        | sys-theme      | Light · Dark → data-theme                                                           |
+| ❖ Responsive            | 6566:2                        | sys-responsive | Desktop · Mobile → data-device                                                      |
+| ❖ Status                | 8809:371                      | sys-status     | Positive · Warning · Negative · Information → data-status                           |
+| ❖ Appearance            | 8986:485                      | sys-appearance | Solid · Soft · Outline → data-appearance                                            |
+| ❖ State                 | 7990:245                      | sys-state      | Default · Hover · Active · Disabled → data-state                                    |
+| ❖ Position              | 11776:1373                    | sys-position   | Single · Row First · Row Last · Column First · Column Last · Middle → data-position |
 
 Перед записью сверять ID заново: несовпадение = коллекцию пересоздали, сообщить.
 
-Граф алиасов: Primitives → System · Color → Brand · Color → Theme → Appearance → State; Status ← System · Color, Theme ← Status; Responsive ← Primitives, Brand · Rounding / Typography. System · Color по факту — фундамент _под_ Brand (именованные шкалы и ахроматика для Monochrome). Brand ссылается только на Primitives и System · Color.
+Граф алиасов: Primitives → System · Color → Brand · Color → Theme → Appearance → State; Status ← System · Color, Theme ← Status; Responsive ← Primitives, Brand · Rounding / Typography; Position ← Responsive (`rounding/base/*`). System · Color по факту — фундамент _под_ Brand (именованные шкалы и ахроматика для Monochrome). Brand ссылается только на Primitives и System · Color.
 
 Страницы Figma: `⌘ Overview` · `◉ PRIMITIVES` · `☯︎ BRAND` · `◑ SYSTEM` · `★ ICONS` (Master, System, Flags, Payments, Brands, Tech) · `❖ COMPONENTS` (Button, Icon Button) · `File` (masters DocTable) · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
 
@@ -58,10 +59,10 @@
 
 - **Пути:** через `/`, нижний регистр, kebab-case; `<область>/<роль>/<свойство>/<вариант|состояние>`. Состояния только `default · hover · active · disabled`.
 - **Code syntax:** все три платформы.
-  - WEB `var(--<префикс>-<путь-через-дефис>)`, последний сегмент пути = последний сегмент имени. Префиксы: Primitives — без префикса (`--color-…`, `--spacing-…`, `--rounding-…`, `--size-…`, `--font-…`, `--line-…`, `--letter-…`, `--paragraph-…`); System · Color `--system-color-…`; Brand `--brand-…`; Theme — без префикса (`--surface-…`, `--accent-…`, `--status-…`, `--interaction-…`); Status `--status-…`; Responsive `--type-…` / `--font-family-…` / `--spacing-…` / `--rounding-…` / `--size-…`; Appearance `--control-appearance-…`; State `--control-…`.
+  - WEB `var(--<префикс>-<путь-через-дефис>)`, последний сегмент пути = последний сегмент имени. Префиксы: Primitives — без префикса (`--color-…`, `--spacing-…`, `--rounding-…`, `--size-…`, `--font-…`, `--line-…`, `--letter-…`, `--paragraph-…`); System · Color `--system-color-…`; Brand `--brand-…`; Theme — без префикса (`--surface-…`, `--accent-…`, `--status-…`, `--interaction-…`); Status `--status-…`; Position `--position-…`; Responsive `--type-…` / `--font-family-…` / `--spacing-…` / `--rounding-…` / `--size-…`; Appearance `--control-appearance-…`; State `--control-…`.
   - ANDROID = camelCase имени из WEB (`--color-red-500` → `colorRed500`); iOS = `<Категория>.<camelCase>`, где категория `Color` для цветов, иначе `Typography` / `Rounding` / `Spacing` / `Size` / `Icon` по корню пути.
   - WEB уникален во всём файле.
-- **Скоупы:** никогда `ALL_SCOPES`. Проводка — пустые скоупы: Primitives, System · Color, Brand, Status, Appearance, `interaction/*` в Theme. Токен, который код использует напрямую, обязан иметь скоуп (сейчас это `interaction/disabled/*`).
+- **Скоупы:** никогда `ALL_SCOPES`. Проводка — пустые скоупы: Primitives, System · Color, Brand, Status, Appearance, `interaction/*` в Theme. Токен, который код использует напрямую, обязан иметь скоуп (сейчас это `interaction/disabled/*` и `CORNER_RADIUS` у Position).
 - **Описания:** одна фраза по-русски, без значений; обязательны везде, повтор у шагов одной шкалы допустим.
 - **Значения:** литералы только в Primitives, выше — алиасы (исключение — строки Brand · Typography и Brand · Icon: значение задаёт мода); полупрозрачность поверх алиаса — штатная форма Figma (`alpha(…)` в дампе).
 - **Brand · Color:** `solid/*`, `alpha/*`, `on-solid`, `on-solid-muted`, `on-solid-alpha/*`, `contrast`, `static/{fill|content}/{default|hover|active}`; всё зеркально в `inverse/`. Слово `control` в бренде не использовать.

@@ -56,6 +56,7 @@ const SCOPE_PROP: Record<string, keyof ModeGlobals> = {
   'sys-appearance': 'appearance',
   'sys-state': 'state',
   'sys-responsive': 'device',
+  'sys-position': 'position',
 };
 
 /** The story that documents each collection, for links between pages. */
@@ -75,6 +76,7 @@ export const STORY_OF: Record<string, string> = {
   'sys-appearance': 'tokens-system--appearance',
   'sys-state': 'tokens-system--state',
   'sys-responsive': 'tokens-system--responsive',
+  'sys-position': 'tokens-system--position',
 };
 
 /** Collections in the order of the sidebar: Primitives, Brand, System. */

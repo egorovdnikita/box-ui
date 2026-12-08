@@ -18,6 +18,7 @@
  *     ^-- ☯︎ Brand · Typography   [data-font]        Inter, Inter Display, Inter Tight, Inter Variable
  *     ^-- ☯︎ Brand · Icon         [data-icon-style]  Bold … Outline
  *          ^-- ◑ System · Responsive  [data-device]      Desktop Mobile
+ *               ^-- ◑ System · Position  [data-position]  Single, Row First, Row Last, Column First, Column Last, Middle
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -84,6 +85,10 @@ const LAYERS = {
     label: 'Состояние контрола',
     switch: { attr: 'data-state', default: 'Default' },
   },
+  'sys-position': {
+    label: 'Место в группе',
+    switch: { attr: 'data-position', default: 'Single' },
+  },
 };
 
 /** Emission order. `var()` resolves at use time, so this is for readability. */
@@ -101,6 +106,7 @@ const ORDER = [
   'sys-status',
   'sys-theme',
   'sys-responsive',
+  'sys-position',
   'sys-appearance',
   'sys-state',
 ];

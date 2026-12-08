@@ -31,6 +31,13 @@ export type StatusTone = 'positive' | 'warning' | 'negative' | 'information';
 export type ControlState = 'default' | 'hover' | 'active' | 'disabled';
 
 /**
+ * Modes of `System · Position`: where the element sits in a group of touching
+ * elements. The corners at the group's edge keep the full rounding, the inner
+ * ones get a small one. `single` — not in a group.
+ */
+export type ControlPosition = 'single' | 'row-first' | 'row-last' | 'column-first' | 'column-last' | 'middle';
+
+/**
  * The attributes a control needs for its tokens to resolve on the element.
  *
  * `data-state` is not decoration: a custom property is substituted where it is
@@ -196,6 +203,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    */
   state?: ControlState;
   size?: ButtonSize;
+  /** Figma mode ❖ Position: the place in a group of buttons, for the corners. */
+  position?: ControlPosition;
   /** Figma Loading: a spinner over the content; the button keeps its width and is busy. */
   loading?: boolean;
   /** Figma Width = Fill: the button takes the width of its container, the label is cut to fit. */
@@ -218,6 +227,7 @@ const ButtonBase = forwardRef<HTMLButtonElement, ButtonProps & { iconOnly?: bool
     status = 'positive',
     state = 'default',
     size = 'xxl',
+    position,
     iconOnly,
     loading,
     fullWidth,
@@ -248,6 +258,7 @@ const ButtonBase = forwardRef<HTMLButtonElement, ButtonProps & { iconOnly?: bool
         className,
       )}
       {...controlAttributes(family, appearance, state, status)}
+      data-position={position}
       aria-busy={loading || undefined}
       {...rest}
       // While loading the button stays focusable but does nothing: no second submit.

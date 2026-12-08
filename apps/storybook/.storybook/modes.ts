@@ -125,6 +125,21 @@ export const MODE_CONTROLS: ModeControl[] = [
     group: 'controls',
     items: items(['default', 'Default'], ['hover', 'Hover'], ['active', 'Active'], ['disabled', 'Disabled']),
   },
+  {
+    id: 'position',
+    label: 'Место в группе',
+    collection: 'System · Position',
+    attribute: 'data-position',
+    group: 'controls',
+    items: items(
+      ['single', 'Single'],
+      ['row-first', 'Row First'],
+      ['row-last', 'Row Last'],
+      ['column-first', 'Column First'],
+      ['column-last', 'Column Last'],
+      ['middle', 'Middle'],
+    ),
+  },
 ];
 
 /** Start on the reader's system theme, so the page matches the Storybook around it. */
@@ -141,4 +156,5 @@ export const INITIAL_MODES: Record<string, string> = {
   status: 'positive',
   appearance: 'solid',
   state: 'default',
+  position: 'single',
 };

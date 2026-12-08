@@ -6,6 +6,7 @@ import {
   type ButtonSize,
   type ControlAppearance,
   type ControlFamily,
+  type ControlPosition,
   type ControlState,
   type StatusTone,
 } from '@box-ui/react';
@@ -32,6 +33,7 @@ interface ButtonArgs {
   status: StatusTone;
   appearance: ControlAppearance;
   state: ControlState;
+  position: ControlPosition;
   onClick: () => void;
 }
 
@@ -91,6 +93,7 @@ const meta: Meta<ButtonArgs> = {
     status: 'positive',
     appearance: 'solid',
     state: 'default',
+    position: 'single',
     onClick: fn(),
   },
   argTypes: {
@@ -200,6 +203,23 @@ const meta: Meta<ButtonArgs> = {
       options: ['default', 'hover', 'active', 'disabled'],
       table: { category: MODES },
     },
+    position: {
+      name: 'Position',
+      description: 'Мода коллекции ❖ Position: место в группе кнопок — скругление углов у края группы и внутри.',
+      control: {
+        type: 'inline-radio',
+        labels: {
+          single: 'Single',
+          'row-first': 'Row First',
+          'row-last': 'Row Last',
+          'column-first': 'Column First',
+          'column-last': 'Column Last',
+          middle: 'Middle',
+        },
+      },
+      options: ['single', 'row-first', 'row-last', 'column-first', 'column-last', 'middle'],
+      table: { category: MODES },
+    },
   },
 };
 export default meta;
@@ -219,6 +239,7 @@ export const Variants: StoryObj<ButtonArgs> = {
     status,
     appearance,
     state,
+    position,
     onClick,
   }) => {
     const button = (
@@ -228,6 +249,7 @@ export const Variants: StoryObj<ButtonArgs> = {
         status={status}
         appearance={appearance}
         state={state}
+        position={position}
         disabled={state === 'disabled'}
         onClick={onClick}
         loading={loading}

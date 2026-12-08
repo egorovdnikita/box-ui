@@ -11,7 +11,7 @@
 
 ## Токены
 
-Примитивных значений: 749. Семантических токенов: 390. Выводятся как
+Примитивных значений: 749. Семантических токенов: 430. Выводятся как
 CSS-переменные с теми же именами, что Code syntax в Figma (`var(--surface-base-fill-page)`). Алиас Figma превращается в переход `var()`,
 поэтому ничего не дублируется под каждую тему.
 
@@ -38,10 +38,11 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 - `data-status`: positive | warning | negative | information (по умолчанию `positive`) — коллекция Figma «❖ Status»
 - `data-theme`: light | dark (по умолчанию `light`) — коллекция Figma «❖ Theme»
 - `data-device`: desktop | mobile (по умолчанию `desktop`) — коллекция Figma «❖ Responsive»
+- `data-position`: single | row-first | row-last | column-first | column-last | middle (по умолчанию `single`) — коллекция Figma «❖ Position»
 - `data-appearance`: solid | soft | outline (по умолчанию `solid`) — коллекция Figma «❖ Appearance»
 - `data-state`: default | hover | active | disabled (по умолчанию `default`) — коллекция Figma «❖ State»
 
-Поставьте все 9 на один элемент, чтобы разрешить тему локально: кастомное
+Поставьте все 10 на один элемент, чтобы разрешить тему локально: кастомное
 свойство подставляется там, где объявлено, поэтому переопределение одного атрибута
 глубже по дереву не дотянется до токена, который предок уже разрешил.
 
@@ -67,6 +68,7 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 - `sys-status` — переменных: 11, мод: 4, из «❖ Status»
 - `sys-theme` — переменных: 107, мод: 2, из «❖ Theme»
 - `sys-responsive` — переменных: 75, мод: 2, из «❖ Responsive»
+- `sys-position` — переменных: 40, мод: 6, из «❖ Position»
 - `sys-appearance` — переменных: 40, мод: 3, из «❖ Appearance»
 - `sys-state` — переменных: 20, мод: 4, из «❖ State»
 

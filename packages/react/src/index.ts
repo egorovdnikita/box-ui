@@ -29,6 +29,7 @@ export {
   type CardProps,
   type ControlAppearance,
   type ControlFamily,
+  type ControlPosition,
   type ControlState,
   type IconButtonProps,
   type InputProps,

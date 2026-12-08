@@ -481,6 +481,7 @@ export type ModeGlobals = {
   status: string;
   appearance: string;
   state: string;
+  position: string;
 };
 
 /**
@@ -490,7 +491,7 @@ export type ModeGlobals = {
  * read: `--accent-fill-solid: var(--brand-color-solid-500)` is resolved on
  * the element that declares it. So overriding only `data-accent` deeper in the
  * tree cannot reach a Theme token that `<html>` already resolved. Setting every
- * mode attribute together re-declares all eight layers on this one element, and
+ * mode attribute together re-declares all nine layers on this one element, and
  * the whole chain resolves locally.
  */
 export function Scope({
@@ -503,6 +504,7 @@ export function Scope({
   status,
   appearance,
   state,
+  position,
   style,
   children,
 }: Partial<ModeGlobals> & { globals: ModeGlobals; style?: CSSProperties; children: ReactNode }) {
@@ -516,6 +518,7 @@ export function Scope({
       data-status={status ?? globals.status}
       data-appearance={appearance ?? globals.appearance}
       data-state={state ?? globals.state}
+      data-position={position ?? globals.position}
       style={style}
     >
       {children}

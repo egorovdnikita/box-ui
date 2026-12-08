@@ -19,6 +19,7 @@ const ATTRIBUTES = [
   'data-status',
   'data-appearance',
   'data-state',
+  'data-position',
   'data-icon-style',
 ];
 
@@ -140,6 +141,7 @@ describe('Figma dumps', () => {
       'prim-type',
       'sys-appearance',
       'sys-color',
+      'sys-position',
       'sys-responsive',
       'sys-state',
       'sys-status',

@@ -38,3 +38,8 @@ export const Responsive = tokenStory(
   // No page card in Figma, so no lead.
   '',
 );
+export const Position = tokenStory(
+  'sys-position',
+  'Position',
+  'Скругления углов по месту элемента в группе: у края группы — полное, внутри — малое. Один элемент — Single.',
+);
