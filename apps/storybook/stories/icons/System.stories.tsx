@@ -17,7 +17,7 @@ import { IconGrid, IconTile, Inspector } from './_browser';
 const meta: Meta = {
   // `id` is pinned so translating the title does not change the story URLs.
   id: 'icons-system',
-  title: 'Иконки/System',
+  title: 'Icons/System',
 };
 export default meta;
 

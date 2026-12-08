@@ -2,7 +2,7 @@ import type { Meta } from '@storybook/react-vite';
 import { tokenStory } from './_story';
 
 // `id` is pinned so translating the title does not change the story URLs.
-const meta: Meta = { id: 'tokens-brand', title: 'Токены/Brand' };
+const meta: Meta = { id: 'tokens-brand', title: 'Tokens/Brand' };
 export default meta;
 
 // Each lead is the text of the page's card in Figma, verbatim.

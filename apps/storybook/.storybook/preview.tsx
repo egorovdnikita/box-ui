@@ -118,10 +118,11 @@ const preview: Preview = {
       storySort: {
         order: [
           'Обзор',
-          'Токены',
+          'Tokens',
           ['Primitives', 'Brand', 'System'],
-          'Иконки',
+          'Icons',
           ['System', 'Flags', 'Payments', 'Brands'],
+          'Components',
         ],
       },
     },

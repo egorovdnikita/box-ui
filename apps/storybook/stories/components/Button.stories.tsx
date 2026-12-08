@@ -35,12 +35,12 @@ interface ButtonArgs {
   onClick: () => void;
 }
 
-const VARIANTS = 'Варианты компонента';
-const MODES = 'Моды токенов';
+const VARIANTS = 'Variants';
+const MODES = 'Modes';
 
 const meta: Meta<ButtonArgs> = {
   id: 'components-button',
-  title: 'Компоненты/Button',
+  title: 'Components/Button',
   // Opens the addon panel (manager.tsx); token and icon pages keep it closed.
   tags: ['component'],
   parameters: {
@@ -190,11 +190,8 @@ const meta: Meta<ButtonArgs> = {
       options: ['solid', 'soft', 'outline'],
       table: { category: MODES },
     },
-    onClick: {
-      name: 'onClick',
-      description: 'Нажатие — видно во вкладке Actions.',
-      table: { category: 'События' },
-    },
+    // Not a control: the click is shown in the Actions tab.
+    onClick: { table: { disable: true } },
     state: {
       name: 'State',
       description: 'Мода коллекции ❖ State.',
