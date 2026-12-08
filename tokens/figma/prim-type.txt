@@ -106,6 +106,7 @@ typography/letter-spacing/n125=-1.25
 typography/letter-spacing/n150=-1.5
 typography/letter-spacing/n175=-1.75
 typography/letter-spacing/n200=-2
+typography/letter-spacing/n225=-2.25
 typography/letter-spacing/n250=-2.5
 typography/letter-spacing/n300=-3
 typography/paragraph-spacing/0=0

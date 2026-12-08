@@ -7,7 +7,7 @@
 | Файл                 | Коллекция Figma                     | Переменных | Моды                                       |
 | -------------------- | ----------------------------------- | ---------: | ------------------------------------------ |
 | `prim-color.txt`     | ◉ Color               |        585 | Value                                      |
-| `prim-type.txt`      | ◉ Typography          |        114 | Value                                      |
+| `prim-type.txt`      | ◉ Typography          |        115 | Value                                      |
 | `prim-rounding.txt`  | ◉ Rounding            |         50 | Value                                      |
 | `prim-spacing.txt`   | ◉ Spacing             |         48 | Value                                      |
 | `prim-size.txt`      | ◉ Size                |         48 | Value                                      |
