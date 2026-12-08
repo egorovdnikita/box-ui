@@ -26,6 +26,8 @@ addons.setConfig({
   sidebar: {
     showRoots: true,
   },
+  // Controls beside the canvas, not under it: the addon panel sits on the right.
+  panelPosition: 'right',
 });
 
 /*
@@ -43,6 +45,8 @@ addons.register('box-ui/panel', (api) => {
     if (!story || story.id === shown) return;
     shown = story.id;
     api.togglePanel(story.tags?.includes('component') ?? false);
+    // The remembered layout would keep the panel at the bottom; keep it on the right.
+    api.togglePanelPosition('right');
   };
   api.on(STORY_RENDERED, follow);
   api.on(DOCS_RENDERED, follow);
