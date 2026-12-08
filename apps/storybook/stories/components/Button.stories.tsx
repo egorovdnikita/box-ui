@@ -13,17 +13,16 @@ import {
 
 /**
  * One button, switched the way the Figma component is: its set (Type — a separate
- * Figma set per type, swapped with Swap), its variant properties (Size, Icon, Full width),
- * its booleans and texts (Label, Sublabel, Loading, Focus) and the token modes it reads
+ * Figma set per type, swapped with Swap), its variant properties (Size, Full width),
+ * its booleans and texts (Icon left, Icon right, Label, Sublabel, Loading, Focus) and the token modes it reads
  * (Status, Appearance, State) are all args of this story, not page-wide modes.
  * The icon-only button is its own component — Components/Icon Button.
  */
-type IconPlacement = 'none' | 'left' | 'right' | 'both';
-
 interface ButtonArgs {
   type: ControlFamily;
   size: ButtonSize;
-  icon: IconPlacement;
+  iconLeft: boolean;
+  iconRight: boolean;
   fullWidth: boolean;
   textJustify: 'left' | 'center' | 'right';
   textWrap: boolean;
@@ -85,7 +84,8 @@ const meta: Meta<ButtonArgs> = {
   args: {
     type: 'accent',
     size: 'xxl',
-    icon: 'none',
+    iconLeft: true,
+    iconRight: true,
     fullWidth: false,
     textJustify: 'center',
     textWrap: false,
@@ -129,14 +129,17 @@ const meta: Meta<ButtonArgs> = {
       options: ['xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl'],
       table: { category: VARIANTS },
     },
-    icon: {
-      name: 'Icon',
-      description: 'Свойство варианта в Figma: где иконки. Кнопка только с иконкой — отдельный компонент Icon Button.',
-      control: {
-        type: 'inline-radio',
-        labels: { none: 'None', left: '❖ Left', right: 'Right ❖', both: '❖ Both ❖' },
-      },
-      options: ['none', 'left', 'right', 'both'],
+    iconLeft: {
+      name: 'Icon left',
+      description:
+        'Свойство компонента в Figma: иконка слева. В Full width её место остаётся и без иконки. Кнопка только с иконкой — отдельный компонент Icon Button.',
+      control: 'boolean',
+      table: { category: VARIANTS },
+    },
+    iconRight: {
+      name: 'Icon right',
+      description: 'Свойство компонента в Figma: иконка справа. В Full width её место остаётся и без иконки.',
+      control: 'boolean',
       table: { category: VARIANTS },
     },
     fullWidth: {
@@ -247,7 +250,8 @@ export const Variants: StoryObj<ButtonArgs> = {
   render: ({
     type,
     size,
-    icon,
+    iconLeft,
+    iconRight,
     fullWidth,
     textJustify,
     textWrap,
@@ -278,8 +282,8 @@ export const Variants: StoryObj<ButtonArgs> = {
         textWrap={textWrap}
         sublabel={sublabel ? sublabelText : undefined}
         data-focus-visible={focus || undefined}
-        startIcon={icon === 'left' || icon === 'both' ? <Icon name="default" /> : undefined}
-        endIcon={icon === 'right' || icon === 'both' ? <Icon name="default" /> : undefined}
+        startIcon={iconLeft ? <Icon name="default" /> : undefined}
+        endIcon={iconRight ? <Icon name="default" /> : undefined}
       >
         {label}
       </Button>

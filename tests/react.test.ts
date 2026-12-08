@@ -233,6 +233,13 @@ describe('Button', () => {
     expect(button().attrs.class).not.toContain('box-button--full-width');
   });
 
+  it('keeps both icon slots when fullWidth, as Icon left / Icon right in Figma', () => {
+    const css = readFileSync(join(__dirname, '../packages/react/src/styles.css'), 'utf8');
+    expect(css).toContain('.box-button--full-width:not(.box-button--start-icon)::before');
+    expect(css).toContain('.box-button--full-width:not(.box-button--end-icon)::after');
+    expect(css).not.toContain(':not(.box-button--end-icon)::after,\n.box-button--full-width.box-button--end-icon');
+  });
+
   it('passes native attributes through, and an explicit type wins', () => {
     const { attrs } = button({ type: 'submit', disabled: true, className: 'own' });
     expect(attrs.type).toBe('submit');

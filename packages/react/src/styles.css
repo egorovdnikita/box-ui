@@ -388,18 +388,15 @@
   text-align: center;
 }
 
-/* With one icon the text stays centred on the button: an empty slot of the icon's
-   size mirrors it on the other side, as the invisible icon in Figma. */
-.box-button--full-width.box-button--start-icon:not(.box-button--end-icon) {
-  padding-inline-end: var(--box-button-icon-side-padding);
+/* Full width keeps both icon slots, as in Figma: Icon left / Icon right only hide
+   the icon, the slot stays. So the text keeps its place whichever icons are on —
+   an empty slot of the icon's size stands in for a missing icon. */
+.box-button--full-width {
+  padding-inline: var(--box-button-icon-side-padding);
 }
 
-.box-button--full-width.box-button--end-icon:not(.box-button--start-icon) {
-  padding-inline-start: var(--box-button-icon-side-padding);
-}
-
-.box-button--full-width.box-button--start-icon:not(.box-button--end-icon)::after,
-.box-button--full-width.box-button--end-icon:not(.box-button--start-icon)::before {
+.box-button--full-width:not(.box-button--start-icon)::before,
+.box-button--full-width:not(.box-button--end-icon)::after {
   content: '';
   flex: none;
   width: var(--box-button-icon-size);
