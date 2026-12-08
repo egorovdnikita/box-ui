@@ -334,12 +334,11 @@
   aspect-ratio: 1;
 }
 
-/* Figma «Text»: Label over an optional Sublabel, centred, spacing-min apart. */
+/* Figma «Text»: Label over an optional Sublabel, centred, no gap. */
 .box-button__text {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-min);
   min-width: 0;
 }
 
