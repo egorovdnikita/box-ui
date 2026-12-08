@@ -249,6 +249,12 @@ describe('Button', () => {
     expect(css).toMatch(/\.box-button--icon-only\s*\{[^}]*min-width:\s*0/);
   });
 
+  it('moves the content by textJustify in any button wider than it, as in Figma', () => {
+    const css = readFileSync(join(__dirname, '../packages/react/src/styles.css'), 'utf8');
+    expect(css).toMatch(/\.box-button--justify-left\s*\{[^}]*justify-content:\s*flex-start/);
+    expect(css).toMatch(/\.box-button--justify-right\s*\{[^}]*justify-content:\s*flex-end/);
+  });
+
   it('passes native attributes through, and an explicit type wins', () => {
     const { attrs } = button({ type: 'submit', disabled: true, className: 'own' });
     expect(attrs.type).toBe('submit');

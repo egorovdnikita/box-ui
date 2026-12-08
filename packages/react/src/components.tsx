@@ -211,7 +211,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   fullWidth?: boolean;
   /** Figma Sublabel: a muted second line under the label. */
   sublabel?: ReactNode;
-  /** Figma Text Justify: how Label and Sublabel line up. Default `center`. */
+  /** Figma Text Justify: where the content sits in a button wider than it, and how Label and Sublabel line up. Default `center`. */
   textJustify?: 'left' | 'center' | 'right';
   /** Figma Text Wrap: Label and Sublabel wrap instead of being cut; the button grows from its size. */
   textWrap?: boolean;

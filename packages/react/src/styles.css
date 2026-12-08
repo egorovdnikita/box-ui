@@ -399,8 +399,17 @@
   max-width: none;
 }
 
-/* Figma Text Justify: the lines of Label and Sublabel line up left or right
-   instead of centred — in the hugging block and across the Full Width one. */
+/* Figma Text Justify: the content moves to the left or right edge of a button
+   wider than it (min width, Full Width), and the lines of Label and Sublabel line
+   up the same way. */
+.box-button--justify-left {
+  justify-content: flex-start;
+}
+
+.box-button--justify-right {
+  justify-content: flex-end;
+}
+
 .box-button--justify-left .box-button__text {
   align-items: flex-start;
   text-align: start;
