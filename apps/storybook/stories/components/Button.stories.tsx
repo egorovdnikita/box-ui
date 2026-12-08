@@ -53,10 +53,29 @@ const meta: Meta<ButtonArgs> = {
     actions: { disable: false },
     interactions: { disable: false },
     docs: { codePanel: true },
-    design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=11596-7005',
-    },
+    // One Figma set per Type, each in its own section of the Button page.
+    design: [
+      {
+        name: 'Priority',
+        type: 'figma',
+        url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=11596-7067',
+      },
+      {
+        name: 'Status',
+        type: 'figma',
+        url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=11679-2620',
+      },
+      {
+        name: 'Static',
+        type: 'figma',
+        url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=11679-3910',
+      },
+      {
+        name: 'Neutral',
+        type: 'figma',
+        url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=11679-5060',
+      },
+    ],
   },
   args: {
     type: 'accent',
