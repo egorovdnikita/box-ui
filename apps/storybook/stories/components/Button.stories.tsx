@@ -15,8 +15,9 @@ import {
  * Figma set per type, swapped with Swap), its variant properties (Size, Icon, Full width),
  * its booleans and texts (Label, Sublabel, Loading, Focus) and the token modes it reads
  * (Status, Appearance, State) are all args of this story, not page-wide modes.
+ * The icon-only button is its own component — Components/Icon Button.
  */
-type IconPlacement = 'none' | 'left' | 'right' | 'both' | 'only';
+type IconPlacement = 'none' | 'left' | 'right' | 'both';
 
 interface ButtonArgs {
   type: ControlFamily;
@@ -123,12 +124,12 @@ const meta: Meta<ButtonArgs> = {
     },
     icon: {
       name: 'Icon',
-      description: 'Свойство варианта в Figma: где иконки. При Only — только иконка, Label становится aria-label.',
+      description: 'Свойство варианта в Figma: где иконки. Кнопка только с иконкой — отдельный компонент Icon Button.',
       control: {
         type: 'inline-radio',
-        labels: { none: 'None', left: '❖ Left', right: 'Right ❖', both: '❖ Both ❖', only: 'Only' },
+        labels: { none: 'None', left: '❖ Left', right: 'Right ❖', both: '❖ Both ❖' },
       },
-      options: ['none', 'left', 'right', 'both', 'only'],
+      options: ['none', 'left', 'right', 'both'],
       table: { category: VARIANTS },
     },
     fullWidth: {
@@ -140,7 +141,7 @@ const meta: Meta<ButtonArgs> = {
     },
     label: {
       name: 'Label',
-      description: 'Текст кнопки; длинный обрезается многоточием. При Icon = Only — доступное имя (aria-label).',
+      description: 'Текст кнопки; длинный обрезается многоточием.',
       control: 'text',
       table: { category: VARIANTS },
     },
@@ -148,7 +149,6 @@ const meta: Meta<ButtonArgs> = {
       name: 'Sublabel',
       description: 'Свойство компонента в Figma: приглушённая вторая строка под Label.',
       control: 'boolean',
-      if: { arg: 'icon', neq: 'only' },
       table: { category: VARIANTS },
     },
     sublabelText: {
@@ -221,7 +221,6 @@ export const Variants: StoryObj<ButtonArgs> = {
     state,
     onClick,
   }) => {
-    const only = icon === 'only';
     const button = (
       <Button
         family={type}
@@ -231,13 +230,11 @@ export const Variants: StoryObj<ButtonArgs> = {
         state={state}
         disabled={state === 'disabled'}
         onClick={onClick}
-        iconOnly={only}
         loading={loading}
         fullWidth={fullWidth}
         sublabel={sublabel ? sublabelText : undefined}
         data-focus-visible={focus || undefined}
-        aria-label={only ? label : undefined}
-        startIcon={only || icon === 'left' || icon === 'both' ? <Icon name="default" /> : undefined}
+        startIcon={icon === 'left' || icon === 'both' ? <Icon name="default" /> : undefined}
         endIcon={icon === 'right' || icon === 'both' ? <Icon name="default" /> : undefined}
       >
         {label}

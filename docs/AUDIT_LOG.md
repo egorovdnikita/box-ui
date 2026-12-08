@@ -4,6 +4,12 @@
 
 **Последний аудит-коммит:** `c1a66f3` (09.12.2026). Следующий аудит — по `git diff c1a66f3..HEAD`.
 
+## 2026-12-09 — Icon Button отдельным компонентом
+
+- Figma, breaking по просьбе владельца: варианты Icon = Only убраны из наборов Button (теперь по 56 вариантов: Size × Icon None · Left · Right · Both × Full width) и вынесены в наборы Icon Button/Priority (`11734:1616`), Status (`11734:1680`), Static (`11734:1744`), Neutral (`11734:1808`) — Size × 7, свойства Loading и Focus, без Full width; своя тёмная секция на странице Button. Подписи с именем компонента над секциями убраны.
+- Код: компонент `IconButton` (`icon`, обязательный `aria-label`, без `fullWidth` / `sublabel`) поверх `Button iconOnly`; `iconOnly` у `Button` оставлен для совместимости. Тест на разметку.
+- Storybook: история Components/Icon Button (Type, Size, aria-label, Loading, Focus; моды Status, Appearance, State; Design — четыре набора); у Button в Icon больше нет Only.
+
 ## 2026-12-09 — повторный аудит Button
 
 - P1, исправлено: длинная подпись в контейнере уже 240 px вылезала за кнопку — предел 240 px стоял на строках Label/Sublabel, и блок подписи не сжимался с кнопкой (видно в Storybook: кнопка 150 px, подпись 240 px). Предел перенесён на блок `.box-button__text`, строки берут его ширину; проверено в Chrome на 150 и 400 px, тест на правило.

@@ -8,7 +8,7 @@ import type { FamilyIconEntry } from '../packages/icons/src/families';
 import { Icon } from '../packages/icons/src/Icon';
 import { IconStyleProvider } from '../packages/icons/src/IconStyleProvider';
 import { BoxUIProvider } from '../packages/react/src/BoxUIProvider';
-import { Badge, Button, Card, Input, Stack, Text } from '../packages/react/src/components';
+import { Badge, Button, Card, IconButton, Input, Stack, Text } from '../packages/react/src/components';
 
 type Tag = { name: string; attrs: Record<string, string>; text: string };
 
@@ -114,6 +114,25 @@ describe('Button', () => {
     expect(root.attrs.class).toContain('box-button--icon-only');
     expect(root.attrs['aria-label']).toBe('Добавить');
     expect(root.text).toBe('');
+    expect(tags.some((t) => t.name === 'svg' && t.attrs['data-icon'] === 'add')).toBe(true);
+  });
+
+  it('IconButton is the icon-only button: icon, accessible name, size and type, no label', () => {
+    const tags = render(
+      h(IconButton, {
+        icon: h('svg', { 'data-icon': 'add' }),
+        'aria-label': 'Добавить',
+        size: 's',
+        family: 'neutral',
+      }),
+    );
+    const root = tags.find((t) => t.name === 'button')!;
+    expect(root.attrs.class).toContain('box-button--icon-only');
+    expect(root.attrs.class).toContain('box-button--s');
+    expect(root.attrs.class).toContain('box-control--neutral');
+    expect(root.attrs.class).not.toContain('box-button--full-width');
+    expect(root.attrs['aria-label']).toBe('Добавить');
+    expect(tags.some((t) => t.attrs.class === 'box-button__text')).toBe(false);
     expect(tags.some((t) => t.name === 'svg' && t.attrs['data-icon'] === 'add')).toBe(true);
   });
 
