@@ -15,11 +15,8 @@ const cx = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).j
 export type SpaceToken = 'min' | '4xs' | '3xs' | '2xs' | 'xs' | 's' | 'm' | 'l' | 'xl' | '2xl' | '3xl' | '4xl' | 'max';
 const space = (token: SpaceToken) => `var(--spacing-${token})`;
 
-/**
- * The control families of the Figma `Controls · Appearance` collection, plus
- * `ghost`, which lives in `Controls · State` on its own.
- */
-export type ControlFamily = 'accent' | 'status' | 'static' | 'neutral' | 'ghost';
+/** The control families of the Figma `Controls · Appearance` collection. */
+export type ControlFamily = 'accent' | 'status' | 'static' | 'neutral';
 
 /** Modes of `Controls · Appearance`. */
 export type ControlAppearance = 'solid' | 'soft' | 'outline' | 'ghost';

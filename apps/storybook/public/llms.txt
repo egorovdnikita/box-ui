@@ -11,7 +11,7 @@
 
 ## Токены
 
-Примитивных значений: 846. Семантических токенов: 444. Выводятся как
+Примитивных значений: 846. Семантических токенов: 431. Выводятся как
 CSS-переменные с теми же именами, что Code syntax в Figma (`var(--surface-base-fill-page)`). Алиас Figma превращается в переход `var()`,
 поэтому ничего не дублируется под каждую тему.
 
@@ -37,7 +37,7 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 - `data-icon-style`: bold | bold-duotone | broken | line-duotone | linear | outline (по умолчанию `bold`) — коллекция Figma «★ Icon»
 - `data-status`: positive | warning | negative | information (по умолчанию `positive`) — коллекция Figma «❖ Status»
 - `data-theme`: light | dark (по умолчанию `light`) — коллекция Figma «❖ Theme»
-- `data-device`: md | sm | xs | lg (по умолчанию `md`) — коллекция Figma «❖ Responsive»
+- `data-device`: lg | md | sm | xs (по умолчанию `lg`) — коллекция Figma «❖ Responsive»
 - `data-position`: single | row-first | row-last | column-first | column-last | middle (по умолчанию `single`) — коллекция Figma «❖ Position»
 - `data-appearance`: solid | soft | outline | ghost (по умолчанию `solid`) — коллекция Figma «❖ Appearance»
 - `data-state`: default | hover | active | disabled (по умолчанию `default`) — коллекция Figma «❖ State»
@@ -66,11 +66,11 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 - `brand-type` — переменных: 2, мод: 4, из «★ Typography»
 - `brand-icon` — переменных: 1, мод: 6, из «★ Icon»
 - `sys-status` — переменных: 11, мод: 4, из «❖ Status»
-- `sys-theme` — переменных: 107, мод: 2, из «❖ Theme»
+- `sys-theme` — переменных: 98, мод: 2, из «❖ Theme»
 - `sys-responsive` — переменных: 82, мод: 4, из «❖ Responsive»
 - `sys-position` — переменных: 40, мод: 6, из «❖ Position»
 - `sys-appearance` — переменных: 40, мод: 4, из «❖ Appearance»
-- `sys-state` — переменных: 20, мод: 4, из «❖ State»
+- `sys-state` — переменных: 16, мод: 4, из «❖ State»
 
 ## Иконки
 

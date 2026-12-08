@@ -41,7 +41,7 @@
 | ★ Typography            | 6564:14                       | brand-type     | Inter · Inter Display · Inter Tight · Inter Variable → data-font                                                                           |
 | ★ Icon                  | 6567:2                        | brand-icon     | Bold … Outline → data-icon-style                                                                                                           |
 | ❖ Theme                 | 6562:2                        | sys-theme      | Light · Dark → data-theme                                                                                                                  |
-| ❖ Responsive            | 6566:2                        | sys-responsive | MD 1024–1439 · SM 768–1023 · XS 360–767 · LG 1440+ → data-device (md · sm · xs · lg; по умолчанию MD, диапазон в имени моды отбрасывается) |
+| ❖ Responsive            | 6566:2                        | sys-responsive | LG 1440+ · MD 1024–1439 · SM 768–1023 · XS 360–767 → data-device (lg · md · sm · xs; по умолчанию LG, диапазон в имени моды отбрасывается) |
 | ❖ Status                | 8809:371                      | sys-status     | Positive · Warning · Negative · Information → data-status                                                                                  |
 | ❖ Appearance            | 8986:485                      | sys-appearance | Solid · Soft · Outline · Ghost → data-appearance                                                                                           |
 | ❖ State                 | 7990:245                      | sys-state      | Default · Hover · Active · Disabled → data-state                                                                                           |

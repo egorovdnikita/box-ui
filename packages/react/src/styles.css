@@ -175,12 +175,6 @@
   --box-ctl-content-muted: var(--control-neutral-content-muted);
   --box-ctl-border: var(--control-neutral-border);
 }
-.box-control--ghost {
-  --box-ctl-fill: var(--control-ghost-fill);
-  --box-ctl-content: var(--control-ghost-content);
-  --box-ctl-content-muted: var(--control-ghost-content);
-  --box-ctl-border: var(--system-color-transparent);
-}
 
 /* --- Button -------------------------------------------------------------- */
 

@@ -1,10 +1,6 @@
 # collection: sys-state
 # figma: ❖ State
 # modes: Default, Hover, Active, Disabled
-ghost/fill :: Default=@sys-theme:interaction/ghost/fill/default | Hover=@sys-theme:interaction/ghost/fill/hover | Active=@sys-theme:interaction/ghost/fill/active | Disabled=@sys-theme:interaction/ghost/fill/disabled
-ghost/content :: Default=@sys-theme:interaction/ghost/content/default | Hover=@sys-theme:interaction/ghost/content/default | Active=@sys-theme:interaction/ghost/content/default | Disabled=@sys-theme:interaction/disabled/content
-selection/fill :: Default=@sys-theme:interaction/selection/neutral/fill/default | Hover=@sys-theme:interaction/selection/neutral/fill/hover | Active=@sys-theme:interaction/selection/neutral/fill/active | Disabled=@sys-theme:interaction/disabled/fill
-selection/content :: Default=@sys-theme:interaction/selection/neutral/content/default | Hover=@sys-theme:interaction/selection/neutral/content/default | Active=@sys-theme:interaction/selection/neutral/content/default | Disabled=@sys-theme:interaction/disabled/content
 accent/fill :: Default=@sys-appearance:accent/fill/default | Hover=@sys-appearance:accent/fill/hover | Active=@sys-appearance:accent/fill/active | Disabled=@sys-appearance:disabled/fill
 accent/content :: Default=@sys-appearance:accent/content/default | Hover=@sys-appearance:accent/content/default | Active=@sys-appearance:accent/content/default | Disabled=@sys-appearance:disabled/content
 accent/border :: Default=@sys-appearance:accent/border/default | Hover=@sys-appearance:accent/border/hover | Active=@sys-appearance:accent/border/active | Disabled=@sys-appearance:disabled/border

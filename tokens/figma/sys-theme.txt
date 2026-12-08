@@ -69,15 +69,6 @@ interaction/neutral/grayscale/outline/border/default :: Light=@sys-color:color/n
 interaction/neutral/grayscale/outline/border/hover :: Light=@sys-color:color/neutral/alpha-32 | Dark=@sys-color:color/neutral/alpha-32
 interaction/neutral/grayscale/outline/border/active :: Light=@sys-color:color/neutral/alpha-48 | Dark=@sys-color:color/neutral/alpha-48
 interaction/neutral/grayscale/outline/content/default :: Light=@sys-color:color/neutral/900 | Dark=@sys-color:color/neutral/50
-interaction/ghost/fill/default :: Light=@sys-color:color/transparent | Dark=@sys-color:color/transparent
-interaction/ghost/fill/hover :: Light=@sys-color:color/neutral/alpha-8 | Dark=@sys-color:color/neutral/alpha-16
-interaction/ghost/fill/active :: Light=@sys-color:color/neutral/alpha-16 | Dark=@sys-color:color/neutral/alpha-24
-interaction/ghost/fill/disabled :: Light=@sys-color:color/transparent | Dark=@sys-color:color/transparent
-interaction/ghost/content/default :: Light=@sys-color:color/neutral/900 | Dark=@sys-color:color/neutral/50
-interaction/selection/neutral/fill/default :: Light=@sys-color:color/white/base | Dark=@sys-color:color/neutral/700
-interaction/selection/neutral/fill/hover :: Light=@sys-color:color/neutral/100 | Dark=@sys-color:color/neutral/600
-interaction/selection/neutral/fill/active :: Light=@sys-color:color/neutral/200 | Dark=@sys-color:color/neutral/500
-interaction/selection/neutral/content/default :: Light=@sys-color:color/neutral/900 | Dark=@sys-color:color/neutral/50
 accent/border/default :: Light=@brand-color:color/alpha/48 | Dark=@brand-color:color/inverse/alpha/48
 status/content/on-solid/muted :: Light=@sys-color:color/white/alpha-88 | Dark=@sys-color:color/white/alpha-88
 status/border/default :: Light=@sys-status:color/alpha/48 | Dark=@sys-status:color/alpha/48

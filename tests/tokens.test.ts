@@ -212,12 +212,12 @@ describe('Figma dumps', () => {
 });
 
 describe('adaptive.css breakpoints', () => {
-  // ❖ Responsive: XS 360–767 · SM 768–1023 · MD 1024–1439 (по умолчанию) · LG 1440+.
-  it('switches XS, SM and LG by viewport width and leaves MD as the default', () => {
+  // ❖ Responsive: LG 1440+ (по умолчанию) · MD 1024–1439 · SM 768–1023 · XS 360–767.
+  it('switches XS, SM and MD by viewport width and leaves LG as the default', () => {
     const adaptive = css('adaptive.css');
     expect(adaptive).toContain('@media (max-width: 767px)');
     expect(adaptive).toContain('@media (min-width: 768px) and (max-width: 1023px)');
-    expect(adaptive).toContain('@media (min-width: 1440px)');
+    expect(adaptive).toContain('@media (min-width: 1024px) and (max-width: 1439px)');
     expect(adaptive).not.toContain('1279px');
   });
 

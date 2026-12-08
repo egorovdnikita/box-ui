@@ -17,7 +17,7 @@
  *     ^-- ☯︎ Brand · Rounding     [data-radius]      Low Medium High Full
  *     ^-- ☯︎ Brand · Typography   [data-font]        Inter, Inter Display, Inter Tight, Inter Variable
  *     ^-- ☯︎ Brand · Icon         [data-icon-style]  Bold … Outline
- *          ^-- ◑ System · Responsive  [data-device]      MD SM XS LG (брейкпоинты)
+ *          ^-- ◑ System · Responsive  [data-device]      LG MD SM XS (брейкпоинты)
  *               ^-- ◑ System · Position  [data-position]  Single, Row First, Row Last, Column First, Column Last, Middle
  */
 
@@ -72,7 +72,7 @@ const LAYERS = {
   'brand-icon': { label: 'Стиль иконок', switch: { attr: 'data-icon-style', default: 'Bold' } },
 
   'sys-theme': { label: 'Тема', switch: { attr: 'data-theme', default: 'Light' } },
-  'sys-responsive': { label: 'Устройство', switch: { attr: 'data-device', default: 'MD 1024–1439' } },
+  'sys-responsive': { label: 'Устройство', switch: { attr: 'data-device', default: 'LG 1440+' } },
   'sys-status': {
     label: 'Статус',
     switch: { attr: 'data-status', default: 'Positive' },
@@ -377,12 +377,12 @@ const adaptive = [header('box-ui — автоматический выбор м�
     )}}\n`,
   );
 
-  // Breakpoints of ❖ Responsive: MD 1024–1439 is the default mode, the others
+  // Breakpoints of ❖ Responsive: LG 1440+ is the default mode, the others
   // take over by viewport width unless the document names a device itself.
   const BREAKPOINTS = [
     ['XS 360–767', '(max-width: 767px)'],
     ['SM 768–1023', '(min-width: 768px) and (max-width: 1023px)'],
-    ['LG 1440+', '(min-width: 1440px)'],
+    ['MD 1024–1439', '(min-width: 1024px) and (max-width: 1439px)'],
   ];
   for (const [mode, query] of BREAKPOINTS) {
     const lines = Object.entries(byId['sys-responsive'].variables).map(([p, v]) =>

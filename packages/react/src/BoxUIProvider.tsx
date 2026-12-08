@@ -5,8 +5,8 @@ export type ThemeMode = 'light' | 'dark';
 export type AccentMode = 'deep' | 'bright' | 'monochrome';
 export type RadiusMode = 'low' | 'medium' | 'high' | 'full';
 export type FontMode = 'inter' | 'inter-display' | 'inter-tight' | 'inter-variable';
-/** Breakpoints of ❖ Responsive: MD 1024–1439 (default), SM 768–1023, XS 360–767, LG 1440+. */
-export type DeviceMode = 'md' | 'sm' | 'xs' | 'lg';
+/** Breakpoints of ❖ Responsive: LG 1440+ (default), MD 1024–1439, SM 768–1023, XS 360–767. */
+export type DeviceMode = 'lg' | 'md' | 'sm' | 'xs';
 export type StatusMode = 'positive' | 'warning' | 'negative' | 'information';
 export type AppearanceMode = 'solid' | 'soft' | 'outline' | 'ghost';
 export type StateMode = 'default' | 'hover' | 'active' | 'disabled';
