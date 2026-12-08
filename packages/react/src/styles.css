@@ -215,6 +215,9 @@
   font-size: var(--type-caption-l-font-size);
   line-height: var(--type-caption-l-line-height);
   letter-spacing: var(--type-caption-l-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-caption-m-font-size);
+  --box-button-sublabel-line-height: var(--type-caption-m-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-caption-m-letter-spacing);
 }
 
 .box-button--xs {
@@ -227,6 +230,9 @@
   font-size: var(--type-caption-l-font-size);
   line-height: var(--type-caption-l-line-height);
   letter-spacing: var(--type-caption-l-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-caption-m-font-size);
+  --box-button-sublabel-line-height: var(--type-caption-m-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-caption-m-letter-spacing);
 }
 
 .box-button--s {
@@ -239,6 +245,9 @@
   font-size: var(--type-body-m-font-size);
   line-height: var(--type-body-m-line-height);
   letter-spacing: var(--type-body-m-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-caption-l-font-size);
+  --box-button-sublabel-line-height: var(--type-caption-l-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-caption-l-letter-spacing);
 }
 
 .box-button--m {
@@ -251,6 +260,9 @@
   font-size: var(--type-body-m-font-size);
   line-height: var(--type-body-m-line-height);
   letter-spacing: var(--type-body-m-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-caption-l-font-size);
+  --box-button-sublabel-line-height: var(--type-caption-l-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-caption-l-letter-spacing);
 }
 
 .box-button--l {
@@ -263,6 +275,9 @@
   font-size: var(--type-body-m-font-size);
   line-height: var(--type-body-m-line-height);
   letter-spacing: var(--type-body-m-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-caption-l-font-size);
+  --box-button-sublabel-line-height: var(--type-caption-l-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-caption-l-letter-spacing);
 }
 
 .box-button--xl {
@@ -275,6 +290,9 @@
   font-size: var(--type-body-l-font-size);
   line-height: var(--type-body-l-line-height);
   letter-spacing: var(--type-body-l-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-body-m-font-size);
+  --box-button-sublabel-line-height: var(--type-body-m-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-body-m-letter-spacing);
 }
 
 .box-button--xxl {
@@ -287,6 +305,9 @@
   font-size: var(--type-body-l-font-size);
   line-height: var(--type-body-l-line-height);
   letter-spacing: var(--type-body-l-letter-spacing);
+  --box-button-sublabel-font-size: var(--type-body-m-font-size);
+  --box-button-sublabel-line-height: var(--type-body-m-line-height);
+  --box-button-sublabel-letter-spacing: var(--type-body-m-letter-spacing);
 }
 
 .box-button:focus-visible,
@@ -313,16 +334,46 @@
   aspect-ratio: 1;
 }
 
-/* Label: one line, cut with an ellipsis when the button is narrower than it. */
-.box-button__label {
+/* Figma «Text»: Label over an optional Sublabel, centred, spacing-min apart. */
+.box-button__text {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-min);
   min-width: 0;
+}
+
+/* One line each, cut with an ellipsis. Width = Hug caps them at 240 px, as in Figma. */
+.box-button__label,
+.box-button__sublabel {
+  max-width: 240px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.box-button__sublabel {
+  color: var(--box-ctl-content-muted);
+  font-size: var(--box-button-sublabel-font-size);
+  line-height: var(--box-button-sublabel-line-height);
+  letter-spacing: var(--box-button-sublabel-letter-spacing);
+  font-weight: var(--type-font-weight-medium);
+}
+
+/* Figma Width = Fill: the text takes the space left by the icons and is cut by it. */
 .box-button--full-width {
   display: flex;
   width: 100%;
+}
+
+.box-button--full-width .box-button__text {
+  flex: 1 1 0;
+  align-items: stretch;
+  text-align: center;
+}
+
+.box-button--full-width .box-button__label,
+.box-button--full-width .box-button__sublabel {
+  max-width: none;
 }
 
 /* Figma «Loading»: the content keeps the width but is hidden under a spinner. */

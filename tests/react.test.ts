@@ -162,6 +162,16 @@ describe('Button', () => {
     expect(element.props['aria-disabled']).toBeUndefined();
   });
 
+  it('puts a Sublabel under the label, and drops it when icon-only or empty', () => {
+    const tags = render(h(Button, { sublabel: 'от 990 ₽' }, 'Купить'));
+    const sub = tags.find((t) => t.name === 'span' && t.attrs.class === 'box-button__sublabel')!;
+    expect(sub.text).toBe('от 990 ₽');
+    expect(tags.some((t) => t.attrs.class === 'box-button__label')).toBe(true);
+    const iconOnly = render(h(Button, { iconOnly: true, 'aria-label': 'Купить', sublabel: 'от 990 ₽' }, 'Купить'));
+    expect(iconOnly.some((t) => t.attrs.class === 'box-button__sublabel')).toBe(false);
+    expect(render(h(Button, {}, 'Купить')).some((t) => t.attrs.class === 'box-button__sublabel')).toBe(false);
+  });
+
   it('stretches to the container when fullWidth', () => {
     expect(button({ fullWidth: true }).attrs.class).toContain('box-button--full-width');
     expect(button().attrs.class).not.toContain('box-button--full-width');

@@ -199,8 +199,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   iconOnly?: boolean;
   /** Figma Loading: a spinner over the content; the button keeps its width and is busy. */
   loading?: boolean;
-  /** Stretches the button to the width of its container, content centred. */
+  /** Figma Width = Fill: the button takes the width of its container, the label is cut to fit. */
   fullWidth?: boolean;
+  /** Figma Sublabel: a muted second line under the label. Ignored when icon-only. */
+  sublabel?: ReactNode;
   startIcon?: ReactNode;
   endIcon?: ReactNode;
 }
@@ -215,6 +217,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     iconOnly,
     loading,
     fullWidth,
+    sublabel,
     startIcon,
     endIcon,
     className,
@@ -248,7 +251,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     >
       {loading && <span className="box-button__spinner" aria-hidden="true" />}
       {startIcon}
-      {!iconOnly && <span className="box-button__label">{children}</span>}
+      {!iconOnly && (
+        <span className="box-button__text">
+          <span className="box-button__label">{children}</span>
+          {sublabel != null && sublabel !== false && <span className="box-button__sublabel">{sublabel}</span>}
+        </span>
+      )}
       {endIcon}
     </button>
   );

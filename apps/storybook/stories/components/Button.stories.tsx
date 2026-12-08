@@ -11,20 +11,24 @@ import {
 } from '@box-ui/react';
 
 /**
- * One button, switched the way the Figma component is: its variant properties
- * (Type, Size, Icon), its booleans (Loading, Focus) and the token modes it reads
+ * One button, switched the way the Figma component is: its set (Type — a separate
+ * Figma set per type, swapped with Swap), its variant properties (Size, Icon, Width),
+ * its booleans and texts (Label, Sublabel, Loading, Focus) and the token modes it reads
  * (Status, Appearance, State) are all args of this story, not page-wide modes.
  */
 type IconPlacement = 'none' | 'left' | 'right' | 'both' | 'only';
+type Width = 'hug' | 'fill';
 
 interface ButtonArgs {
   type: ControlFamily;
   size: ButtonSize;
   icon: IconPlacement;
+  width: Width;
   label: string;
+  sublabel: boolean;
+  sublabelText: string;
   loading: boolean;
   focus: boolean;
-  fullWidth: boolean;
   status: StatusTone;
   appearance: ControlAppearance;
   state: ControlState;
@@ -33,7 +37,6 @@ interface ButtonArgs {
 
 const VARIANTS = 'Варианты компонента';
 const MODES = 'Моды токенов';
-const CODE = 'Только в коде';
 
 const meta: Meta<ButtonArgs> = {
   id: 'components-button',
@@ -52,17 +55,19 @@ const meta: Meta<ButtonArgs> = {
     docs: { codePanel: true },
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=11596-7067',
+      url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=11596-7005',
     },
   },
   args: {
     type: 'accent',
     size: 'xxl',
     icon: 'none',
+    width: 'hug',
     label: 'Label',
+    sublabel: true,
+    sublabelText: 'Sublabel',
     loading: false,
     focus: false,
-    fullWidth: false,
     status: 'positive',
     appearance: 'solid',
     state: 'default',
@@ -71,7 +76,7 @@ const meta: Meta<ButtonArgs> = {
   argTypes: {
     type: {
       name: 'Type',
-      description: 'Свойство варианта в Figma.',
+      description: 'В Figma — отдельный набор Button/Priority, Status, Static или Neutral, меняется через Swap.',
       control: {
         type: 'inline-radio',
         labels: { accent: 'Priority', status: 'Status', static: 'Static', neutral: 'Neutral' },
@@ -107,10 +112,32 @@ const meta: Meta<ButtonArgs> = {
       options: ['none', 'left', 'right', 'both', 'only'],
       table: { category: VARIANTS },
     },
+    width: {
+      name: 'Width',
+      description:
+        'Свойство варианта в Figma. Fill — на всю ширину контейнера (здесь 360 px), подпись обрезается по ней; Hug — по содержимому, подпись не шире 240 px.',
+      control: { type: 'inline-radio', labels: { hug: 'Hug', fill: 'Fill' } },
+      options: ['hug', 'fill'],
+      table: { category: VARIANTS },
+    },
     label: {
       name: 'Label',
       description: 'Текст кнопки; длинный обрезается многоточием. При Icon = Only — доступное имя (aria-label).',
       control: 'text',
+      table: { category: VARIANTS },
+    },
+    sublabel: {
+      name: 'Sublabel',
+      description: 'Свойство компонента в Figma: приглушённая вторая строка под Label.',
+      control: 'boolean',
+      if: { arg: 'icon', neq: 'only' },
+      table: { category: VARIANTS },
+    },
+    sublabelText: {
+      name: '↪︎ Text',
+      description: 'Текст Sublabel; длинный обрезается многоточием.',
+      control: 'text',
+      if: { arg: 'sublabel' },
       table: { category: VARIANTS },
     },
     loading: {
@@ -124,12 +151,6 @@ const meta: Meta<ButtonArgs> = {
       description: 'Свойство компонента в Figma: кольцо фокуса. В интерфейсе появляется само при фокусе с клавиатуры.',
       control: 'boolean',
       table: { category: VARIANTS },
-    },
-    fullWidth: {
-      name: 'Full width',
-      description: 'На всю ширину контейнера. В Figma — ширина экземпляра Fill container.',
-      control: 'boolean',
-      table: { category: CODE },
     },
     status: {
       name: 'Status',
@@ -170,8 +191,23 @@ export default meta;
 
 export const Variants: StoryObj<ButtonArgs> = {
   name: 'Button',
-  render: ({ type, size, icon, label, loading, focus, fullWidth, status, appearance, state, onClick }) => {
+  render: ({
+    type,
+    size,
+    icon,
+    width,
+    label,
+    sublabel,
+    sublabelText,
+    loading,
+    focus,
+    status,
+    appearance,
+    state,
+    onClick,
+  }) => {
     const only = icon === 'only';
+    const fullWidth = width === 'fill';
     const button = (
       <Button
         family={type}
@@ -184,6 +220,7 @@ export const Variants: StoryObj<ButtonArgs> = {
         iconOnly={only}
         loading={loading}
         fullWidth={fullWidth}
+        sublabel={sublabel ? sublabelText : undefined}
         data-focus-visible={focus || undefined}
         aria-label={only ? label : undefined}
         startIcon={only || icon === 'left' || icon === 'both' ? <Icon name="default" /> : undefined}
@@ -194,10 +231,11 @@ export const Variants: StoryObj<ButtonArgs> = {
     );
     return fullWidth ? <div style={{ width: 360 }}>{button}</div> : button;
   },
-  // Shown in the Interactions tab: the button is found by its name and a click
+  // Shown in the Interactions tab: the button is found and a click
   // reaches onClick — or, when State is Disabled or it is Loading, does not.
   play: async ({ args, canvas, userEvent }) => {
-    const button = canvas.getByRole('button', { name: args.label });
+    // By role alone: with a Sublabel the name is «Label Sublabel».
+    const button = canvas.getByRole('button');
     await userEvent.click(button);
     if (args.state === 'disabled' || args.loading) await expect(args.onClick).not.toHaveBeenCalled();
     else await expect(args.onClick).toHaveBeenCalledOnce();
