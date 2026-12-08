@@ -151,7 +151,7 @@ export const INITIAL_MODES: Record<string, string> = {
   accent: 'deep',
   radius: 'low',
   font: 'inter',
-  device: 'md',
+  device: 'lg',
   iconStyle: 'bold',
   status: 'positive',
   appearance: 'solid',
