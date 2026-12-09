@@ -86,8 +86,12 @@ describe('generated CSS', () => {
     ]) {
       expect(controls, `${selector} is missing`).toContain(selector);
     }
-    expect(controls).toContain('--status-fill-solid: var(--status-color-solid-base);');
-    expect(controls).toContain('--status-fill-solid: var(--status-color-solid-low);');
+    // Both themes take the same step since 2026-12-09, so count the hop per
+    // theme block rather than look for a value only one theme has.
+    for (const theme of ['light', 'dark']) {
+      const block = controls.split(`[data-theme="${theme}"] [data-box-control] {`)[1]?.split('}')[0] ?? '';
+      expect(block, `${theme} block`).toContain('--status-fill-solid: var(--status-color-solid-base);');
+    }
   });
 
   it('re-declares the upper-layer hops on an element that sets only a Brand mode', () => {
