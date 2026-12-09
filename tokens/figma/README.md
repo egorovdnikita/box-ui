@@ -199,10 +199,8 @@ return JSON.stringify({ d, v: vs.map((v) => [v.name, v.codeSyntax.WEB.slice(4, -
 
 ```
 ⌘ Overview
-◉ PRIMITIVES   Color · Typography · Rounding · Spacing · Size
-☯︎ BRAND        Typography · Rounding · Color
-◑ SYSTEM       Color · Status · Themes · Controls ・ Appearance · Controls ・ State · Responsive
-★ ICONS        Master · System · Flags · Payments · Brands · Tech
+◉ TOKENS       Primitives · Brand · System
+★ ICONS        Master · System · Flags · Payments · Brands
 ❖ COMPONENTS   Button · Icon Button
 ```
 

@@ -201,6 +201,27 @@ describe('Figma dumps', () => {
     expect(differ).toEqual([]);
   });
 
+  it('puts every variable into a Storybook documentation group', () => {
+    // docs.json is kept by hand; a variable outside every group silently drops
+    // out of the Storybook table (size/min-width/* once did).
+    const meta = JSON.parse(readFileSync(join(root, 'tokens/figma/meta.json'), 'utf8')) as Record<
+      string,
+      { v: [string, string, number][] }
+    >;
+    const docs = JSON.parse(readFileSync(join(root, 'tokens/figma/docs.json'), 'utf8')) as Record<
+      string,
+      [string, string | null][]
+    >;
+    const orphans: string[] = [];
+    for (const [id, { v }] of Object.entries(meta)) {
+      const groups = (docs[id] ?? []).map(([path]) => path);
+      for (const [path] of v) {
+        if (!groups.some((g) => path === g || path.startsWith(`${g}/`))) orphans.push(`${id}/${path}`);
+      }
+    }
+    expect(orphans).toEqual([]);
+  });
+
   it('has at least one path that two collections both use', () => {
     // Guards the reason aliases carry a collection at all: if this ever stops
     // being true, the prefix is no longer load-bearing and the test above is

@@ -52,11 +52,11 @@
 
 Граф алиасов: Primitives → System · Color → Brand · Contrast → Brand · Color → Theme → Appearance → State; Status ← System · Color, Theme ← Status; Responsive ← Primitives, Brand · Rounding / Typography; Position ← Responsive (`rounding/base/*`). System · Color по факту — фундамент _под_ Brand (именованные шкалы и ахроматика для Monochrome). Brand · Contrast ссылается только на Primitives и System · Color, Brand · Color — только на Brand · Contrast, остальной Brand — на Primitives.
 
-Страницы Figma: `⌘ Overview` · `◉ PRIMITIVES` · `☯︎ BRAND` · `◑ SYSTEM` · `★ ICONS` (Master, System, Flags, Payments, Brands, Tech) · `❖ COMPONENTS` (Button, Icon Button) · `File` · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
+Страницы Figma: `⌘ Overview` · `◉ TOKENS` (Primitives, Brand, System) · `★ ICONS` (Master, System, Flags, Payments, Brands) · `❖ COMPONENTS` (Button, Icon Button) · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
 
-Спецификации переменных — по одной на слой: Primitives на `◉ PRIMITIVES › Color`, Brand на `☯︎ BRAND`, System на `◑ SYSTEM`; карточка на коллекцию, строка на группу. Они собраны из обычных фреймов без компонентов, все отступы, скругления, размеры и цвета привязаны к токенам. Старые табличные подстраницы на DocTable — архив: компоненты DocTable удалены, таблицы не обновляются.
+Спецификации переменных — страницы `◉ TOKENS › Primitives`, `Brand`, `System`: карточка на коллекцию (фрейм верхнего уровня страницы), строка на группу. Они собраны из обычных фреймов без компонентов, все отступы, скругления, размеры и цвета привязаны к токенам. DocTable удалён полностью.
 
-Настройки страницы (панель Page, без выделения) — одинаковые на всех страницах, кроме `Cover` и `File`, и обязательны для новой: фон `#1E1E1E`, моды ★ Color = Indigo, ★ Contrast = Default, ★ Icon = Bold, ★ Rounding = Low, ★ Typography = Inter, ❖ Theme = Dark.
+Настройки страницы (панель Page, без выделения) — одинаковые на всех страницах, кроме `Cover`, и обязательны для новой: фон `#1E1E1E`, моды ★ Color = Indigo, ★ Contrast = Default, ★ Icon = Bold, ★ Rounding = Low, ★ Typography = Inter, ❖ Theme = Dark.
 
 ## Конвенции переменных
 
@@ -105,7 +105,7 @@ Storybook стандартный, как у известных дизайн-си
 - Пересоздавать коллекцию ради переименования (только `collection.name = …`, ID сохраняется).
 - Detach инстансов в компонентах.
 - Вставлять компоненты в спецификации переменных.
-- Трогать `Cover` и `File`.
+- Трогать `Cover`.
 - Трогать без запроса то, что в разработке: Overview, Button (описания, иконки, фреймы спецификаций), будущий компонент Focus.
 
 ## Ограничения
