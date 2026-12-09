@@ -18,6 +18,8 @@ export const Themes = tokenStory(
   'Theme',
   'Семантический слой цвета с режимами Light и Dark: фоны, контент и состояния, привязанные к палитре через алиасы.',
 );
+// The sidebar reads the name statically; the export keeps the old URL.
+Themes.storyName = 'Theme';
 export const Appearance = tokenStory(
   'sys-appearance',
   'Appearance',
