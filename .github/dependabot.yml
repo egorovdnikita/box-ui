@@ -18,6 +18,11 @@ updates:
       # ~130 of them (Volume, CPU, Laptop…) and hid Volume Cross, so a newer
       # Solar would drift from Figma. Stays pinned until Figma moves.
       - dependency-name: '@iconify-json/solar'
+      # typescript-eslint 8 supports TypeScript below 6.1 (canary too), and
+      # TypeScript 7 is the native compiler it can't drive yet. Lift this once
+      # typescript-eslint's peer range takes 7.
+      - dependency-name: typescript
+        versions: ['>=7']
     groups:
       storybook:
         patterns:

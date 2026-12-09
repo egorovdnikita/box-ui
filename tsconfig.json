@@ -7,6 +7,9 @@
     "jsx": "react-jsx",
     "strict": true,
     "noUncheckedIndexedAccess": false,
+    // TypeScript 6 checks side-effect imports by default; `import './styles.css'`
+    // is resolved by the bundler (Vite), as it was under TypeScript 5.
+    "noUncheckedSideEffectImports": false,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
