@@ -62,7 +62,7 @@ import { Icon } from '@box-ui/icons';
 - [Иконки](docs/icons.md)
 - [Storybook и его публикация](docs/storybook.md)
 - [Пересборка из Figma, проверки и работа с Claude](docs/development.md)
-- **Обновление таблиц Variables.** В Figma Desktop один раз выберите Plugins → Development → Import plugin from manifest… и укажите [manifest.json](plugins/variable-tables/manifest.json). В Foundation – Core команда «Box UI · Обновить все таблицы» обновляет типографику, отступы и цвета на странице ◉ TOKENS.
+- **Виджет таблиц Variables.** В Figma Desktop импортируйте [manifest.json](plugins/variable-tables/manifest.json) через Widgets → Development → Import widget from manifest… и вставьте «Box UI · Таблицы Variables» на холст. Кнопка «Обновить все таблицы» загружает все локальные коллекции файла. Выберите коллекцию слева, чтобы открыть её таблицу.
 - [Перевыгрузка дампов Figma](tokens/figma/README.md)
 - [Журнал аудитов](docs/AUDIT_LOG.md)
 - [Аудит: состояние, решения и открытые пункты](docs/audits/2026-10-21-foundation-core.md)

@@ -1,9 +1,13 @@
 {
-  "name": "Box UI · Обновить все таблицы",
+  "name": "Box UI · Таблицы Variables",
   "id": "box-ui-variable-tables",
   "api": "1.0.0",
-  "main": "code.js",
+  "widgetApi": "1.0.0",
+  "containsWidget": true,
   "editorType": ["figma"],
+  "main": "code.js",
   "documentAccess": "dynamic-page",
-  "networkAccess": { "allowedDomains": ["none"] }
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  }
 }

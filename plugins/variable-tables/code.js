@@ -1,183 +1,181 @@
 /* global figma */
-const targets = [
-  { id: '12428:5537', collection: '6562:2' },
-  { id: '12428:1696', collection: '6566:2', root: 'typography' },
-  { id: '12428:1907', collection: '6566:2', root: 'spacing' },
-];
+const PAGE_SIZE = 16;
 
-function labels(node) {
-  return node.findAllWithCriteria({ types: ['TEXT'] });
-}
+async function readTables() {
+  const [collections, variables] = await Promise.all([
+    figma.variables.getLocalVariableCollectionsAsync(),
+    figma.variables.getLocalVariablesAsync(),
+  ]);
+  const byId = new Map(variables.map((v) => [v.id, v]));
+  const collectionNames = new Map(collections.map((c) => [c.id, c.name]));
 
-function setLabel(node, value) {
-  const text = labels(node)[0];
-  if (text.characters !== value) text.characters = value;
-}
-
-// A slot owns its instances, including their layout and local overrides.
-function fit(slot, count, index = 0) {
-  while (slot.children.length < count) slot.appendChild(slot.children[index].clone());
-  while (slot.children.length > count) slot.children[slot.children.length - 1].remove();
-  return slot.children;
-}
-
-function modeColumns(slot, count) {
-  // Last two columns always contain syntax and descriptions.
-  while (slot.children.length < count + 3) {
-    slot.insertChild(slot.children.length - 2, slot.children[1].clone());
-  }
-  while (slot.children.length > count + 3) slot.children[slot.children.length - 3].remove();
-  return slot.children;
-}
-
-function displayValue(value, variables) {
-  if (value == null) return '—';
-  if (typeof value !== 'object') return String(value);
-  if (value.type === 'VARIABLE_ALIAS') {
-    const target = variables.get(value.id);
-    if (!target) throw new Error('Недоступна цель алиаса ' + value.id);
-    return target.name;
-  }
-  const channels = [value.r, value.g, value.b];
-  if (value.a != null && value.a < 1) channels.push(value.a);
-  return (
-    '#' +
-    channels
-      .map((v) =>
-        Math.round(v * 255)
-          .toString(16)
-          .padStart(2, '0'),
-      )
-      .join('')
-      .toUpperCase()
-  );
-}
-
-function columns(group) {
-  return group.children[1].children[0].children[0];
-}
-
-function syncGroup(group, path, rows, collection, icons) {
-  const parts = path.split('/');
-  const segments = fit(group.children[0].children[0].children[0], parts.length * 2 - 1);
-  segments.forEach((segment, i) => setLabel(segment, i % 2 ? '/' : parts[i / 2]));
-  const cols = modeColumns(columns(group), collection.modes.length);
-  const data = cols.slice(0, -1).map((col) => fit(col.children[0], rows.length));
-  rows.forEach(({ variable, name, values }, i) => {
-    const nameCell = data[0][i];
-    setLabel(nameCell, name);
-    const icon = nameCell.children[0].children[0];
-    const model = icons.get(variable.resolvedType);
-    if (model && icon.name !== model.name) icon.swapComponent(model);
-    values.forEach((value, j) => {
-      const cell = data[j + 1][i];
-      setLabel(cell, value);
-      const badge = cell.children[0].children[0].children[0];
-      if (badge.name === 'DocTable / Swatch') {
-        if (!(badge.boundVariables.fills || []).some((binding) => binding.id === variable.id)) {
-          badge.fills = [figma.variables.setBoundVariableForPaint(badge.fills[0], 'color', variable)];
-        }
-        const mode = collection.modes[j].modeId;
-        if (badge.explicitVariableModes[collection.id] !== mode)
-          badge.setExplicitVariableModeForCollection(collection, mode);
-      } else if (model && badge.children[0].name !== model.name) {
-        badge.children[0].swapComponent(model);
+  async function format(value) {
+    if (value == null) return '—';
+    if (typeof value !== 'object') return String(value);
+    if ('opacity' in value && 'color' in value) return (await format(value.color)) + ' · ' + value.opacity + '%';
+    if (value.type === 'VARIABLE_ALIAS') {
+      if (!byId.has(value.id)) byId.set(value.id, await figma.variables.getVariableByIdAsync(value.id));
+      const target = byId.get(value.id);
+      if (!target) return 'Недоступный алиас · ' + value.id;
+      if (!collectionNames.has(target.variableCollectionId)) {
+        const owner = await figma.variables.getVariableCollectionByIdAsync(target.variableCollectionId);
+        collectionNames.set(target.variableCollectionId, owner ? owner.name : '');
       }
-    });
-    setLabel(
-      data[data.length - 1][i],
-      ['WEB', 'ANDROID', 'iOS']
-        .map((k) => variable.codeSyntax[k])
-        .filter(Boolean)
-        .join('\n') || '—',
-    );
-    const syntax = data[data.length - 1][i];
-    const label = labels(syntax)[0];
-    label.layoutSizingHorizontal = 'FILL';
-    label.textAutoResize = 'HEIGHT';
-    const height = Math.max(44, Math.ceil(label.height + syntax.paddingTop + syntax.paddingBottom));
-    for (const column of data) {
-      if (column[i].height !== height) column[i].resize(column[i].width, height);
+      return [collectionNames.get(target.variableCollectionId), target.name].filter(Boolean).join(' › ');
     }
-  });
-  setLabel(
-    cols[cols.length - 1],
-    [...new Set(rows.map((r) => r.variable.description).filter(Boolean))].join('\n') || '—',
-  );
-}
+    const rgba = [value.r, value.g, value.b];
+    if (value.a != null && value.a < 1) rgba.push(value.a);
+    if (rgba.some((x) => typeof x !== 'number')) throw new Error('Неизвестный формат значения');
+    return (
+      '#' +
+      rgba
+        .map((x) =>
+          Math.round(x * 255)
+            .toString(16)
+            .padStart(2, '0'),
+        )
+        .join('')
+        .toUpperCase()
+    );
+  }
 
-async function sync() {
-  const all = await figma.variables.getLocalVariablesAsync();
-  const variables = new Map(all.map((v) => [v.id, v]));
-  const page = await figma.getNodeByIdAsync('6599:5086');
-  if (!page || page.type !== 'PAGE') throw new Error('Открой Foundation – Core с таблицами ◉ TOKENS.');
-  await page.loadAsync();
-  const plans = [];
-  const fonts = new Map();
-  const icons = new Map();
-  for (const target of targets) {
-    const table = await figma.getNodeByIdAsync(target.id);
-    const collection = await figma.variables.getVariableCollectionByIdAsync(
-      'VariableCollectionId:' + target.collection,
-    );
-    if (!table || table.parent.id !== page.id || !collection)
-      throw new Error('Не найдена таблица или коллекция ' + target.id);
-    for (const node of labels(table)) {
-      for (const font of node.getRangeAllFontNames(0, node.characters.length)) fonts.set(JSON.stringify(font), font);
-    }
-    const groups = new Map();
+  const index = [];
+  const pages = new Map();
+  for (const collection of collections) {
+    const rows = [];
     for (const id of collection.variableIds) {
-      const variable = variables.get(id);
-      if (target.root && !variable.name.startsWith(target.root + '/')) continue;
-      const parts = variable.name.split('/');
-      const name = parts.pop();
-      const path = parts.join('/') || collection.name;
-      if (!groups.has(path)) groups.set(path, []);
+      const v = byId.get(id);
+      if (!v) throw new Error('Не удалось прочитать переменную ' + id);
       const values = [];
-      for (const mode of collection.modes) {
-        const value = variable.valuesByMode[mode.modeId];
-        if (value && value.type === 'VARIABLE_ALIAS' && !variables.has(value.id)) {
-          variables.set(value.id, await figma.variables.getVariableByIdAsync(value.id));
-        }
-        values.push(displayValue(value, variables));
-      }
-      groups.get(path).push({ variable, name, values });
+      for (const mode of collection.modes) values.push(await format(v.valuesByMode[mode.modeId]));
+      rows.push({
+        id,
+        name: v.name,
+        values,
+        syntax: ['WEB', 'ANDROID', 'iOS']
+          .map((k) => v.codeSyntax[k])
+          .filter(Boolean)
+          .join('\n'),
+        description: v.description,
+      });
     }
-    const slot = table.children[1];
-    if (!slot.children.length) throw new Error('В таблице отсутствует шаблон группы.');
-    for (const group of slot.children) {
-      const icon = columns(group).children[0].children[0].children[0].children[0].children[0];
-      const type = { 'icon.16.number': 'FLOAT', 'icon.16.shape.text': 'STRING', 'icon.16.variable.color': 'COLOR' }[
-        icon.name
-      ];
-      if (type && !icons.has(type)) icons.set(type, await icon.getMainComponentAsync());
-    }
-    plans.push({ table, collection, groups, slot });
+    index.push({
+      id: collection.id,
+      name: collection.name,
+      modes: collection.modes.map((m) => m.name),
+      count: rows.length,
+    });
+    for (let i = 0; i < rows.length; i += PAGE_SIZE)
+      pages.set(collection.id + '/' + i / PAGE_SIZE, rows.slice(i, i + PAGE_SIZE));
   }
-  await Promise.all([...fonts.values()].map((font) => figma.loadFontAsync(font)));
-  let shift = 0;
-  let total = 0;
-  for (const { table, collection, groups, slot } of plans) {
-    const titles = ['Name', ...collection.modes.map((m) => m.name), 'Code syntax', 'Description'];
-    const header = table.children[0].children[0].children[0];
-    const oldWidth = table.width;
-    const columnWidth = header.children[0].width;
-    const width = oldWidth + (titles.length - header.children.length) * columnWidth;
-    table.x += shift;
-    if (width !== oldWidth) table.resize(width, table.height);
-    shift += width - oldWidth;
-    modeColumns(header, collection.modes.length).forEach((cell, i) => setLabel(cell, titles[i]));
-    const nodes = fit(slot, Math.max(groups.size, 1));
-    nodes[0].visible = groups.size > 0;
-    let i = 0;
-    for (const [path, rows] of groups) {
-      syncGroup(nodes[i++], path, rows, collection, icons);
-      total += rows.length;
-    }
-  }
-  return 'Обновлены три таблицы · переменных: ' + total;
+  return { index, pages };
 }
 
-sync()
-  .then((message) => figma.closePlugin(message))
-  .catch((error) => figma.closePlugin(error.message));
+const { AutoLayout, Text, h, useSyncedState, useSyncedMap, usePropertyMenu } = figma.widget;
+const panel = '#262626',
+  background = '#171717',
+  ink = '#FAFAFA',
+  muted = '#D4D4D4';
+
+function label(value, props = {}) {
+  return h(Text, Object.assign({ fontFamily: 'Inter', fontSize: 14, fill: ink }, props), value);
+}
+
+function button(title, onClick) {
+  return h(
+    AutoLayout,
+    { padding: { vertical: 8, horizontal: 12 }, cornerRadius: 6, fill: panel, onClick },
+    label(title),
+  );
+}
+
+function tableRow(key, cells, widths, heading) {
+  return h(
+    AutoLayout,
+    { key, direction: 'horizontal', padding: 12, spacing: 16, fill: heading ? panel : background },
+    ...cells.map((v, i) =>
+      label(v || '—', {
+        key: String(i),
+        width: widths[i],
+        fill: heading ? muted : ink,
+        fontWeight: heading ? 600 : 400,
+      }),
+    ),
+  );
+}
+
+function VariableTables() {
+  const [index, setIndex] = useSyncedState('collections', null);
+  const pages = useSyncedMap('pages');
+  const [selected, setSelected] = useSyncedState('selected', '');
+  const positions = useSyncedMap('positions');
+
+  async function refresh() {
+    try {
+      const snapshot = await readTables();
+      for (const [key, rows] of snapshot.pages) {
+        if (JSON.stringify(pages.get(key)) !== JSON.stringify(rows)) pages.set(key, rows);
+      }
+      for (const key of pages.keys()) if (!snapshot.pages.has(key)) pages.delete(key);
+      setIndex(snapshot.index);
+    } catch (error) {
+      figma.notify('Не удалось обновить таблицы: ' + error.message, { error: true });
+    }
+  }
+  figma.widget.useEffect(() => {
+    if (index === null) figma.widget.waitForTask(refresh());
+  });
+  usePropertyMenu([{ itemType: 'action', propertyName: 'refresh', tooltip: 'Обновить все таблицы' }], refresh);
+
+  const collections = index || [];
+  const current = collections.find((c) => c.id === selected) || collections[0];
+  const sidebar = h(
+    AutoLayout,
+    { direction: 'vertical', spacing: 2, width: 240 },
+    ...collections.map((c) =>
+      h(
+        AutoLayout,
+        {
+          key: c.id,
+          width: 'fill-parent',
+          padding: 10,
+          fill: c === current ? panel : background,
+          onClick: () => setSelected(c.id),
+        },
+        label(c.name, { width: 'fill-parent' }),
+        label(String(c.count), { fill: muted }),
+      ),
+    ),
+  );
+  const content = [];
+  if (current) {
+    const last = Math.max(0, Math.ceil(current.count / PAGE_SIZE) - 1);
+    const page = Math.min(positions.get(current.id) || 0, last);
+    const widths = [260, ...current.modes.map(() => 200), 320, 320];
+    content.push(
+      label(current.name, { fontSize: 24, fontWeight: 600 }),
+      tableRow('header', ['Переменная', ...current.modes, 'Code Syntax', 'Описание'], widths, true),
+    );
+    for (const row of pages.get(current.id + '/' + page) || [])
+      content.push(tableRow(row.id, [row.name, ...row.values, row.syntax, row.description], widths, false));
+    if (last > 0) {
+      const controls = [];
+      if (page > 0) controls.push(button('Назад', () => positions.set(current.id, page - 1)));
+      controls.push(label(page + 1 + ' / ' + (last + 1), { fill: muted }));
+      if (page < last) controls.push(button('Далее', () => positions.set(current.id, page + 1)));
+      content.push(h(AutoLayout, { spacing: 12, verticalAlignItems: 'center' }, ...controls));
+    }
+  } else if (index) content.push(label('В файле пока нет локальных коллекций.'));
+  return h(
+    AutoLayout,
+    { name: 'Таблицы Variables', direction: 'vertical', padding: 24, spacing: 16, cornerRadius: 12, fill: background },
+    h(
+      AutoLayout,
+      { spacing: 24, verticalAlignItems: 'center' },
+      label('Variables', { fontSize: 28, fontWeight: 600 }),
+      button('Обновить все таблицы', refresh),
+    ),
+    h(AutoLayout, { spacing: 24 }, sidebar, h(AutoLayout, { direction: 'vertical', spacing: 2 }, ...content)),
+  );
+}
+figma.widget.register(VariableTables);
