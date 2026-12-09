@@ -34,14 +34,10 @@ import { Icon, IconStyleProvider } from '@box-ui/icons';
 (`npm run icons:figma -- --family ui-icons`), экспорт заменит Solar для всех иконок. Сборка пишет:
 
 ```
-src/data/bold/0…2.json          1254 иконки, по частям до 400 КБ
-src/data/bold-duotone/0…2.json  1254
-src/data/broken/0…1.json        1254
-src/data/line-duotone/0…1.json  1254
-src/data/linear/0…1.json        1254
-src/data/outline/0…4.json       1254
-src/data/styles.ts              загрузчики частей
-src/catalog.json                1254 иконки в 37 категориях Figma
+src/data/<стиль>/<n>.json  1254 иконки стиля частями до 400 КБ: bold, bold-duotone, broken,
+                           line-duotone, linear, outline
+src/data/styles.ts         загрузчики частей
+src/catalog.json           1254 иконки в 37 категориях Figma
 src/names.ts                объединение IconName
 ```
 

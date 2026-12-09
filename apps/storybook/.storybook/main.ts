@@ -43,6 +43,9 @@ const config: StorybookConfig = {
   // chunking packs into one file each; here they are cut by size, per the set of
   // pages that use them. The icon payloads are already stored in parts.
   // Left above it: axe-core (addon-a11y) — one 650 kB module, indivisible.
+  // Not `features.experimentalChunkedPreviewRuntime`: it also gets chunks under
+  // 500 kB, but its one group ignores which pages use a module, so the first
+  // load grew from 2.3 to 3.7 MB of JS on a component page (measured 10.12.2026).
   viteFinal: (vite) => ({
     ...vite,
     build: {
