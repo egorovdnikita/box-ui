@@ -12,7 +12,6 @@ import { createPortal } from 'react-dom';
 import { addons } from 'storybook/preview-api';
 import { SELECT_STORY } from 'storybook/internal/core-events';
 import { Icon, ICON_STYLES, type IconStyle } from '@box-ui/icons';
-import { Text, type TextVariant } from '@box-ui/react';
 import { model, type TokenCollection, type TokenVariable } from '@box-ui/tokens';
 import docGroups from '../../../tokens/figma/docs.json';
 import {
@@ -168,12 +167,32 @@ export function goToCollection(collection: string) {
 
 // --- previews ----------------------------------------------------------------
 
+/** A step of the type ramp in ❖ Responsive: `display-l`, `h1` … `h5`, `body-m`, `caption-l`. */
+type TextVariant = string;
+
+/**
+ * The step set in its own tokens — family, weight, size, line height and
+ * tracking from ❖ Responsive and ★ Typography, so the sample follows the font
+ * and device modes. Headings and display use the heading face, semibold.
+ */
+function typeStyle(variant: TextVariant): CSSProperties {
+  const heading = /^(display|h)/.test(variant);
+  return {
+    margin: 0,
+    fontFamily: `var(--font-family-${heading ? 'heading' : 'body'})`,
+    fontWeight: `var(--type-font-weight-${heading ? 'semibold' : 'medium'})`,
+    fontSize: `var(--type-${variant}-font-size)`,
+    lineHeight: `var(--type-${variant}-line-height)`,
+    letterSpacing: `var(--type-${variant}-letter-spacing)`,
+  };
+}
+
 /** `typography/heading/h1` -> `h1`, `typography/body/l` -> `body-l`. */
 function textVariant(group: string[]): TextVariant | null {
   const [root, kind, step] = group;
   if (root !== 'typography' || !step) return null;
   const variant = kind === 'heading' ? step.toLowerCase() : `${kind}-${step}`;
-  return /^(display-[lms]|h[1-5]|body-[lm]|caption-[lm])$/.test(variant) ? (variant as TextVariant) : null;
+  return /^(display-[lms]|h[1-5]|body-[lm]|caption-[lm])$/.test(variant) ? variant : null;
 }
 
 /**
@@ -665,9 +684,9 @@ function Specimen({
         createPortal(
           <div className="sb-popover" style={{ left: at.left, top: at.top }} role="tooltip">
             {scoped(
-              <Text variant={variant} as="div" style={{ color: 'var(--sb-text)' }}>
+              <div style={{ ...typeStyle(variant), color: 'var(--sb-text)' }}>
                 {/^(display|h)/.test(variant) ? 'Съешь ещё булок' : 'Съешь же ещё этих мягких французских булок'}
-              </Text>,
+              </div>,
             )}
           </div>,
           document.body,

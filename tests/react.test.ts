@@ -8,17 +8,7 @@ import type { FamilyIconEntry } from '../packages/icons/src/families';
 import { Icon } from '../packages/icons/src/Icon';
 import { IconStyleProvider } from '../packages/icons/src/IconStyleProvider';
 import { BoxUIProvider } from '../packages/react/src/BoxUIProvider';
-import {
-  Badge,
-  Button,
-  Card,
-  IconButton,
-  Input,
-  Stack,
-  Text,
-  type ButtonProps,
-  type IconButtonProps,
-} from '../packages/react/src/components';
+import { Button, IconButton, type ButtonProps, type IconButtonProps } from '../packages/react/src/components';
 
 type Tag = { name: string; attrs: Record<string, string>; text: string };
 
@@ -44,51 +34,6 @@ const decode = (s: string) =>
     .replace(/&gt;/g, '>')
     .replace(/&#x27;/g, "'")
     .replace(/&amp;/g, '&');
-
-const byId = (tags: Tag[], id: string) => tags.filter((t) => t.attrs.id === id);
-
-describe('Input', () => {
-  it('gives fields that share a label different ids, and each label its own field', () => {
-    const tags = render(
-      h('div', null, h('form', null, h(Input, { label: 'Email' })), h('form', null, h(Input, { label: 'Email' }))),
-    );
-    const inputs = tags.filter((t) => t.name === 'input');
-    expect(inputs).toHaveLength(2);
-    expect(inputs[0].attrs.id).not.toBe(inputs[1].attrs.id);
-    for (const label of tags.filter((t) => t.name === 'label')) {
-      expect(byId(tags, label.attrs.for)).toHaveLength(1);
-    }
-  });
-
-  it('links the error and the hint to the field', () => {
-    const tags = render(
-      h(
-        'div',
-        null,
-        h(Input, { label: 'Email', error: 'Неверный адрес' }),
-        h(Input, { label: 'Имя', hint: 'Как в паспорте' }),
-      ),
-    );
-    const inputs = tags.filter((t) => t.name === 'input');
-    const read = inputs.map((input) => byId(tags, input.attrs['aria-describedby'])[0]?.text);
-    expect(read).toEqual(['Неверный адрес', 'Как в паспорте']);
-    expect(inputs[0].attrs['aria-invalid']).toBe('true');
-    expect(inputs[1].attrs['aria-invalid']).toBeUndefined();
-  });
-
-  it('keeps an explicit id and adds the message to an explicit aria-describedby', () => {
-    const [input] = render(h(Input, { id: 'email', 'aria-describedby': 'rules', error: 'Ошибка' })).filter(
-      (t) => t.name === 'input',
-    );
-    expect(input.attrs.id).toBe('email');
-    expect(input.attrs['aria-describedby']).toBe('rules email-message');
-  });
-
-  it('renders no aria-describedby without a message', () => {
-    const [input] = render(h(Input, { label: 'Email' })).filter((t) => t.name === 'input');
-    expect(input.attrs['aria-describedby']).toBeUndefined();
-  });
-});
 
 describe('Button', () => {
   const button = (props: Parameters<typeof Button>[0] = {}) =>
@@ -263,73 +208,7 @@ describe('Button', () => {
   });
 });
 
-describe('Badge', () => {
-  const badge = (props: Parameters<typeof Badge>[0] = {}) =>
-    render(h(Badge, props, props.children ?? 'Активна')).find((t) => t.name === 'span')!;
-
-  it('defaults to a Neutral · Soft badge', () => {
-    const { attrs, text } = badge();
-    expect(attrs.class.split(' ')).toEqual(['box-badge', 'box-control--neutral']);
-    expect(attrs['data-appearance']).toBe('soft');
-    expect(attrs['data-state']).toBe('default');
-    expect(text).toBe('Активна');
-  });
-
-  it('takes the same default status as Button — Positive, the default mode of System · Status', () => {
-    expect(badge({ family: 'status' }).attrs['data-status']).toBe('positive');
-    expect(render(h(Button, { family: 'status' }, 'Ок')).find((t) => t.name === 'button')!.attrs['data-status']).toBe(
-      'positive',
-    );
-    expect(badge({ family: 'status', status: 'negative' }).attrs['data-status']).toBe('negative');
-    expect(badge({ family: 'neutral', status: 'negative' }).attrs['data-status']).toBeUndefined();
-  });
-});
-
-describe('Text', () => {
-  const text = (props: Parameters<typeof Text>[0]) => render(h(Text, props, 'Оплата'))[0];
-
-  it('picks a semantic tag for each step of the type ramp', () => {
-    const expected: Record<string, string> = {
-      'display-l': 'h1',
-      'display-m': 'h1',
-      'display-s': 'h1',
-      h1: 'h1',
-      h2: 'h2',
-      h3: 'h3',
-      h4: 'h4',
-      h5: 'h5',
-      'body-l': 'p',
-      'body-m': 'p',
-      'caption-l': 'span',
-      'caption-m': 'span',
-    };
-    for (const [variant, tag] of Object.entries(expected)) {
-      const { name, attrs } = text({ variant: variant as never });
-      expect(name, variant).toBe(tag);
-      expect(attrs.class.split(' ')).toEqual(['box-text', `box-text--${variant}`]);
-    }
-  });
-
-  it('lets `as` override the tag without changing the style', () => {
-    const { name, attrs } = text({ variant: 'h2', as: 'div' });
-    expect(name).toBe('div');
-    expect(attrs.class).toContain('box-text--h2');
-  });
-
-  it('adds a tone class, except for the default primary', () => {
-    expect(text({ tone: 'secondary' }).attrs.class).toContain('box-text--secondary');
-    expect(text({ tone: 'primary' }).attrs.class.split(' ')).toEqual(['box-text', 'box-text--body-m']);
-  });
-
-  it('turns a status tone into data-status on the element', () => {
-    const { attrs } = text({ tone: 'warning' });
-    expect(attrs.class).toContain('box-text--status');
-    expect(attrs['data-status']).toBe('warning');
-    expect(text({ tone: 'accent' }).attrs['data-status']).toBeUndefined();
-  });
-});
-
-/** Inline style as a map: `gap: var(--spacing-xs)` → { gap: 'var(--spacing-xs)' }. */
+/** Inline style as a map: `width: var(--size-3xs)` → { width: 'var(--size-3xs)' }. */
 const styleOf = (tag: Tag) =>
   Object.fromEntries(
     (tag.attrs.style ?? '')
@@ -340,50 +219,6 @@ const styleOf = (tag: Tag) =>
         return [rule.slice(0, at).trim(), rule.slice(at + 1).trim()];
       }),
   );
-
-describe('Stack', () => {
-  const stack = (props: Parameters<typeof Stack>[0] = {}) => render(h(Stack, props, h('span', null, 'a')))[0];
-
-  it('is a column with an xs gap by default, spaced by the Responsive token', () => {
-    const tag = stack();
-    expect(tag.attrs.class.split(' ')).toEqual(['box-stack', 'box-stack--column']);
-    expect(styleOf(tag)).toEqual({ gap: 'var(--spacing-xs)' });
-  });
-
-  it('maps direction, gap, alignment and wrap onto flex', () => {
-    const tag = stack({ direction: 'row', gap: 'max', align: 'center', justify: 'space-between', wrap: true });
-    expect(tag.attrs.class).toContain('box-stack--row');
-    expect(styleOf(tag)).toEqual({
-      gap: 'var(--spacing-max)',
-      'align-items': 'center',
-      'justify-content': 'space-between',
-      'flex-wrap': 'wrap',
-    });
-  });
-
-  it('lets an own style override the computed one', () => {
-    expect(styleOf(stack({ gap: 's', style: { gap: 0 } })).gap).toBe('0');
-  });
-});
-
-describe('Card', () => {
-  const card = (props: Parameters<typeof Card>[0] = {}) => render(h(Card, props, 'Оплата'))[0];
-
-  it('is a raised surface with the stylesheet padding by default', () => {
-    const tag = card();
-    expect(tag.attrs.class).toBe('box-card');
-    expect(tag.attrs.style).toBeUndefined();
-  });
-
-  it('adds a class for the flat and outline variants', () => {
-    expect(card({ variant: 'flat' }).attrs.class).toBe('box-card box-card--flat');
-    expect(card({ variant: 'outline' }).attrs.class).toBe('box-card box-card--outline');
-  });
-
-  it('takes padding from the spacing scale', () => {
-    expect(styleOf(card({ padding: 'l' }))).toEqual({ padding: 'var(--spacing-l)' });
-  });
-});
 
 describe('Icon', () => {
   const icon = (props: Parameters<typeof Icon>[0], style?: Parameters<typeof IconStyleProvider>[0]['style']) =>

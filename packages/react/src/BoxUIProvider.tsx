@@ -1,17 +1,32 @@
 import { useEffect, useMemo, type ReactNode } from 'react';
 import { IconStyleProvider, type IconStyle } from '@box-ui/icons';
+import type {
+  BrandColorMode,
+  BrandContrastMode,
+  BrandRoundingMode,
+  BrandTypeMode,
+  SysAppearanceMode,
+  SysResponsiveMode,
+  SysStateMode,
+  SysStatusMode,
+  SysThemeMode,
+} from '@box-ui/tokens';
 
-export type ThemeMode = 'light' | 'dark';
-export type AccentMode = 'indigo' | 'teal' | 'lime' | 'fuchsia' | 'yellow' | 'monochrome';
+/*
+ * Mode names come from the Figma modes through the generated `@box-ui/tokens`
+ * types, so a mode added or renamed in Figma reaches these props by itself.
+ */
+export type ThemeMode = SysThemeMode;
+export type AccentMode = BrandColorMode;
 /** ★ Contrast: `contrast` — светлая насыщенная версия акцента с тёмным текстом. */
-export type ContrastMode = 'default' | 'contrast';
-export type RadiusMode = 'low' | 'medium' | 'high' | 'full';
-export type FontMode = 'inter' | 'inter-display' | 'inter-tight' | 'inter-variable';
+export type ContrastMode = BrandContrastMode;
+export type RadiusMode = BrandRoundingMode;
+export type FontMode = BrandTypeMode;
 /** Breakpoints of ❖ Responsive: LG 1440+ (default), MD 1024–1439, SM 768–1023, XS 360–767. */
-export type DeviceMode = 'lg' | 'md' | 'sm' | 'xs';
-export type StatusMode = 'positive' | 'warning' | 'negative' | 'information';
-export type AppearanceMode = 'solid' | 'soft' | 'outline' | 'ghost';
-export type StateMode = 'default' | 'hover' | 'active' | 'disabled';
+export type DeviceMode = SysResponsiveMode;
+export type StatusMode = SysStatusMode;
+export type AppearanceMode = SysAppearanceMode;
+export type StateMode = SysStateMode;
 
 export interface BoxUISettings {
   theme?: ThemeMode;
@@ -70,11 +85,9 @@ function attributesFor(settings: BoxUISettings): Record<string, string> {
 
 /**
  * Applies box-ui modes. Every mode maps to one Figma variable collection:
- * theme -> System · Theme, accent -> Brand · Color, contrast -> Brand · Contrast,
- * radius -> Brand · Rounding,
- * font -> Brand · Typography, device -> System · Responsive,
- * status -> System · Status, appearance -> Controls · Appearance,
- * state -> Controls · State, iconStyle -> Brand · Icon.
+ * theme -> ❖ Theme, accent -> ★ Color, contrast -> ★ Contrast, radius -> ★ Rounding,
+ * font -> ★ Typography, device -> ❖ Responsive, status -> ❖ Status,
+ * appearance -> ❖ Appearance, state -> ❖ State, iconStyle -> ★ Icon.
  */
 export function BoxUIProvider({ target = 'local', className, children, ...settings }: BoxUIProviderProps) {
   const { theme, accent, contrast, radius, font, device, status, appearance, state, iconStyle } = settings;

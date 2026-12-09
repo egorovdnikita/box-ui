@@ -34,7 +34,7 @@ export const MODE_CONTROLS: ModeControl[] = [
     id: 'theme',
     icon: 'mirror',
     label: 'Тема',
-    collection: 'System · Theme',
+    collection: '❖ Theme',
     attribute: 'data-theme',
     group: 'main',
     items: items(['light', 'Light'], ['dark', 'Dark']),
@@ -43,7 +43,7 @@ export const MODE_CONTROLS: ModeControl[] = [
     id: 'accent',
     icon: 'wand',
     label: 'Акцент',
-    collection: 'Brand · Color',
+    collection: '★ Color',
     attribute: 'data-accent',
     group: 'main',
     items: items(
@@ -59,7 +59,7 @@ export const MODE_CONTROLS: ModeControl[] = [
     id: 'contrast',
     icon: 'contrast',
     label: 'Контраст',
-    collection: 'Brand · Contrast',
+    collection: '★ Contrast',
     attribute: 'data-contrast',
     group: 'main',
     items: items(['default', 'Default'], ['contrast', 'Contrast']),
@@ -68,7 +68,7 @@ export const MODE_CONTROLS: ModeControl[] = [
     id: 'radius',
     icon: 'circlehollow',
     label: 'Скругление',
-    collection: 'Brand · Rounding',
+    collection: '★ Rounding',
     attribute: 'data-radius',
     group: 'main',
     items: items(['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['full', 'Full']),
@@ -77,7 +77,7 @@ export const MODE_CONTROLS: ModeControl[] = [
     id: 'font',
     icon: 'paragraph',
     label: 'Гарнитура',
-    collection: 'Brand · Typography',
+    collection: '★ Typography',
     attribute: 'data-font',
     group: 'main',
     items: items(
@@ -91,7 +91,7 @@ export const MODE_CONTROLS: ModeControl[] = [
     id: 'device',
     icon: 'mobile',
     label: 'Устройство',
-    collection: 'System · Responsive',
+    collection: '❖ Responsive',
     attribute: 'data-device',
     group: 'main',
     items: items(['lg', 'LG 1440+'], ['md', 'MD 1024–1439'], ['sm', 'SM 768–1023'], ['xs', 'XS 360–767']),
@@ -100,7 +100,7 @@ export const MODE_CONTROLS: ModeControl[] = [
     id: 'iconStyle',
     icon: 'star',
     label: 'Иконки',
-    collection: 'Brand · Icon',
+    collection: '★ Icon',
     attribute: 'IconStyleProvider',
     group: 'main',
     items: items(
@@ -115,7 +115,7 @@ export const MODE_CONTROLS: ModeControl[] = [
   {
     id: 'status',
     label: 'Статус',
-    collection: 'System · Status',
+    collection: '❖ Status',
     attribute: 'data-status',
     group: 'controls',
     items: items(
@@ -128,7 +128,7 @@ export const MODE_CONTROLS: ModeControl[] = [
   {
     id: 'appearance',
     label: 'Вид',
-    collection: 'Controls · Appearance',
+    collection: '❖ Appearance',
     attribute: 'data-appearance',
     group: 'controls',
     items: items(['solid', 'Solid'], ['soft', 'Soft'], ['outline', 'Outline'], ['ghost', 'Ghost']),
@@ -136,7 +136,7 @@ export const MODE_CONTROLS: ModeControl[] = [
   {
     id: 'state',
     label: 'Состояние',
-    collection: 'Controls · State',
+    collection: '❖ State',
     attribute: 'data-state',
     group: 'controls',
     items: items(['default', 'Default'], ['hover', 'Hover'], ['active', 'Active'], ['disabled', 'Disabled']),
@@ -144,7 +144,7 @@ export const MODE_CONTROLS: ModeControl[] = [
   {
     id: 'position',
     label: 'Место в группе',
-    collection: 'System · Position',
+    collection: '❖ Position',
     attribute: 'data-position',
     group: 'controls',
     items: items(
