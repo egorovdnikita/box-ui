@@ -35,7 +35,7 @@
     "build": "node scripts/build.mjs && node scripts/build-families.mjs"
   },
   "peerDependencies": {
-    "react": ">=18"
+    "react": "^19.3.1"
   },
   "devDependencies": {
     "@iconify-json/solar": "^1.2.6"

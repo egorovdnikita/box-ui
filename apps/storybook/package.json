@@ -11,16 +11,16 @@
     "@box-ui/icons": "0.2.0",
     "@box-ui/react": "0.2.0",
     "@box-ui/tokens": "0.2.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^10.6.10",
     "@storybook/addon-designs": "^12.0.0",
     "@storybook/addon-docs": "^10.6.10",
     "@storybook/react-vite": "^10.6.10",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "storybook": "^10.6.10",
     "vite": "^8.4.1"
   }
