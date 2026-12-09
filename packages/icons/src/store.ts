@@ -1,18 +1,16 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import type { IconSet, IconStyle } from './types';
+import { styleParts } from './data/styles';
 
-/**
- * One JSON payload per Figma `Style` mode, loaded on demand: switching the
- * style in Storybook (or in an app) pulls in only the set being displayed.
+/*
+ * One payload per Figma `Style` mode, loaded on demand: switching the style in
+ * Storybook (or in an app) pulls in only the set being displayed. A payload is
+ * stored in parts under 400 KB (scripts/parts.mjs), fetched in parallel.
  */
-const loaders: Record<IconStyle, () => Promise<{ default: IconSet } | IconSet>> = {
-  bold: () => import('./data/bold.json'),
-  'bold-duotone': () => import('./data/bold-duotone.json'),
-  broken: () => import('./data/broken.json'),
-  'line-duotone': () => import('./data/line-duotone.json'),
-  linear: () => import('./data/linear.json'),
-  outline: () => import('./data/outline.json'),
-};
+const load = (style: IconStyle): Promise<IconSet> =>
+  Promise.all(styleParts[style].map((part) => part())).then((modules) =>
+    Object.assign({}, ...modules.map((module) => ('default' in module ? module.default : module))),
+  );
 
 const cache = new Map<IconStyle, IconSet>();
 const inflight = new Map<IconStyle, Promise<IconSet>>();
@@ -38,8 +36,7 @@ export function loadIconStyle(style: IconStyle): Promise<IconSet> {
 
   let pending = inflight.get(style);
   if (!pending) {
-    pending = loaders[style]().then((module) => {
-      const set = ('default' in module ? module.default : module) as IconSet;
+    pending = load(style).then((set) => {
       cache.set(style, set);
       previous = set;
       inflight.delete(style);

@@ -1,16 +1,19 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import type { FamilyData, IconFamily } from './families';
+import { familyParts } from './data/families';
 
-/**
- * One JSON payload per family, loaded on demand — the flag set alone is over a
- * megabyte, so nothing is pulled in until a story actually renders it.
+/*
+ * One payload per family, loaded on demand — the flag set alone is three
+ * megabytes, so nothing is pulled in until a story actually renders it. A
+ * payload is stored in parts under 400 KB (scripts/parts.mjs), fetched in
+ * parallel; each part carries the family's fields and a run of its items.
  */
 // The generated JSON widens `family` to `string`, so the payload is cast on arrival.
-const loaders: Record<IconFamily, () => Promise<unknown>> = {
-  flags: () => import('./data/families/flags.json'),
-  payments: () => import('./data/families/payments.json'),
-  brands: () => import('./data/families/brands.json'),
-};
+const load = (family: IconFamily): Promise<FamilyData> =>
+  Promise.all(familyParts[family].map((part) => part())).then((modules) => {
+    const parts = modules.map((module) => ((module as { default?: unknown }).default ?? module) as FamilyData);
+    return { ...parts[0], items: parts.flatMap((part) => part.items) };
+  });
 
 const cache = new Map<IconFamily, FamilyData>();
 const inflight = new Map<IconFamily, Promise<FamilyData>>();
@@ -26,9 +29,7 @@ export function loadFamily(family: IconFamily): Promise<FamilyData> {
 
   let pending = inflight.get(family);
   if (!pending) {
-    pending = loaders[family]().then((module) => {
-      const payload = module as { default?: unknown };
-      const data = (payload.default ?? module) as FamilyData;
+    pending = load(family).then((data) => {
       cache.set(family, data);
       inflight.delete(family);
       emit();

@@ -1,28 +1,38 @@
+import { readdirSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { split, STYLES } from '../packages/icons/scripts/build.mjs';
 import { luminance, paint } from '../packages/icons/src/color';
 import catalog from '../packages/icons/src/catalog.json';
 import families from '../packages/icons/src/families.json';
-import bold from '../packages/icons/src/data/bold.json';
-import boldDuotone from '../packages/icons/src/data/bold-duotone.json';
-import broken from '../packages/icons/src/data/broken.json';
-import lineDuotone from '../packages/icons/src/data/line-duotone.json';
-import linear from '../packages/icons/src/data/linear.json';
-import outline from '../packages/icons/src/data/outline.json';
-import brandData from '../packages/icons/src/data/families/brands.json';
-import flagData from '../packages/icons/src/data/families/flags.json';
-import paymentData from '../packages/icons/src/data/families/payments.json';
+import { PART_BYTES, readParts } from '../packages/icons/scripts/parts.mjs';
 import flagExport from '../packages/icons/figma/flags/manifest.json';
 import uiRoster from '../packages/icons/src/figma-ui-icons.json';
 
-const sets: Record<string, Record<string, string>> = {
-  bold,
-  'bold-duotone': boldDuotone,
-  broken,
-  'line-duotone': lineDuotone,
-  linear,
-  outline,
+// Payloads are stored in parts (scripts/parts.mjs); the tests read them whole.
+const data = join(dirname(fileURLToPath(import.meta.url)), '../packages/icons/src/data');
+const style = (slug: string): Record<string, string> => Object.assign({}, ...readParts(join(data, slug)));
+const family = (name: string) => {
+  const parts = readParts(join(data, 'families', name));
+  return { ...parts[0], items: parts.flatMap((part: { items: unknown[] }) => part.items) };
 };
+
+const sets: Record<string, Record<string, string>> = Object.fromEntries(
+  ['bold', 'bold-duotone', 'broken', 'line-duotone', 'linear', 'outline'].map((slug) => [slug, style(slug)]),
+);
+const brandData = family('brands');
+const flagData = family('flags');
+const paymentData = family('payments');
+
+describe('icon payload parts', () => {
+  it("keep every part under the ceiling, so no bundle chunk passes Vite's 500 kB warning", () => {
+    const files = readdirSync(data, { recursive: true }).filter((f) => String(f).endsWith('.json'));
+    expect(files.length).toBeGreaterThan(9);
+    for (const file of files)
+      expect(statSync(join(data, String(file))).size, String(file)).toBeLessThanOrEqual(PART_BYTES);
+  });
+});
 
 describe('Solar style suffixes', () => {
   it('prefers the longest suffix', () => {

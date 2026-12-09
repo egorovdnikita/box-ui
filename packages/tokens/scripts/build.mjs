@@ -22,7 +22,7 @@
  *               ^-- ❖ Position        [data-position]  Single, Row First, Row Last, Column First, Column Last, Middle
  */
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { aliasesIn, parseDumps } from './parse-figma.mjs';
@@ -551,9 +551,22 @@ writeFileSync(join(dist, 'css', 'controls.css'), stateCss.join(''));
 writeFileSync(join(dist, 'css', 'adaptive.css'), adaptive.join(''));
 writeFileSync(join(dist, 'css', 'index.css'), indexCss);
 writeFileSync(join(dist, 'tokens.json'), `${JSON.stringify(model, null, 2)}\n`);
+// One module per collection, assembled by model.js: a single module of the
+// whole graph is over half a megabyte, which a bundler cannot split, so an app
+// (or Storybook) that ships the model would carry one oversized chunk.
+rmSync(join(dist, 'model'), { recursive: true, force: true });
+mkdirSync(join(dist, 'model'), { recursive: true });
+const modelIds = Object.keys(model.collections);
+const modelVar = (id) => `c_${id.replace(/-/g, '_')}`;
+for (const id of modelIds) {
+  writeFileSync(
+    join(dist, 'model', `${id}.js`),
+    `${header(`box-ui — коллекция «${model.collections[id].figmaName}»`)}export default ${JSON.stringify(model.collections[id], null, 2)};\n`,
+  );
+}
 writeFileSync(
   join(dist, 'model.js'),
-  `${header('box-ui — граф переменных Figma')}export default ${JSON.stringify(model, null, 2)};\n`,
+  `${header('box-ui — граф переменных Figma')}${modelIds.map((id) => `import ${modelVar(id)} from './model/${id}.js';\n`).join('')}\nexport default {\n  $source: ${JSON.stringify(model.$source)},\n  collections: {\n${modelIds.map((id) => `    '${id}': ${modelVar(id)},\n`).join('')}  },\n};\n`,
 );
 writeFileSync(join(dist, 'index.js'), js);
 writeFileSync(join(dist, 'index.d.ts'), dts);

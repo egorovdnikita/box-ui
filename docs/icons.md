@@ -8,10 +8,10 @@
 которых в Solar нет, берутся из экспорта Figma. На сборке всё разрезается по стилям:
 
 ```
-packages/icons/src/data/{bold,bold-duotone,broken,line-duotone,linear,outline}.json
+packages/icons/src/data/{bold,bold-duotone,broken,line-duotone,linear,outline}/<n>.json
 ```
 
-Каждый стиль грузится по требованию, все иконки 24×24 и красятся `currentColor`, а размеры
+Каждый стиль грузится по требованию частями до 400 КБ, все иконки 24×24 и красятся `currentColor`, а размеры
 — токены `size/base/*`, поэтому иконка слушается и моды устройства.
 
 ```tsx

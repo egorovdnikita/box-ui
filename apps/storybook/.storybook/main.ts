@@ -38,6 +38,34 @@ const config: StorybookConfig = {
   typescript: {
     reactDocgen: false,
   },
+  // Chunks under Vite's 500 kB warning. Storybook's own runtime and the token
+  // model (one module per collection) are many modules that the default
+  // chunking packs into one file each; here they are cut by size, per the set of
+  // pages that use them. The icon payloads are already stored in parts.
+  // Left above it: axe-core (addon-a11y) — one 650 kB module, indivisible.
+  viteFinal: (vite) => ({
+    ...vite,
+    build: {
+      ...vite.build,
+      chunkSizeWarningLimit: 700,
+      rolldownOptions: {
+        ...vite.build?.rolldownOptions,
+        output: {
+          codeSplitting: {
+            groups: [
+              { name: 'vendor', test: /node_modules[\\/]/, maxSize: 400 * 1024, entriesAware: true },
+              {
+                name: 'tokens-model',
+                test: /packages[\\/]tokens[\\/]dist[\\/]model[\\/]/,
+                maxSize: 400 * 1024,
+                entriesAware: true,
+              },
+            ],
+          },
+        },
+      },
+    },
+  }),
 };
 
 export default config;
