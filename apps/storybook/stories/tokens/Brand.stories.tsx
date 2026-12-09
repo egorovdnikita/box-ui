@@ -22,6 +22,11 @@ export const Color = tokenStory(
   'Color',
   'Базовая палитра семантических цветов — бренд, нейтральные и статусные оттенки, на которые ссылается слой Mode.',
 );
+export const Contrast = tokenStory(
+  'brand-contrast',
+  'Contrast',
+  'Обе версии каждого фирменного цвета: обычная с белым текстом и контрастная — светлая насыщенная с тёмным текстом. Мода выбирает версию, ★ Color берёт отсюда свой цвет.',
+);
 export const Icon = tokenStory(
   'brand-icon',
   'Icon',

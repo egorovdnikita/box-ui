@@ -2,7 +2,9 @@ import { useEffect, useMemo, type ReactNode } from 'react';
 import { IconStyleProvider, type IconStyle } from '@box-ui/icons';
 
 export type ThemeMode = 'light' | 'dark';
-export type AccentMode = 'deep' | 'bright' | 'monochrome';
+export type AccentMode = 'indigo' | 'teal' | 'lime' | 'fuchsia' | 'yellow' | 'monochrome';
+/** ★ Contrast: `contrast` — светлая насыщенная версия акцента с тёмным текстом. */
+export type ContrastMode = 'default' | 'contrast';
 export type RadiusMode = 'low' | 'medium' | 'high' | 'full';
 export type FontMode = 'inter' | 'inter-display' | 'inter-tight' | 'inter-variable';
 /** Breakpoints of ❖ Responsive: LG 1440+ (default), MD 1024–1439, SM 768–1023, XS 360–767. */
@@ -14,6 +16,7 @@ export type StateMode = 'default' | 'hover' | 'active' | 'disabled';
 export interface BoxUISettings {
   theme?: ThemeMode;
   accent?: AccentMode;
+  contrast?: ContrastMode;
   radius?: RadiusMode;
   font?: FontMode;
   device?: DeviceMode;
@@ -44,6 +47,7 @@ export interface BoxUIProviderProps extends BoxUISettings {
 export const MODE_ATTRIBUTES = {
   theme: 'data-theme',
   accent: 'data-accent',
+  contrast: 'data-contrast',
   radius: 'data-radius',
   font: 'data-font',
   device: 'data-device',
@@ -66,20 +70,21 @@ function attributesFor(settings: BoxUISettings): Record<string, string> {
 
 /**
  * Applies box-ui modes. Every mode maps to one Figma variable collection:
- * theme -> System · Theme, accent -> Brand · Color, radius -> Brand · Rounding,
+ * theme -> System · Theme, accent -> Brand · Color, contrast -> Brand · Contrast,
+ * radius -> Brand · Rounding,
  * font -> Brand · Typography, device -> System · Responsive,
  * status -> System · Status, appearance -> Controls · Appearance,
  * state -> Controls · State, iconStyle -> Brand · Icon.
  */
 export function BoxUIProvider({ target = 'local', className, children, ...settings }: BoxUIProviderProps) {
-  const { theme, accent, radius, font, device, status, appearance, state, iconStyle } = settings;
+  const { theme, accent, contrast, radius, font, device, status, appearance, state, iconStyle } = settings;
 
   // Memoised on the mode primitives so the effect below can depend on `attrs`
   // itself. It used to depend on `JSON.stringify(attrs)`, which worked but was
   // opaque to both the reader and the exhaustive-deps check.
   const attrs = useMemo(
-    () => attributesFor({ theme, accent, radius, font, device, status, appearance, state, iconStyle }),
-    [theme, accent, radius, font, device, status, appearance, state, iconStyle],
+    () => attributesFor({ theme, accent, contrast, radius, font, device, status, appearance, state, iconStyle }),
+    [theme, accent, contrast, radius, font, device, status, appearance, state, iconStyle],
   );
 
   useEffect(() => {

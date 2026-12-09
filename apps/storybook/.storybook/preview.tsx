@@ -77,7 +77,7 @@ const globalTypes = Object.fromEntries(
 ) as Preview['globalTypes'];
 
 const withBoxUiModes: Decorator = (Story, context) => {
-  const { theme, accent, radius, font, device, status, appearance, state, position, iconStyle } =
+  const { theme, accent, contrast, radius, font, device, status, appearance, state, position, iconStyle } =
     context.globals as Record<string, string>;
 
   useEffect(() => {
@@ -85,6 +85,7 @@ const withBoxUiModes: Decorator = (Story, context) => {
     root.setAttribute('data-theme', theme);
     applyChrome(theme);
     root.setAttribute('data-accent', accent);
+    root.setAttribute('data-contrast', contrast);
     root.setAttribute('data-radius', radius);
     root.setAttribute('data-font', font);
     root.setAttribute('data-device', device);
@@ -92,7 +93,7 @@ const withBoxUiModes: Decorator = (Story, context) => {
     root.setAttribute('data-appearance', appearance);
     root.setAttribute('data-state', state);
     root.setAttribute('data-position', position);
-  }, [theme, accent, radius, font, device, status, appearance, state, position]);
+  }, [theme, accent, contrast, radius, font, device, status, appearance, state, position]);
 
   return (
     <IconStyleProvider style={iconStyle as IconStyle}>

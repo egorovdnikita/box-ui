@@ -475,6 +475,7 @@ export function Empty({ query, onClear }: { query: string; onClear: () => void }
 export type ModeGlobals = {
   theme: string;
   accent: string;
+  contrast: string;
   radius: string;
   font: string;
   device: string;
@@ -491,13 +492,14 @@ export type ModeGlobals = {
  * read: `--accent-fill-solid: var(--brand-color-solid-500)` is resolved on
  * the element that declares it. So overriding only `data-accent` deeper in the
  * tree cannot reach a Theme token that `<html>` already resolved. Setting every
- * mode attribute together re-declares all nine layers on this one element, and
+ * mode attribute together re-declares all ten layers on this one element, and
  * the whole chain resolves locally.
  */
 export function Scope({
   globals,
   theme,
   accent,
+  contrast,
   radius,
   font,
   device,
@@ -512,6 +514,7 @@ export function Scope({
     <div
       data-theme={theme ?? globals.theme}
       data-accent={accent ?? globals.accent}
+      data-contrast={contrast ?? globals.contrast}
       data-radius={radius ?? globals.radius}
       data-font={font ?? globals.font}
       data-device={device ?? globals.device}

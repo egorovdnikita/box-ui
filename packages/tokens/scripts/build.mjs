@@ -10,10 +10,11 @@
  *   ◉ Primitives            raw literals, one "Value" mode
  *     ^-- ◑ System · Color       named ramps over the palette
  *          ^-- ◑ System · Status      [data-status]      Positive Warning Negative Information
- *     ^-- ☯︎ Brand · Color        [data-accent]      Deep Bright Monochrome
- *          ^-- ◑ System · Theme       [data-theme]       Light Dark
- *               ^-- ◑ System · Controls · Appearance  [data-appearance]  Solid Soft Outline Ghost
- *                    ^-- ◑ System · Controls · State  [data-state]       Default Hover Active Disabled
+ *     ^-- ☯︎ Brand · Contrast     [data-contrast]    Default Contrast (обе версии каждого цвета)
+ *          ^-- ☯︎ Brand · Color        [data-accent]      Indigo Teal Lime Fuchsia Yellow Monochrome
+ *               ^-- ◑ System · Theme       [data-theme]       Light Dark
+ *                    ^-- ◑ System · Controls · Appearance  [data-appearance]  Solid Soft Outline Ghost
+ *                         ^-- ◑ System · Controls · State  [data-state]       Default Hover Active Disabled
  *     ^-- ☯︎ Brand · Rounding     [data-radius]      Low Medium High Full
  *     ^-- ☯︎ Brand · Typography   [data-font]        Inter, Inter Display, Inter Tight, Inter Variable
  *     ^-- ☯︎ Brand · Icon         [data-icon-style]  Bold … Outline
@@ -53,10 +54,14 @@ const LAYERS = {
 
   'sys-color': { strip: 'color', label: 'Именованные шкалы' },
 
+  'brand-contrast': {
+    label: 'Контраст',
+    switch: { attr: 'data-contrast', default: 'Default' },
+  },
   'brand-color': {
     strip: 'color',
     label: 'Акцент',
-    switch: { attr: 'data-accent', default: 'Deep' },
+    switch: { attr: 'data-accent', default: 'Indigo' },
   },
   'brand-rounding': {
     strip: 'rounding',
@@ -99,6 +104,7 @@ const ORDER = [
   'prim-size',
   'prim-type',
   'sys-color',
+  'brand-contrast',
   'brand-color',
   'brand-rounding',
   'brand-type',
@@ -234,47 +240,58 @@ for (const id of ORDER) {
 }
 
 /*
- * A Brand mode set on its own somewhere in the tree — `<div data-accent="bright">`,
- * which is what `<BoxUIProvider accent="bright">` renders — changed nothing: the
+ * A Brand mode set on its own somewhere in the tree — `<div data-accent="teal">`,
+ * which is what `<BoxUIProvider accent="teal">` renders — changed nothing: the
  * Theme and Responsive variables that read Brand are declared on the element that
  * carries `data-theme` / `data-device` (usually <html>), and a custom property is
  * substituted where it is declared. Their children inherit the already-resolved
- * Deep colour, Low radius, Inter font.
+ * Indigo colour, Low radius, Inter font.
  *
  * So, as for Status on controls, the upper-layer variables that reach a Brand
  * collection are re-declared, per upper mode, on every element that sets that
  * Brand attribute without setting the upper one itself (an element that sets both
  * is covered by the blocks above). The sets are transitive closures over the alias
- * graph, not hand-written lists.
+ * graph, not hand-written lists, and they cross collections: Brand · Contrast is
+ * reached by Brand · Color directly and by Theme through Brand · Color, so an
+ * element with its own [data-contrast] re-declares both.
  *
  * Limit, shared with the Status re-declaration: with opposite upper modes nested
  * (light inside dark inside light) the rule emitted last wins, because CSS has no
  * notion of the nearest ancestor.
  */
 {
-  const lowers = ['brand-color', 'brand-rounding', 'brand-type', 'brand-icon'];
-  const uppers = ['sys-theme', 'sys-responsive'];
-  for (const lowerId of lowers) {
+  const lowers = {
+    'brand-contrast': ['brand-color', 'sys-theme', 'sys-responsive'],
+    'brand-color': ['sys-theme', 'sys-responsive'],
+    'brand-rounding': ['sys-theme', 'sys-responsive'],
+    'brand-type': ['sys-theme', 'sys-responsive'],
+    'brand-icon': ['sys-theme', 'sys-responsive'],
+  };
+  for (const [lowerId, uppers] of Object.entries(lowers)) {
     const lowerAttr = LAYERS[lowerId].switch.attr;
-    for (const upperId of uppers) {
-      const upper = byId[upperId];
-      const upperAttr = LAYERS[upperId].switch.attr;
-      const reaches = new Set();
-      for (let grew = true; grew;) {
-        grew = false;
-        for (const [path, v] of Object.entries(upper.variables)) {
-          if (reaches.has(path)) continue;
+    // `collection:path` of every upper variable that leads into the lower collection.
+    const reach = new Set();
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const upperId of uppers)
+        for (const [path, v] of Object.entries(byId[upperId].variables)) {
+          const key = `${upperId}:${path}`;
+          if (reach.has(key)) continue;
           const hit = Object.values(v.values).some((value) =>
-            [...aliasesIn(value)].some(
-              (a) => a.collection === lowerId || (a.collection === upperId && reaches.has(a.ref)),
-            ),
+            [...aliasesIn(value)].some((a) => a.collection === lowerId || reach.has(`${a.collection}:${a.ref}`)),
           );
           if (hit) {
-            reaches.add(path);
+            reach.add(key);
             grew = true;
           }
         }
-      }
+    }
+    for (const upperId of uppers) {
+      const upper = byId[upperId];
+      const upperAttr = LAYERS[upperId].switch.attr;
+      const reaches = new Set(
+        [...reach].filter((k) => k.startsWith(`${upperId}:`)).map((k) => k.slice(upperId.length + 1)),
+      );
       if (!reaches.size) continue;
 
       const paths = [...reaches].sort();

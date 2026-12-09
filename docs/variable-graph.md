@@ -16,7 +16,9 @@
     │      │
     │      └─ ◑ System · Status    11  [data-status]  Positive · Warning · Negative · Information
     │               │
-    ├─ ☯︎ Brand · Color        47   [data-accent]  Deep · Bright · Monochrome
+    ├─ ☯︎ Brand · Contrast    282   [data-contrast]  Default · Contrast
+    │      │
+    │      └─ ☯︎ Brand · Color   47   [data-accent]  Indigo · Teal · Lime · Fuchsia · Yellow · Monochrome
     │      │        │
     │      └────────┴─ ◑ System · Theme   96  [data-theme]  Light · Dark
     │                        │
@@ -36,8 +38,9 @@
 ```
 --accent-fill-solid                   [data-theme]   System · Theme
   └─ var(--brand-color-solid-500)           [data-accent]  Brand · Color
-       └─ var(--color-indigo-500)            Primitives · Color (фиксировано)
-            └─ #6366f1
+       └─ var(--brand-contrast-indigo-solid-500)  [data-contrast]  Brand · Contrast
+            └─ var(--color-indigo-500)       Primitives · Color (фиксировано)
+                 └─ #6366f1
 ```
 
 Кнопка добавляет к этой цепочке ещё два переключаемых слоя — и ни один из них не описан
@@ -66,7 +69,8 @@
 | Атрибут           | Коллекция Figma       | Значения                                                         | По умолчанию |
 | ----------------- | --------------------- | ---------------------------------------------------------------- | ------------ |
 | `data-theme`      | System · Theme        | `light` `dark`                                                   | `light`      |
-| `data-accent`     | Brand · Color         | `deep` `bright` `monochrome`                                     | `deep`       |
+| `data-accent`     | Brand · Color         | `indigo` `teal` `lime` `fuchsia` `yellow` `monochrome`           | `indigo`     |
+| `data-contrast`   | Brand · Contrast      | `default` `contrast` — контрастная версия цвета, контент чёрный  | `default`    |
 | `data-radius`     | Brand · Rounding      | `low` `medium` `high` `full`                                     | `low`        |
 | `data-font`       | Brand · Typography    | `inter` `inter-display` `inter-tight` `inter-variable`           | `inter`      |
 | `data-device`     | System · Responsive   | `lg` `md` `sm` `xs`                                              | `lg`         |
@@ -83,7 +87,7 @@
 
 <!-- prettier-ignore -->
 ```html
-<html data-theme="dark" data-accent="bright" data-radius="high" data-device="xs">
+<html data-theme="dark" data-accent="lime" data-radius="high" data-device="xs">
 ```
 
 ## Переключение для части страницы
@@ -100,11 +104,11 @@
 <!-- prettier-ignore -->
 ```html
 <!-- работает: вся цепочка переобъявляется здесь -->
-<div data-theme="dark" data-accent="bright" data-radius="high" data-font="inter" data-device="md"
+<div data-theme="dark" data-accent="lime" data-contrast="contrast" data-radius="high" data-font="inter" data-device="md"
      data-status="positive" data-appearance="solid" data-state="default">
 
 <!-- не работает: токены System · Theme уже разрешены выше -->
-<div data-accent="bright">
+<div data-accent="lime">
 ```
 
 `@box-ui/tokens/css/adaptive.css` необязателен: он берёт тёмную тему из

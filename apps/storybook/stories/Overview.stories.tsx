@@ -108,7 +108,8 @@ npm install`}
             label="HTML"
             code={`<html
   data-theme="dark"
-  data-accent="bright"
+  data-accent="lime"
+  data-contrast="contrast"
   data-radius="high"
   data-device="xs"
 >`}

@@ -4,6 +4,12 @@
 
 **Последний аудит-коммит:** `66795bf` (09.12.2026). Следующий аудит — по `git diff 66795bf..HEAD`.
 
+## 2026-12-09 — ★ Color: шесть цветов и ★ Contrast
+
+- Breaking по решению владельца: моды ★ Color теперь Indigo · Teal · Lime · Fuchsia · Yellow · Monochrome (`data-accent`: `indigo` по умолчанию, `teal`, `lime`, `fuchsia`, `yellow`, `monochrome`); `deep` и `bright` удалены.
+- Новая коллекция ★ Contrast (`12031:237`, 282 переменные, `data-contrast`: `default` · `contrast`). Default — первая ступень с белым текстом ≥ 4,5:1 (indigo 500, teal 650, lime 700, fuchsia 600, yellow 700); Contrast — ступень 400 того же тона с чёрным контентом; у Monochrome обычная и inverse меняются местами. ★ Color в каждой моде ссылается на свой тон в ★ Contrast.
+- Сборка переобъявляет верхние слои и при `data-contrast` на вложенном элементе (тест есть). Новая страница документации ★ Contrast, таблица ★ Color — 6 колонок мод; данные ячеек сверены с Variables. Дампы `brand-color`, `brand-contrast` и `meta.json` сверены по FNV.
+
 ## 2026-12-09 — Убраны ghost и selection из ❖ State; LG по умолчанию
 
 - Breaking по решению владельца: удалены `ghost/*`, `selection/*` в ❖ State и их проводка `interaction/ghost/*`, `interaction/selection/*` в ❖ Theme — 13 переменных. Прозрачная кнопка теперь — мода Ghost в ❖ Appearance. Других потребителей не было (только таблицы документации, их группы удалены), битых алиасов 0. В коде убраны `ControlFamily 'ghost'` и класс `.box-control--ghost`; CSS-переменных `--control-ghost-*`, `--control-selection-*`, `--interaction-ghost-*`, `--interaction-selection-*` больше нет.

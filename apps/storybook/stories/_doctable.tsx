@@ -49,6 +49,7 @@ export const collections = model.collections as Record<string, TokenCollection>;
 /** Which `Scope` prop pins a collection's mode on a single cell. */
 const SCOPE_PROP: Record<string, keyof ModeGlobals> = {
   'brand-color': 'accent',
+  'brand-contrast': 'contrast',
   'brand-rounding': 'radius',
   'brand-type': 'font',
   'sys-theme': 'theme',
@@ -69,6 +70,7 @@ export const STORY_OF: Record<string, string> = {
   'brand-type': 'tokens-brand--typography',
   'brand-rounding': 'tokens-brand--rounding',
   'brand-color': 'tokens-brand--color',
+  'brand-contrast': 'tokens-brand--contrast',
   'brand-icon': 'tokens-brand--icon',
   'sys-color': 'tokens-system--color',
   'sys-status': 'tokens-system--status',

@@ -13,6 +13,7 @@ const REFERENCE = /var\(\s*(--[a-z][a-z0-9-]*)/gi;
 const ATTRIBUTES = [
   'data-theme',
   'data-accent',
+  'data-contrast',
   'data-radius',
   'data-font',
   'data-device',
@@ -90,7 +91,7 @@ describe('generated CSS', () => {
   });
 
   it('re-declares the upper-layer hops on an element that sets only a Brand mode', () => {
-    // <BoxUIProvider accent="bright"> renders <div data-accent="bright">. The
+    // <BoxUIProvider accent="teal"> renders <div data-accent="teal">. The
     // Theme and Responsive hops into Brand are declared where data-theme /
     // data-device sit, so without these blocks such a div changed nothing.
     const theme = css('theme.css');
@@ -102,6 +103,8 @@ describe('generated CSS', () => {
     const cases: [string, string][] = [
       ['[data-theme="light"] [data-accent]:not([data-theme])', '--accent-fill-solid:'],
       ['[data-theme="dark"] [data-accent]:not([data-theme])', '--accent-fill-solid:'],
+      ['[data-accent="indigo"] [data-contrast]:not([data-accent])', '--brand-color-solid-500:'],
+      ['[data-theme="dark"] [data-contrast]:not([data-theme])', '--accent-fill-solid:'],
       ['[data-device="md"] [data-radius]:not([data-device])', '--rounding-m:'],
       ['[data-device="xs"] [data-radius]:not([data-device])', '--rounding-m:'],
       ['[data-device="md"] [data-font]:not([data-device])', '--font-family-heading:'],
@@ -110,6 +113,7 @@ describe('generated CSS', () => {
     for (const [selector, property] of cases) expect(ruleFor(selector)).toContain(property);
     // The default modes also apply when no ancestor names one.
     expect(theme).toContain(':where(:root) [data-accent]:not([data-theme])');
+    expect(theme).toContain(':where(:root) [data-contrast]:not([data-accent])');
     expect(theme).toContain(':where(:root) [data-radius]:not([data-device])');
     expect(theme).toContain(':where(:root) [data-font]:not([data-device])');
   });
@@ -131,6 +135,7 @@ describe('Figma dumps', () => {
   it('parses every collection in the Figma file', () => {
     expect(collections.map((c) => c.id).sort()).toEqual([
       'brand-color',
+      'brand-contrast',
       'brand-icon',
       'brand-rounding',
       'brand-type',

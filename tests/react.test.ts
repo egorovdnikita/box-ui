@@ -424,10 +424,10 @@ describe('Icon', () => {
 
 describe('BoxUIProvider', () => {
   it('wraps the children in a div carrying only the modes it was given', () => {
-    const tags = render(h(BoxUIProvider, { accent: 'bright', className: 'zone' }, h(Icon, { name: 'add' })));
+    const tags = render(h(BoxUIProvider, { accent: 'teal', className: 'zone' }, h(Icon, { name: 'add' })));
     const wrapper = tags[0];
     expect(wrapper.name).toBe('div');
-    expect(wrapper.attrs).toEqual({ class: 'zone', 'data-accent': 'bright' });
+    expect(wrapper.attrs).toEqual({ class: 'zone', 'data-accent': 'teal' });
   });
 
   it('maps every mode onto the attribute of its Figma collection', () => {

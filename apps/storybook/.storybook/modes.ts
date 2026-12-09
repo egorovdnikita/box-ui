@@ -46,7 +46,23 @@ export const MODE_CONTROLS: ModeControl[] = [
     collection: 'Brand · Color',
     attribute: 'data-accent',
     group: 'main',
-    items: items(['deep', 'Deep'], ['bright', 'Bright'], ['monochrome', 'Monochrome']),
+    items: items(
+      ['indigo', 'Indigo'],
+      ['teal', 'Teal'],
+      ['lime', 'Lime'],
+      ['fuchsia', 'Fuchsia'],
+      ['yellow', 'Yellow'],
+      ['monochrome', 'Monochrome'],
+    ),
+  },
+  {
+    id: 'contrast',
+    icon: 'contrast',
+    label: 'Контраст',
+    collection: 'Brand · Contrast',
+    attribute: 'data-contrast',
+    group: 'main',
+    items: items(['default', 'Default'], ['contrast', 'Contrast']),
   },
   {
     id: 'radius',
@@ -148,7 +164,8 @@ const systemTheme =
 
 export const INITIAL_MODES: Record<string, string> = {
   theme: systemTheme,
-  accent: 'deep',
+  accent: 'indigo',
+  contrast: 'default',
   radius: 'low',
   font: 'inter',
   device: 'lg',

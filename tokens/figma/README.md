@@ -18,7 +18,8 @@
 | `sys-appearance.txt` | ❖ Appearance  |         40 | Solid, Soft, Outline, Ghost                |
 | `sys-state.txt`      | ❖ State       |         16 | Default, Hover, Active, Disabled           |
 | `sys-position.txt`   | ❖ Position                |         40 | Single, Row First, Row Last, Column First, Column Last, Middle |
-| `brand-color.txt`    | ★ Color                    |         47 | Deep, Bright, Monochrome                   |
+| `brand-contrast.txt` | ★ Contrast                 |        282 | Default, Contrast                          |
+| `brand-color.txt`    | ★ Color                    |         47 | Indigo, Teal, Lime, Fuchsia, Yellow, Monochrome |
 | `brand-rounding.txt` | ★ Rounding                 |         18 | Low, Medium, High, Full                    |
 | `brand-type.txt`     | ★ Typography               |          2 | Inter, Inter Display, Inter Tight, Variable |
 | `brand-icon.txt`     | ★ Icon                     |          1 | Bold … Outline                             |
@@ -71,6 +72,7 @@ const MAP = {
   'VariableCollectionId:7101:11366': 'prim-rounding',
   'VariableCollectionId:7101:11368': 'prim-size',
   'VariableCollectionId:7101:11365': 'prim-type',
+  'VariableCollectionId:12031:237': 'brand-contrast',
   'VariableCollectionId:7149:11357': 'brand-color',
   'VariableCollectionId:6564:2': 'brand-rounding',
   'VariableCollectionId:6564:14': 'brand-type',

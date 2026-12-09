@@ -36,7 +36,8 @@
 | ◉ Spacing               | 7101:11367                    | prim-spacing   | Value                                                                                                                                      |
 | ◉ Size                  | 7101:11368                    | prim-size      | Value                                                                                                                                      |
 | ❖ Color                 | 6561:2                        | sys-color      | Value                                                                                                                                      |
-| ★ Color                 | 7149:11357                    | brand-color    | Deep · Bright · Monochrome → data-accent                                                                                                   |
+| ★ Color                 | 7149:11357                    | brand-color    | Indigo · Teal · Lime · Fuchsia · Yellow · Monochrome → data-accent                                                                         |
+| ★ Contrast              | 12031:237                     | brand-contrast | Default · Contrast → data-contrast                                                                                                         |
 | ★ Rounding              | 6564:2                        | brand-rounding | Low · Medium · High · Full → data-radius                                                                                                   |
 | ★ Typography            | 6564:14                       | brand-type     | Inter · Inter Display · Inter Tight · Inter Variable → data-font                                                                           |
 | ★ Icon                  | 6567:2                        | brand-icon     | Bold … Outline → data-icon-style                                                                                                           |
@@ -49,11 +50,11 @@
 
 Перед записью сверять ID заново: несовпадение = коллекцию пересоздали, сообщить.
 
-Граф алиасов: Primitives → System · Color → Brand · Color → Theme → Appearance → State; Status ← System · Color, Theme ← Status; Responsive ← Primitives, Brand · Rounding / Typography; Position ← Responsive (`rounding/base/*`). System · Color по факту — фундамент _под_ Brand (именованные шкалы и ахроматика для Monochrome). Brand ссылается только на Primitives и System · Color.
+Граф алиасов: Primitives → System · Color → Brand · Contrast → Brand · Color → Theme → Appearance → State; Status ← System · Color, Theme ← Status; Responsive ← Primitives, Brand · Rounding / Typography; Position ← Responsive (`rounding/base/*`). System · Color по факту — фундамент _под_ Brand (именованные шкалы и ахроматика для Monochrome). Brand · Contrast ссылается только на Primitives и System · Color, Brand · Color — только на Brand · Contrast, остальной Brand — на Primitives.
 
 Страницы Figma: `⌘ Overview` · `◉ PRIMITIVES` · `☯︎ BRAND` · `◑ SYSTEM` · `★ ICONS` (Master, System, Flags, Payments, Brands, Tech) · `❖ COMPONENTS` (Button, Icon Button) · `File` (masters DocTable) · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
 
-Настройки страницы (панель Page, без выделения) — одинаковые на всех страницах, кроме `Cover` и `File`, и обязательны для новой: фон `#1E1E1E`, моды ★ Color = Deep, ★ Icon = Bold, ★ Rounding = Low, ★ Typography = Inter, ❖ Theme = Dark.
+Настройки страницы (панель Page, без выделения) — одинаковые на всех страницах, кроме `Cover` и `File`, и обязательны для новой: фон `#1E1E1E`, моды ★ Color = Indigo, ★ Contrast = Default, ★ Icon = Bold, ★ Rounding = Low, ★ Typography = Inter, ❖ Theme = Dark.
 
 ## Конвенции переменных
 

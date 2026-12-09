@@ -24,6 +24,7 @@ describe('llms.txt', () => {
     for (const attribute of [
       'data-theme',
       'data-accent',
+      'data-contrast',
       'data-radius',
       'data-font',
       'data-device',
