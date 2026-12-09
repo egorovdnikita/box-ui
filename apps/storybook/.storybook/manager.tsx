@@ -1,4 +1,4 @@
-import { DOCS_RENDERED, STORY_RENDERED } from 'storybook/internal/core-events';
+import { DOCS_RENDERED, GLOBALS_UPDATED, SET_GLOBALS, STORY_RENDERED } from 'storybook/internal/core-events';
 import { addons } from 'storybook/manager-api';
 import { themes } from 'storybook/theming';
 
@@ -8,25 +8,51 @@ import { themes } from 'storybook/theming';
  * is already in the logo — and links to the source. The wordmark is white in
  * Figma; the light Storybook theme gets it in its text colour
  * (public/logo-light.svg). The gradient mark is the same in both.
- *
- * The manager follows `prefers-color-scheme` on its own; passing a theme would
- * pin it, so only the branding fields are set, spread onto whichever theme the
- * reader is on.
  */
-const dark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
-
-addons.setConfig({
-  theme: {
+function themeFor(mode: string) {
+  const dark = mode === 'dark';
+  return {
     ...(dark ? themes.dark : themes.light),
     brandTitle: 'box-ui',
     brandImage: dark ? './logo-dark.svg' : './logo-light.svg',
     brandUrl: 'https://github.com/egorovdnikita/box-ui',
     brandTarget: '_blank',
-  },
+  };
+}
+
+/**
+ * The whole Storybook — sidebar, toolbar, panel — follows the "Тема" toolbar
+ * global, not only the canvas. It starts from `prefers-color-scheme`, as the
+ * global does (modes.ts), and is re-themed through the config whenever the
+ * preview reports the globals: on load (a `globals=theme:…` link included) and
+ * on every switch. The scrollbar thumb (manager-head.html) and native controls
+ * follow along.
+ */
+let mode = '';
+function applyTheme(next: string | undefined) {
+  if (!next || next === mode) return;
+  mode = next;
+  const dark = mode === 'dark';
+  const root = document.documentElement;
+  root.style.colorScheme = dark ? 'dark' : 'light';
+  root.style.setProperty('--sb-scrollbar', dark ? 'hsl(0 0% 100% / 0.14)' : 'hsl(0 0% 0% / 0.14)');
+  root.style.setProperty('--sb-scrollbar-hover', dark ? 'hsl(0 0% 100% / 0.26)' : 'hsl(0 0% 0% / 0.26)');
+  addons.setConfig({ theme: themeFor(mode) });
+}
+
+addons.setConfig({
   sidebar: {
     showRoots: true,
   },
   panelPosition: 'bottom',
+});
+applyTheme(window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+addons.register('box-ui/theme', (api) => {
+  const follow = ({ globals }: { globals?: Record<string, unknown> }) =>
+    applyTheme(typeof globals?.theme === 'string' ? globals.theme : undefined);
+  api.on(SET_GLOBALS, follow);
+  api.on(GLOBALS_UPDATED, follow);
 });
 
 /*
