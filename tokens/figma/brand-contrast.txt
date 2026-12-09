@@ -1,21 +1,21 @@
 # collection: brand-contrast
 # figma: ★ Contrast
 # modes: Default, Contrast
-indigo/solid/500 :: Default=@prim-color:color/indigo/solid/450 | Contrast=@prim-color:color/indigo/solid/300
-indigo/solid/450 :: Default=@prim-color:color/indigo/solid/400 | Contrast=@prim-color:color/indigo/solid/250
+indigo/solid/500 :: Default=@prim-color:color/indigo/solid/500 | Contrast=@prim-color:color/indigo/solid/300
+indigo/solid/450 :: Default=@prim-color:color/indigo/solid/450 | Contrast=@prim-color:color/indigo/solid/250
 indigo/alpha/8 :: Default=@prim-color:color/indigo/alpha/8 | Contrast=@prim-color:color/indigo/alpha/8
 indigo/alpha/16 :: Default=@prim-color:color/indigo/alpha/16 | Contrast=@prim-color:color/indigo/alpha/16
 indigo/alpha/24 :: Default=@prim-color:color/indigo/alpha/24 | Contrast=@prim-color:color/indigo/alpha/24
 indigo/alpha/48 :: Default=@prim-color:color/indigo/alpha/48 | Contrast=@prim-color:color/indigo/alpha/48
-indigo/solid/550 :: Default=@prim-color:color/indigo/solid/500 | Contrast=@prim-color:color/indigo/solid/350
+indigo/solid/550 :: Default=@prim-color:color/indigo/solid/550 | Contrast=@prim-color:color/indigo/solid/350
 indigo/contrast :: Default=@prim-color:color/alpha/black/100 | Contrast=@sys-color:color/black/base
 indigo/alpha/64 :: Default=@prim-color:color/indigo/alpha/64 | Contrast=@prim-color:color/indigo/alpha/64
 indigo/alpha/80 :: Default=@prim-color:color/indigo/alpha/80 | Contrast=@prim-color:color/indigo/alpha/80
 indigo/on-solid :: Default=@sys-color:color/white/base | Contrast=@sys-color:color/neutral/800
 indigo/on-solid-muted :: Default=@sys-color:color/white/alpha-88 | Contrast=@sys-color:color/black/alpha-48
-indigo/inverse/solid/450 :: Default=@prim-color:color/indigo/solid/450 | Contrast=@prim-color:color/indigo/solid/300
-indigo/inverse/solid/500 :: Default=@prim-color:color/indigo/solid/500 | Contrast=@prim-color:color/indigo/solid/350
-indigo/inverse/solid/550 :: Default=@prim-color:color/indigo/solid/550 | Contrast=@prim-color:color/indigo/solid/400
+indigo/inverse/solid/450 :: Default=@prim-color:color/indigo/solid/450 | Contrast=@prim-color:color/indigo/solid/250
+indigo/inverse/solid/500 :: Default=@prim-color:color/indigo/solid/500 | Contrast=@prim-color:color/indigo/solid/300
+indigo/inverse/solid/550 :: Default=@prim-color:color/indigo/solid/550 | Contrast=@prim-color:color/indigo/solid/350
 indigo/inverse/alpha/8 :: Default=@prim-color:color/indigo/alpha/8 | Contrast=@prim-color:color/indigo/alpha/8
 indigo/inverse/alpha/16 :: Default=@prim-color:color/indigo/alpha/16 | Contrast=@prim-color:color/indigo/alpha/16
 indigo/inverse/alpha/24 :: Default=@prim-color:color/indigo/alpha/24 | Contrast=@prim-color:color/indigo/alpha/24
@@ -60,9 +60,9 @@ teal/alpha/64 :: Default=@prim-color:color/teal/alpha/64 | Contrast=@prim-color:
 teal/alpha/80 :: Default=@prim-color:color/teal/alpha/80 | Contrast=@prim-color:color/teal/alpha/80
 teal/on-solid :: Default=@sys-color:color/white/base | Contrast=@sys-color:color/neutral/800
 teal/on-solid-muted :: Default=@sys-color:color/white/alpha-88 | Contrast=@sys-color:color/black/alpha-48
-teal/inverse/solid/450 :: Default=@prim-color:color/teal/solid/600 | Contrast=@prim-color:color/teal/solid/300
-teal/inverse/solid/500 :: Default=@prim-color:color/teal/solid/650 | Contrast=@prim-color:color/teal/solid/350
-teal/inverse/solid/550 :: Default=@prim-color:color/teal/solid/700 | Contrast=@prim-color:color/teal/solid/400
+teal/inverse/solid/450 :: Default=@prim-color:color/teal/solid/550 | Contrast=@prim-color:color/teal/solid/250
+teal/inverse/solid/500 :: Default=@prim-color:color/teal/solid/600 | Contrast=@prim-color:color/teal/solid/300
+teal/inverse/solid/550 :: Default=@prim-color:color/teal/solid/650 | Contrast=@prim-color:color/teal/solid/350
 teal/inverse/alpha/8 :: Default=@prim-color:color/teal/alpha/8 | Contrast=@prim-color:color/teal/alpha/8
 teal/inverse/alpha/16 :: Default=@prim-color:color/teal/alpha/16 | Contrast=@prim-color:color/teal/alpha/16
 teal/inverse/alpha/24 :: Default=@prim-color:color/teal/alpha/24 | Contrast=@prim-color:color/teal/alpha/24
@@ -107,9 +107,9 @@ lime/alpha/64 :: Default=@prim-color:color/lime/alpha/64 | Contrast=@prim-color:
 lime/alpha/80 :: Default=@prim-color:color/lime/alpha/80 | Contrast=@prim-color:color/lime/alpha/80
 lime/on-solid :: Default=@sys-color:color/white/base | Contrast=@sys-color:color/neutral/800
 lime/on-solid-muted :: Default=@sys-color:color/white/alpha-88 | Contrast=@sys-color:color/black/alpha-48
-lime/inverse/solid/450 :: Default=@prim-color:color/lime/solid/550 | Contrast=@prim-color:color/lime/solid/400
-lime/inverse/solid/500 :: Default=@prim-color:color/lime/solid/600 | Contrast=@prim-color:color/lime/solid/450
-lime/inverse/solid/550 :: Default=@prim-color:color/lime/solid/650 | Contrast=@prim-color:color/lime/solid/500
+lime/inverse/solid/450 :: Default=@prim-color:color/lime/solid/500 | Contrast=@prim-color:color/lime/solid/350
+lime/inverse/solid/500 :: Default=@prim-color:color/lime/solid/550 | Contrast=@prim-color:color/lime/solid/400
+lime/inverse/solid/550 :: Default=@prim-color:color/lime/solid/600 | Contrast=@prim-color:color/lime/solid/450
 lime/inverse/alpha/8 :: Default=@prim-color:color/lime/alpha/8 | Contrast=@prim-color:color/lime/alpha/8
 lime/inverse/alpha/16 :: Default=@prim-color:color/lime/alpha/16 | Contrast=@prim-color:color/lime/alpha/16
 lime/inverse/alpha/24 :: Default=@prim-color:color/lime/alpha/24 | Contrast=@prim-color:color/lime/alpha/24
@@ -154,9 +154,9 @@ fuchsia/alpha/64 :: Default=@prim-color:color/fuchsia/alpha/64 | Contrast=@prim-
 fuchsia/alpha/80 :: Default=@prim-color:color/fuchsia/alpha/80 | Contrast=@prim-color:color/fuchsia/alpha/80
 fuchsia/on-solid :: Default=@sys-color:color/white/base | Contrast=@sys-color:color/neutral/800
 fuchsia/on-solid-muted :: Default=@sys-color:color/white/alpha-88 | Contrast=@sys-color:color/black/alpha-48
-fuchsia/inverse/solid/450 :: Default=@prim-color:color/fuchsia/solid/550 | Contrast=@prim-color:color/fuchsia/solid/300
-fuchsia/inverse/solid/500 :: Default=@prim-color:color/fuchsia/solid/600 | Contrast=@prim-color:color/fuchsia/solid/350
-fuchsia/inverse/solid/550 :: Default=@prim-color:color/fuchsia/solid/650 | Contrast=@prim-color:color/fuchsia/solid/400
+fuchsia/inverse/solid/450 :: Default=@prim-color:color/fuchsia/solid/500 | Contrast=@prim-color:color/fuchsia/solid/250
+fuchsia/inverse/solid/500 :: Default=@prim-color:color/fuchsia/solid/550 | Contrast=@prim-color:color/fuchsia/solid/300
+fuchsia/inverse/solid/550 :: Default=@prim-color:color/fuchsia/solid/600 | Contrast=@prim-color:color/fuchsia/solid/350
 fuchsia/inverse/alpha/8 :: Default=@prim-color:color/fuchsia/alpha/8 | Contrast=@prim-color:color/fuchsia/alpha/8
 fuchsia/inverse/alpha/16 :: Default=@prim-color:color/fuchsia/alpha/16 | Contrast=@prim-color:color/fuchsia/alpha/16
 fuchsia/inverse/alpha/24 :: Default=@prim-color:color/fuchsia/alpha/24 | Contrast=@prim-color:color/fuchsia/alpha/24
@@ -201,9 +201,9 @@ yellow/alpha/64 :: Default=@prim-color:color/yellow/alpha/64 | Contrast=@prim-co
 yellow/alpha/80 :: Default=@prim-color:color/yellow/alpha/80 | Contrast=@prim-color:color/yellow/alpha/80
 yellow/on-solid :: Default=@sys-color:color/white/base | Contrast=@sys-color:color/neutral/800
 yellow/on-solid-muted :: Default=@sys-color:color/white/alpha-88 | Contrast=@sys-color:color/black/alpha-48
-yellow/inverse/solid/450 :: Default=@prim-color:color/yellow/solid/550 | Contrast=@prim-color:color/yellow/solid/400
-yellow/inverse/solid/500 :: Default=@prim-color:color/yellow/solid/600 | Contrast=@prim-color:color/yellow/solid/450
-yellow/inverse/solid/550 :: Default=@prim-color:color/yellow/solid/650 | Contrast=@prim-color:color/yellow/solid/500
+yellow/inverse/solid/450 :: Default=@prim-color:color/yellow/solid/500 | Contrast=@prim-color:color/yellow/solid/350
+yellow/inverse/solid/500 :: Default=@prim-color:color/yellow/solid/550 | Contrast=@prim-color:color/yellow/solid/400
+yellow/inverse/solid/550 :: Default=@prim-color:color/yellow/solid/600 | Contrast=@prim-color:color/yellow/solid/450
 yellow/inverse/alpha/8 :: Default=@prim-color:color/yellow/alpha/8 | Contrast=@prim-color:color/yellow/alpha/8
 yellow/inverse/alpha/16 :: Default=@prim-color:color/yellow/alpha/16 | Contrast=@prim-color:color/yellow/alpha/16
 yellow/inverse/alpha/24 :: Default=@prim-color:color/yellow/alpha/24 | Contrast=@prim-color:color/yellow/alpha/24

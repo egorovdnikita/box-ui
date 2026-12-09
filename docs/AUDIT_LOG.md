@@ -4,6 +4,10 @@
 
 **Последний аудит-коммит:** `66795bf` (09.12.2026). Следующий аудит — по `git diff 66795bf..HEAD`.
 
+## 2026-12-09 — Тёмная тема на шаг светлее светлой
+
+По уточнению владельца темы должны отличаться, но минимально — на один шаг. ★ Contrast снова зеркалит `solid/*` в `inverse/solid/*`: светлая тема берёт `solid/500`, тёмная `inverse/solid/450` — на шаг светлее. Светлая тема: Default — indigo 500, teal 600, fuchsia 550, lime 550, yellow 550; Contrast — indigo/teal/fuchsia 300, lime/yellow 400. ❖ Theme в тёмной теме снова берёт `color/solid/low` для заливки статуса и `base` для наведения; шаги ❖ Status (positive и warning 550, negative и informative 500) остаются.
+
 ## 2026-12-09 — Акцентные и статусные цвета: один шаг для светлой и тёмной темы
 
 - ★ Contrast: у каждого фирменного цвета один базовый шаг для обеих тем (`solid/500` = `inverse/solid/450`), наведение и нажатие — соседние шаги. Default (белый текст): indigo 450, teal 600, fuchsia 550, lime 550, yellow 550 — вместо тёмных 600–700 у lime, yellow, teal и fuchsia в светлой теме. Contrast (тёмный текст): indigo, teal, fuchsia 300, lime и yellow 400 — светлее прежних 350–400. WCAG по решению владельца не учитываем.

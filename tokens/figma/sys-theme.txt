@@ -27,7 +27,7 @@ accent/content/on-soft/muted :: Light=@brand-color:color/alpha/80 | Dark=@brand-
 accent/content/on-solid/default :: Light=@brand-color:color/on-solid | Dark=@brand-color:color/inverse/on-solid
 accent/content/on-solid/muted :: Light=@brand-color:color/on-solid-muted | Dark=@brand-color:color/inverse/on-solid-muted
 accent/fill/soft :: Light=@brand-color:color/alpha/16 | Dark=@brand-color:color/inverse/alpha/16
-status/fill/solid :: Light=@sys-status:color/solid/base | Dark=@sys-status:color/solid/base
+status/fill/solid :: Light=@sys-status:color/solid/base | Dark=@sys-status:color/solid/low
 status/fill/soft :: Light=@sys-status:color/alpha/16 | Dark=@sys-status:color/alpha/16
 status/content/on-surface/default :: Light=@sys-status:content/on-light | Dark=@sys-status:content/on-dark
 status/content/on-surface/muted :: Light=@sys-status:color/alpha/48 | Dark=@sys-status:color/alpha/48
@@ -46,7 +46,7 @@ interaction/accent/outline/border/hover :: Light=@brand-color:color/alpha/64 | D
 interaction/accent/outline/border/active :: Light=@brand-color:color/alpha/80 | Dark=@brand-color:color/inverse/alpha/80
 interaction/accent/outline/content/default :: Light=@sys-theme:accent/content/on-soft/default | Dark=@sys-theme:accent/content/on-soft/default
 interaction/status/solid/fill/default :: Light=@sys-theme:status/fill/solid | Dark=@sys-theme:status/fill/solid
-interaction/status/solid/fill/hover :: Light=@sys-status:color/solid/low | Dark=@sys-status:color/solid/low
+interaction/status/solid/fill/hover :: Light=@sys-status:color/solid/low | Dark=@sys-status:color/solid/base
 interaction/status/solid/fill/active :: Light=@sys-status:color/solid/high | Dark=@sys-status:color/solid/high
 interaction/status/solid/content/default :: Light=@sys-theme:status/content/on-solid/default | Dark=@sys-theme:status/content/on-solid/default
 interaction/status/soft/fill/default :: Light=@sys-theme:status/fill/soft | Dark=@sys-theme:status/fill/soft

@@ -86,11 +86,13 @@ describe('generated CSS', () => {
     ]) {
       expect(controls, `${selector} is missing`).toContain(selector);
     }
-    // Both themes take the same step since 2026-12-09, so count the hop per
-    // theme block rather than look for a value only one theme has.
-    for (const theme of ['light', 'dark']) {
+    // Each theme block carries its own hop: the dark theme sits one step lighter.
+    for (const [theme, step] of [
+      ['light', 'base'],
+      ['dark', 'low'],
+    ]) {
       const block = controls.split(`[data-theme="${theme}"] [data-box-control] {`)[1]?.split('}')[0] ?? '';
-      expect(block, `${theme} block`).toContain('--status-fill-solid: var(--status-color-solid-base);');
+      expect(block, `${theme} block`).toContain(`--status-fill-solid: var(--status-color-solid-${step});`);
     }
   });
 
