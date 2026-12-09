@@ -968,9 +968,18 @@ export function DocTable({
   const collection = collections[collectionId];
   const multi = collection.modes.length > 1;
   const scopeProp = SCOPE_PROP[collectionId];
-  // A kind icon on every row says nothing when every row is the same kind.
-  // Decided by the whole collection, so filtering never makes it come and go.
-  const mixed = useMemo(() => new Set(collection.variables.map(kindOf)).size > 1, [collection]);
+  // Many groups share one description (every step of a scale, every colour of
+  // a set): it is shown at the first group that has it, not repeated.
+  const shownDescription = useMemo(() => {
+    const seen = new Set<string>();
+    return new Map(
+      groups.map((g) => {
+        const text = g.description && !seen.has(g.description) ? g.description : null;
+        if (g.description) seen.add(g.description);
+        return [g.path.join('/'), text] as const;
+      }),
+    );
+  }, [groups]);
 
   // The table fits its canvas: each column wants its section's natural width
   // (see Sizer) and only the widest give way when they do not all fit (see
@@ -1015,7 +1024,7 @@ export function DocTable({
               <GroupHeading
                 path={group.path}
                 count={group.variables.length}
-                description={group.description}
+                description={shownDescription.get(key) ?? null}
                 collapsed={isCollapsed}
                 onToggle={() => onToggle(key)}
               />
@@ -1045,7 +1054,7 @@ export function DocTable({
                           className={`sb-doc__cell sb-doc__name${flash}`}
                           title={`${v.path} · ${KIND_LABEL[kind]}`}
                         >
-                          {mixed && <KindIcon kind={kind} />}
+                          <KindIcon kind={kind} />
                           <span className="sb-doc__name-label">{nameIn(group, v)}</span>
                         </div>
                         {modes.map((m) => (
