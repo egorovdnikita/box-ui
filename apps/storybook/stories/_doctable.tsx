@@ -1316,10 +1316,13 @@ export function TokenPage({
 
   useEffect(() => {
     openPages.set(collectionId, land);
+    // An alias on another page left a variable to land on. It comes from
+    // outside React (the click before navigation), so it is applied in a
+    // callback, as an external store's update would be, not in the effect body.
     if (pending?.startsWith(`${collectionId}:`)) {
       const path = aliasPath(pending);
       pending = null;
-      land(path);
+      queueMicrotask(() => land(path));
     }
     return () => {
       openPages.delete(collectionId);

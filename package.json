@@ -42,7 +42,7 @@
     "@web3icons/core": "^4.0.62",
     "cryptocurrency-icons": "^0.18.1",
     "eslint": "^9.39.5",
-    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "flag-icons": "^7.8.0",
     "globals": "^17.15.0",
     "prettier": "^3.10.2",
