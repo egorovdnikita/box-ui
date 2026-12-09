@@ -1,7 +1,7 @@
 name: Check
 
-# The same gate as locally: typecheck, lint, format, tests and the Storybook
-# build. Publishing stays manual (`npm run deploy:storybook`).
+# The same gate as locally: build, typecheck, lint, format, tests and the
+# Storybook build. A green run on main publishes Storybook (storybook.yml).
 on:
   push:
     branches: [main]
