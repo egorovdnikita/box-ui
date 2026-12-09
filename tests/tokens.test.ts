@@ -221,6 +221,24 @@ describe('Figma dumps', () => {
     expect(differ).toEqual([]);
   });
 
+  it('carries code syntax for Android and iOS and the scopes of every variable', () => {
+    // The Storybook details panel shows all three platforms and the scopes, as
+    // Figma's edit panel does; Android and iOS follow the Web name (AGENTS.md).
+    const meta = JSON.parse(readFileSync(join(root, 'tokens/figma/meta.json'), 'utf8')) as Record<
+      string,
+      { s: string[][]; v: [string, string, number, string, string, number][] }
+    >;
+    const camel = (css: string) => css.slice(2).replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
+    const off: string[] = [];
+    for (const [id, { s, v }] of Object.entries(meta)) {
+      for (const [path, css, , android, ios, scope] of v) {
+        if (android !== camel(css) || ios.slice(ios.indexOf('.') + 1) !== camel(css) || !Array.isArray(s[scope]))
+          off.push(`${id}/${path}`);
+      }
+    }
+    expect(off).toEqual([]);
+  });
+
   it('puts every variable into a Storybook documentation group', () => {
     // docs.json is kept by hand; a variable outside every group silently drops
     // out of the Storybook table (size/min-width/* once did).

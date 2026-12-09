@@ -429,7 +429,7 @@ export function Segmented<T extends string>({
 }: {
   label: string;
   value: T;
-  options: { value: T; label: string; icon?: string }[];
+  options: { value: T; label: string; icon?: string | ReactNode }[];
   onChange: (value: T) => void;
 }) {
   return (
@@ -443,7 +443,7 @@ export function Segmented<T extends string>({
           className="sb-segmented__item"
           onClick={() => onChange(option.value)}
         >
-          {option.icon && <ChromeIcon name={option.icon} size={14} />}
+          {typeof option.icon === 'string' ? <ChromeIcon name={option.icon} size={14} /> : option.icon}
           {option.label}
         </button>
       ))}

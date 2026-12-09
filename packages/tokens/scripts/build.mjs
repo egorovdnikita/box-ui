@@ -136,15 +136,17 @@ for (const c of collections) if (!LAYERS[c.id]) throw new Error(`Dump "${c.id}" 
 if (ORDER.length !== collections.length) throw new Error('ORDER does not cover every collection');
 
 /**
- * Descriptions and Web code syntax, exported verbatim from Figma next to the
- * value dumps: `{ [collection]: { d: [description…], v: [[path, cssName, d-index]…] } }`.
+ * Descriptions, code syntax on all three platforms and scopes, exported
+ * verbatim from Figma next to the value dumps:
+ * `{ [collection]: { d: [description…], s: [[scope…]…], v: [[path, cssName, d-index, android, ios, s-index]…] } }`.
  */
 const meta = JSON.parse(readFileSync(join(repo, 'tokens', 'figma', 'meta.json'), 'utf8'));
 const info = {};
 for (const c of collections) {
   const m = meta[c.id];
   if (!m) throw new Error(`tokens/figma/meta.json has no entry for "${c.id}"`);
-  for (const [path, css, d] of m.v) info[`${c.id}/${path}`] = { css, description: m.d[d] };
+  for (const [path, css, d, android, ios, s] of m.v)
+    info[`${c.id}/${path}`] = { css, description: m.d[d], android, ios, scopes: m.s[s] };
   for (const path of Object.keys(c.variables))
     if (!info[`${c.id}/${path}`]) throw new Error(`${c.id}/${path} has no code syntax in meta.json`);
   if (m.v.length !== Object.keys(c.variables).length)
@@ -434,7 +436,10 @@ for (const id of ORDER) {
       cssVar: varName(id, path),
       /** The Web code syntax exactly as Figma shows it in Dev Mode. */
       codeSyntax: `var(${info[`${id}/${path}`].css})`,
+      codeSyntaxAndroid: info[`${id}/${path}`].android,
+      codeSyntaxIOS: info[`${id}/${path}`].ios,
       description: info[`${id}/${path}`].description,
+      scopes: info[`${id}/${path}`].scopes,
       values: Object.fromEntries(
         c.modes.map((m) => {
           const value = v.values[m];
@@ -533,8 +538,14 @@ export interface TokenVariable {
   cssVar: string;
   /** Web code syntax as Figma shows it, e.g. \`var(--surface-base-fill-page)\`. */
   codeSyntax: string;
+  /** Android code syntax as Figma shows it, e.g. \`surfaceBaseFillPage\`. */
+  codeSyntaxAndroid: string;
+  /** iOS code syntax as Figma shows it, e.g. \`Color.surfaceBaseFillPage\`. */
+  codeSyntaxIOS: string;
   /** The variable's description in Figma. */
   description: string;
+  /** Figma scopes (where the variable is offered in pickers); empty = hidden wiring. */
+  scopes: string[];
   values: Record<string, { value?: string | number; alias?: string; cssVar?: string; opacity?: number }>;
 }
 export interface TokenCollection {

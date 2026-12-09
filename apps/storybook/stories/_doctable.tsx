@@ -32,13 +32,15 @@ import {
   useCopy,
 } from './_ui';
 import type { ModeGlobals } from './_ui';
+import { FigmaIcon } from './_figma-icons';
 
 /*
- * A token table in the spirit of the documentation pages in Figma: a heading
- * per variable group with the path dimmed and its last segment bright, a name
- * column with the variable's type, one value column per mode, the Web code
- * syntax, and one description for the whole group. It is drawn in Storybook's
- * own chrome; only the swatches and previews are box-ui.
+ * A token table in the spirit of Figma's variables table: a heading per group
+ * with the path dimmed, its last segment bright and the group's description,
+ * a name column with the variable's type, one value column per mode, and a
+ * button that opens the variable's details the way Figma's edit panel does —
+ * description, values, code syntax on all three platforms and scopes. It is
+ * drawn in Storybook's own chrome; only the swatches and previews are box-ui.
  */
 
 type Value = TokenVariable['values'][string];
@@ -113,7 +115,8 @@ function resolveLiteral(variable: TokenVariable, mode: string): string | number 
   return value?.value;
 }
 
-export const KIND_ICON: Record<Kind, string> = { color: 'palette-round', number: 'ruler', string: 'text-square' };
+/** The variable type icon from the Figma specs. */
+export const KindIcon = ({ kind, size = 16 }: { kind: Kind; size?: number }) => <FigmaIcon name={kind} size={size} />;
 const KIND_LABEL: Record<Kind, string> = { color: 'цвет', number: 'число', string: 'строка' };
 
 const slug = (parts: string[]) =>
@@ -259,7 +262,7 @@ function ValueCell({
           title={`${alias} · перейти к переменной`}
           onClick={() => goToToken(alias)}
         >
-          {swatch ?? <Icon name={KIND_ICON[kind]} size={14} iconStyle="linear" />}
+          {swatch ?? <KindIcon kind={kind} size={14} />}
           <span className="sb-doc__chip-label">{target}</span>
           {value.opacity !== undefined && <span className="sb-doc__opacity">{value.opacity} %</span>}
         </button>
@@ -290,24 +293,287 @@ function ValueCell({
   );
 }
 
-function CodeCell({ variable }: { variable: TokenVariable }) {
+/** Figma's scope options per variable type, in the order of its Scope tab. */
+const SCOPE_OPTIONS: Record<
+  Kind,
+  { title: string; items: { scope: string; label: string; children?: { scope: string; label: string }[] }[] }
+> = {
+  color: {
+    title: 'Color scope',
+    items: [
+      {
+        scope: 'ALL_FILLS',
+        label: 'Fill',
+        children: [
+          { scope: 'FRAME_FILL', label: 'Frame' },
+          { scope: 'SHAPE_FILL', label: 'Shape' },
+          { scope: 'TEXT_FILL', label: 'Text' },
+        ],
+      },
+      { scope: 'STROKE_COLOR', label: 'Stroke' },
+      { scope: 'EFFECT_COLOR', label: 'Effects' },
+    ],
+  },
+  number: {
+    title: 'Number scope',
+    items: [
+      { scope: 'CORNER_RADIUS', label: 'Corner radius' },
+      { scope: 'WIDTH_HEIGHT', label: 'Width and height' },
+      { scope: 'GAP', label: 'Gap' },
+      { scope: 'STROKE_FLOAT', label: 'Stroke' },
+      { scope: 'OPACITY', label: 'Layer opacity' },
+      { scope: 'EFFECT_FLOAT', label: 'Effects' },
+      { scope: 'FONT_WEIGHT', label: 'Font weight' },
+      { scope: 'FONT_SIZE', label: 'Font size' },
+      { scope: 'LINE_HEIGHT', label: 'Line height' },
+      { scope: 'LETTER_SPACING', label: 'Letter spacing' },
+      { scope: 'PARAGRAPH_SPACING', label: 'Paragraph spacing' },
+      { scope: 'PARAGRAPH_INDENT', label: 'Paragraph indent' },
+    ],
+  },
+  string: {
+    title: 'String scope',
+    items: [
+      { scope: 'FONT_FAMILY', label: 'Font family' },
+      { scope: 'FONT_STYLE', label: 'Font weight or style' },
+      { scope: 'TEXT_CONTENT', label: 'Text content' },
+    ],
+  },
+};
+
+/** A read-only Figma checkbox: checked, mixed (some children) or clear. */
+function Check({ state, label, nested }: { state: boolean | 'mixed'; label: string; nested?: boolean }) {
+  return (
+    <div
+      className={`sb-var__check${nested ? ' sb-var__check--nested' : ''}`}
+      role="checkbox"
+      aria-checked={state}
+      aria-disabled="true"
+    >
+      <span className="sb-var__box" data-state={String(state)}>
+        {state === true && <Icon name="check" size={12} iconStyle="linear" />}
+        {state === 'mixed' && <span className="sb-var__dash" />}
+      </span>
+      <span>{label}</span>
+    </div>
+  );
+}
+
+function ScopeTab({ variable, kind }: { variable: TokenVariable; kind: Kind }) {
+  const scopes = new Set(variable.scopes);
+  const all = scopes.has('ALL_SCOPES');
+  const has = (scope: string, parent?: string) => all || scopes.has(scope) || (parent ? scopes.has(parent) : false);
+  const options = SCOPE_OPTIONS[kind];
+  return (
+    <div className="sb-var__section">
+      <div className="sb-var__title">{options.title}</div>
+      <Check state={all} label="Show in all supported properties" />
+      {options.items.map((item) => {
+        const children = item.children ?? [];
+        const on = children.filter((c) => has(c.scope, item.scope)).length;
+        const state =
+          has(item.scope) || (children.length > 0 && on === children.length) ? true : on > 0 ? 'mixed' : false;
+        return (
+          <Fragment key={item.scope}>
+            <Check state={state} label={item.label} />
+            {children.map((c) => (
+              <Check key={c.scope} state={has(c.scope, item.scope)} label={c.label} nested />
+            ))}
+          </Fragment>
+        );
+      })}
+    </div>
+  );
+}
+
+const PLATFORMS = [
+  { key: 'web', label: 'Web', code: (v: TokenVariable) => v.codeSyntax },
+  { key: 'android', label: 'Android', code: (v: TokenVariable) => v.codeSyntaxAndroid },
+  { key: 'ios', label: 'iOS', code: (v: TokenVariable) => v.codeSyntaxIOS },
+] as const;
+
+function DetailsTab({
+  variable,
+  kind,
+  modes,
+  multi,
+  scopedIn,
+}: {
+  variable: TokenVariable;
+  kind: Kind;
+  modes: TokenCollection['modes'];
+  multi: boolean;
+  scopedIn: (mode: string) => (node: ReactNode) => ReactNode;
+}) {
   const copy = useCopy();
   const actual = `var(${variable.cssVar})`;
-  const differs = actual !== variable.codeSyntax;
   return (
-    <button
-      type="button"
-      className="sb-doc__code"
-      onClick={() => copy(actual)}
-      title={
-        differs
-          ? `В Figma указано ${variable.codeSyntax}, но это имя уже занято другой переменной — в CSS она называется ${actual}.`
-          : `Скопировать ${actual}`
+    <>
+      <div className="sb-var__section">
+        <div className="sb-var__row">
+          <span className="sb-var__label">Name</span>
+          <span className="sb-var__field sb-var__field--name">{variable.path}</span>
+        </div>
+        <div className="sb-var__row">
+          <span className="sb-var__label">Description</span>
+          <span className="sb-var__field sb-var__field--text">{variable.description || '—'}</span>
+        </div>
+      </div>
+      <div className="sb-var__section">
+        <div className="sb-var__title">Values</div>
+        {modes.map((m) => (
+          <div key={m.slug} className="sb-var__row">
+            <span className="sb-var__label">{multi ? m.name : 'Value'}</span>
+            <span className="sb-var__field sb-var__field--value">
+              <ValueCell
+                variable={variable}
+                value={variable.values[m.slug]}
+                kind={kind}
+                mode={m.slug}
+                scoped={scopedIn(m.slug)}
+              />
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="sb-var__section">
+        <div className="sb-var__title">Code syntax</div>
+        {PLATFORMS.map((p) => {
+          const code = p.code(variable);
+          return (
+            <div key={p.key} className="sb-var__row">
+              <span className="sb-var__label">{p.label}</span>
+              <button
+                type="button"
+                className="sb-var__field sb-var__code"
+                onClick={() => copy(code)}
+                title={`Скопировать ${code}`}
+              >
+                <FigmaIcon name={p.key} size={16} />
+                <span className="sb-var__code-label">{code}</span>
+              </button>
+            </div>
+          );
+        })}
+        {actual !== variable.codeSyntax && (
+          <p className="sb-var__note">
+            В CSS переменная называется <span className="sb-doc__mono">{actual}</span>: имя из Figma занято другой
+            переменной.
+          </p>
+        )}
+      </div>
+      <div className="sb-var__section">
+        <Check state={false} label="Hide from publishing" />
+      </div>
+    </>
+  );
+}
+
+/**
+ * The row's button and the panel it opens: Figma's variable edit panel with
+ * its Details and Scope tabs, read-only. One panel at a time; Escape, the
+ * close button or a click outside closes it.
+ */
+function Details(props: {
+  variable: TokenVariable;
+  kind: Kind;
+  modes: TokenCollection['modes'];
+  multi: boolean;
+  scopedIn: (mode: string) => (node: ReactNode) => ReactNode;
+}) {
+  const anchor = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState<{ left: number; top: number } | null>(null);
+  const [tab, setTab] = useState<'details' | 'scope'>('details');
+
+  useLayoutEffect(() => {
+    if (!at || !panel.current || !anchor.current) return;
+    // Keep the panel on screen: below the button, or above when it does not fit.
+    const rect = anchor.current.getBoundingClientRect();
+    const box = panel.current.getBoundingClientRect();
+    const left = Math.max(8, Math.min(rect.right - box.width, window.innerWidth - box.width - 8));
+    const below = rect.bottom + 6;
+    const top = below + box.height > window.innerHeight - 8 ? Math.max(8, rect.top - box.height - 6) : below;
+    if (left !== at.left || top !== at.top) setAt({ left, top });
+  }, [at, tab]);
+
+  useEffect(() => {
+    if (!at) return;
+    const close = (event: Event) => {
+      if (event instanceof KeyboardEvent && event.key !== 'Escape') return;
+      if (event.type === 'pointerdown') {
+        const target = event.target as Node;
+        if (panel.current?.contains(target) || anchor.current?.contains(target)) return;
       }
-    >
-      <span className="sb-doc__code-label">{actual}</span>
-      {differs && <span className="sb-doc__flag">≠ Figma</span>}
-    </button>
+      setAt(null);
+      if (event instanceof KeyboardEvent) anchor.current?.focus();
+    };
+    const away = () => setAt(null);
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    window.addEventListener('scroll', away, true);
+    window.addEventListener('resize', away);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+      window.removeEventListener('scroll', away, true);
+      window.removeEventListener('resize', away);
+    };
+  }, [at]);
+
+  const open = () => {
+    if (at) return setAt(null);
+    const rect = anchor.current?.getBoundingClientRect();
+    if (rect) setAt({ left: rect.right - 280, top: rect.bottom + 6 });
+  };
+
+  return (
+    <>
+      <button
+        ref={anchor}
+        type="button"
+        className="sb-doc__details"
+        aria-expanded={!!at}
+        aria-haspopup="dialog"
+        onClick={open}
+        title={`${props.variable.path} — описание, значения, code syntax и scope`}
+      >
+        <Icon name="tuning-2" size={16} iconStyle="linear" />
+        <span className="sb-visually-hidden">Подробнее о {props.variable.path}</span>
+      </button>
+      {at &&
+        createPortal(
+          <div
+            ref={panel}
+            className="sb-var"
+            role="dialog"
+            aria-label={props.variable.path}
+            style={{ left: at.left, top: at.top }}
+          >
+            <div className="sb-var__head">
+              <div className="sb-var__tabs" role="tablist">
+                {(['details', 'scope'] as const).map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    role="tab"
+                    aria-selected={tab === t}
+                    className="sb-var__tab"
+                    onClick={() => setTab(t)}
+                  >
+                    {t === 'details' ? 'Details' : 'Scope'}
+                  </button>
+                ))}
+              </div>
+              <button type="button" className="sb-var__close" onClick={() => setAt(null)} title="Закрыть">
+                <Icon name="close" size={16} iconStyle="linear" />
+              </button>
+            </div>
+            {tab === 'details' ? <DetailsTab {...props} /> : <ScopeTab variable={props.variable} kind={props.kind} />}
+          </div>,
+          document.body,
+        )}
+    </>
   );
 }
 
@@ -315,11 +581,14 @@ function CodeCell({ variable }: { variable: TokenVariable }) {
 function GroupHeading({
   path,
   count,
+  description,
   collapsed,
   onToggle,
 }: {
   path: string[];
   count: number;
+  /** The group's description from docs.json, beside its path. */
+  description: string | null;
   collapsed: boolean;
   onToggle: () => void;
 }) {
@@ -344,6 +613,7 @@ function GroupHeading({
           </Fragment>
         ))}
         <span className="sb-doc__heading-count">{count}</span>
+        {description && <span className="sb-doc__heading-description">{description}</span>}
       </span>
     </button>
   );
@@ -545,8 +815,8 @@ function byShape<T extends { v: TokenVariable; value?: Value }>(items: T[]): T[]
 const sectionOf = (collectionId: string) => collectionId.split('-')[0];
 
 /**
- * An invisible first row holding the longest names, values, codes and
- * descriptions of every collection in the section (Primitives, Brand or
+ * An invisible first row holding the longest names and values of every
+ * collection in the section (Primitives, Brand or
  * System) — so the `max-content` columns come out the same on every page of
  * the section and keep their width while the reader filters.
  * Every mode column gets the longest values of any mode, so they are equal.
@@ -556,7 +826,7 @@ const sectionOf = (collectionId: string) => collectionId.split('-')[0];
  */
 function Sizer({ collectionId, modes }: { collectionId: string; modes: TokenCollection['modes'] }) {
   const section = sectionOf(collectionId);
-  const { names, values, codes, descriptions } = useMemo(() => {
+  const { names, values } = useMemo(() => {
     const ids = Object.keys(collections).filter((id) => sectionOf(id) === section);
     const groupsOf = ids.map((id) => groupVariables(id, collections[id].variables));
     const named = groupsOf.flat().flatMap((g) => g.variables.map((v) => ({ v, name: nameIn(g, v) })));
@@ -569,10 +839,6 @@ function Sizer({ collectionId, modes }: { collectionId: string; modes: TokenColl
         }),
       );
     const shown = ids.map(shownIn);
-    const described = groupsOf
-      .flat()
-      .flatMap((g) => (g.description !== null ? [g.description] : g.variables.map((v) => v.description)));
-    const all = ids.flatMap((id) => collections[id].variables);
     return {
       names: longest(named, (n) => n.name),
       // Width depends on what a value is drawn as as much as on its length,
@@ -583,9 +849,6 @@ function Sizer({ collectionId, modes }: { collectionId: string; modes: TokenColl
           ...shown.flatMap((x) => byShape(x).flatMap((same) => longest(same, (y) => y.text, 2))),
         ]),
       ],
-      // Codes are monospace: their length is their width.
-      codes: [...all].sort((a, b) => b.cssVar.length - a.cssVar.length).slice(0, SIZER_PICKS),
-      descriptions: longest(described, (d) => d),
     };
   }, [section]);
 
@@ -595,7 +858,7 @@ function Sizer({ collectionId, modes }: { collectionId: string; modes: TokenColl
         {names.map(({ v, name }) => (
           <div key={v.cssVar} className="sb-doc__cell sb-doc__name">
             {/* Room for the kind icon, which a table shows when it mixes kinds. */}
-            <Icon name={KIND_ICON[kindOf(v)]} size={16} iconStyle="linear" />
+            <KindIcon kind={kindOf(v)} />
             <span className="sb-doc__name-label">{name}</span>
           </div>
         ))}
@@ -609,26 +872,18 @@ function Sizer({ collectionId, modes }: { collectionId: string; modes: TokenColl
           ))}
         </div>
       ))}
+      {/* The details button's column. */}
       <div className="sb-doc__sizer" aria-hidden="true">
-        {codes.map((v) => (
-          <div key={v.cssVar} className="sb-doc__cell">
-            <CodeCell variable={v} />
-          </div>
-        ))}
-      </div>
-      <div className="sb-doc__sizer" aria-hidden="true">
-        {descriptions.map((text, i) => (
-          <div key={i} className="sb-doc__cell sb-doc__description">
-            <span>{text}</span>
-          </div>
-        ))}
+        <div className="sb-doc__cell sb-doc__cell--details">
+          <span className="sb-doc__details" />
+        </div>
       </div>
     </>
   );
 }
 
 /** Roughly the narrowest canvas a table fits without scrolling — only decides where the outline goes. */
-const tableWidth = (modes: number) => 120 + modes * 220 + 340 + 480;
+const tableWidth = (modes: number) => 120 + modes * 220 + 40;
 
 /**
  * Least width of a column, in px. On a phone no table of several modes fits
@@ -674,17 +929,13 @@ function useFittedColumns(layout: string) {
       const natural = sizers.map((sizer) =>
         Math.ceil(Math.max(0, ...[...sizer.children].map((cell) => cell.getBoundingClientRect().width))),
       );
-      // One line of prose would outrun every other column: the description
-      // wants at most half as much again as the widest of the rest.
-      const last = natural.length - 1;
-      natural[last] = Math.min(natural[last], Math.round(Math.max(...natural.slice(0, last)) * 1.5));
       // 1px between columns and 1px each side of the table.
       const room = canvas.clientWidth - (sizers.length + 1);
       const widths = fitColumns(natural, room);
-      // Room left over is shared by every column, not handed to one.
+      // Room left over is shared by every column but the details button's.
       const spare = Math.max(0, room - widths.reduce((sum, width) => sum + width, 0));
-      const each = Math.floor(spare / widths.length);
-      setTemplate(widths.map((width) => `${width + each}px`).join(' '));
+      const each = Math.floor(spare / (widths.length - 1));
+      setTemplate(widths.map((width, i) => `${i === widths.length - 1 ? width : width + each}px`).join(' '));
     };
     update();
     const observer = new ResizeObserver(update);
@@ -726,7 +977,7 @@ export function DocTable({
   // fitColumns); what still does not fit is cut at the column's edge.
   const layoutKey = modes.map((m) => m.slug).join();
   const [table, fitted] = useFittedColumns(layoutKey);
-  const columns = fitted ?? `repeat(${modes.length + 3}, minmax(0, 1fr))`;
+  const columns = fitted ?? `repeat(${modes.length + 1}, minmax(0, 1fr)) 40px`;
   const scroller = useSideScroll(layoutKey);
 
   const scopedIn = (mode: string) => (node: ReactNode) =>
@@ -751,41 +1002,20 @@ export function DocTable({
             {multi ? m.name : 'Value'}
           </div>
         ))}
-        <div className="sb-doc__head">Code syntax</div>
-        <div className="sb-doc__head">Description</div>
+        <div className="sb-doc__head">
+          <span className="sb-visually-hidden">Подробнее</span>
+        </div>
 
         {groups.map((group) => {
           const key = group.path.join('/');
           const isCollapsed = collapsed.has(key);
-          // Figma writes one description per group; where it describes rows
-          // one by one instead, each row shows its variable's own.
-          const shared = group.description !== null;
           const variant = textVariant(group.path);
-          const rows = (variant ? 1 : 0) + group.variables.length;
-          // A shared description spans the group's rows, a row's own sits on
-          // its row; both stay on one line.
-          const description = (row: number, text: string) =>
-            shared && rows > 1 ? (
-              row === 0 && (
-                <div
-                  className="sb-doc__cell sb-doc__description sb-doc__description--group"
-                  // As many lines as the group's rows hold; the rest is cut.
-                  style={{ gridRow: `span ${rows}`, WebkitLineClamp: Math.max(1, Math.floor((rows * 33 - 17) / 17)) }}
-                >
-                  <span>{group.description}</span>
-                </div>
-              )
-            ) : (
-              <div className="sb-doc__cell sb-doc__description">
-                <span>{text}</span>
-              </div>
-            );
-
           return (
             <Fragment key={key}>
               <GroupHeading
                 path={group.path}
                 count={group.variables.length}
+                description={group.description}
                 collapsed={isCollapsed}
                 onToggle={() => onToggle(key)}
               />
@@ -802,13 +1032,10 @@ export function DocTable({
                           <Specimen group={group} variant={variant} mode={m.slug} scoped={scopedIn(m.slug)} />
                         </div>
                       ))}
-                      <div className="sb-doc__cell sb-doc__muted">
-                        <span className="sb-doc__mono">{`.box-text--${variant}`}</span>
-                      </div>
-                      {description(0, '')}
+                      <div className="sb-doc__cell sb-doc__cell--details" />
                     </>
                   )}
-                  {group.variables.map((v, i) => {
+                  {group.variables.map((v) => {
                     const kind = kindOf(v);
                     const flash = focused === v.cssVar ? ' sb-doc__cell--focused' : '';
                     return (
@@ -818,7 +1045,7 @@ export function DocTable({
                           className={`sb-doc__cell sb-doc__name${flash}`}
                           title={`${v.path} · ${KIND_LABEL[kind]}`}
                         >
-                          {mixed && <Icon name={KIND_ICON[kind]} size={16} iconStyle="linear" />}
+                          {mixed && <KindIcon kind={kind} />}
                           <span className="sb-doc__name-label">{nameIn(group, v)}</span>
                         </div>
                         {modes.map((m) => (
@@ -832,10 +1059,15 @@ export function DocTable({
                             />
                           </div>
                         ))}
-                        <div className={`sb-doc__cell${flash}`}>
-                          <CodeCell variable={v} />
+                        <div className={`sb-doc__cell sb-doc__cell--details${flash}`}>
+                          <Details
+                            variable={v}
+                            kind={kind}
+                            modes={collection.modes}
+                            multi={multi}
+                            scopedIn={scopedIn}
+                          />
                         </div>
-                        {description(i + (variant ? 1 : 0), group.description ?? v.description)}
                       </Fragment>
                     );
                   })}
@@ -1146,7 +1378,7 @@ export function TokenPage({
               onChange={(value) => onFilters({ kind: value })}
               options={[
                 { value: '', label: 'все' },
-                ...kinds.map(([k]) => ({ value: k, label: KIND_LABEL[k], icon: KIND_ICON[k] })),
+                ...kinds.map(([k]) => ({ value: k, label: KIND_LABEL[k], icon: <KindIcon kind={k} size={14} /> })),
               ]}
             />
           )}

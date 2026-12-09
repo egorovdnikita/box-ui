@@ -21,6 +21,12 @@
 - Иконки тяжелее 50 КБ на открытой поставке и UI-иконки на геометрии Solar — ждут правок в Figma и `FIGMA_TOKEN`.
 - В разработке, в аудитах не поднимать: Overview, Button, Focus, Cover, Changelog, описание репозитория на GitHub, LICENSE.
 
+## 2026-12-10 — Storybook: панель переменной как в Figma
+
+- Таблицы токенов: колонки Code syntax и Description убраны в панель по кнопке строки — вкладки Details (Name, Description, значения по модам, Code syntax Web · Android · iOS, Hide from publishing) и Scope (скоупы Figma для цвета, числа и строки, только чтение). Описание группы — в её заголовке.
+- Иконки из спецификации Figma (`◉ TOKENS › Primitives`): тип переменной — color, number, string; платформы — Web, Android, iOS.
+- `meta.json`: добавлены Android, iOS и скоупы каждой переменной (`s` и два поля в `v`); сверено с Figma по FNV во всех 17 коллекциях. Модель `@box-ui/tokens`: новые поля `codeSyntaxAndroid`, `codeSyntaxIOS`, `scopes` — non-breaking. Регрессия — тест на Android, iOS и скоупы.
+
 ## 2026-12-09 — Аудит проекта: сокращение без изменений вида
 
 - Breaking (с согласия владельца, визуально без изменений): ★ Contrast — удалены 115 переменных `<цвет>/inverse/*` у indigo, teal, lime, fuchsia, yellow: они совпадали с обычными во всех модах; ★ Color `inverse/*` в этих модах ссылается на обычные (Monochrome без изменений). ❖ Color — удалены неиспользуемые `positive/650`, `warning/650`, `neutral/200`, `neutral/600`, `neutral/700`. Пропали CSS-переменные `--brand-contrast-<цвет>-inverse-*` и `--system-color-…` этих шагов; в коде они не использовались. Итого 1439 переменных (было 1559).

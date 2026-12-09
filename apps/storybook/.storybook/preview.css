@@ -605,37 +605,11 @@ button.sb-select svg {
  * column stays on one line and is cut with an ellipsis. */
 .sb-doc__name-label,
 .sb-doc__chip-label,
-.sb-doc__code-label {
+.sb-var__code-label {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.sb-doc__description {
-  align-items: flex-start;
-  color: var(--sb-text-muted);
-  font-size: 12px;
-}
-
-/* A row's own description is one line, cut with an ellipsis. */
-.sb-doc__description:not(.sb-doc__description--group) > span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* A group's description wraps over the group's rows; what they do not hold
- * is cut (the line count is set inline). */
-.sb-doc__description--group {
-  padding-top: 8px;
-}
-
-.sb-doc__description--group > span {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: inherit;
 }
 
 /* The Sizer's row: no height, nothing to see or reach — only widths. */
@@ -651,11 +625,6 @@ button.sb-select svg {
   width: max-content;
   height: 0;
   overflow: hidden;
-}
-
-/* A row's own description sits on its row; a group's spans the group's rows. */
-.sb-doc__description:not(.sb-doc__description--group) {
-  align-items: center;
 }
 
 .sb-doc__specimen {
@@ -780,37 +749,6 @@ button.sb-select svg {
   color: var(--sb-text);
   font-size: 12px;
   line-height: 1;
-}
-
-.sb-doc__code {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  max-width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--sb-text);
-  font-family: var(--sb-font-code);
-  font-size: 12px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.sb-doc__code:hover {
-  color: var(--sb-accent);
-}
-
-.sb-doc__flag {
-  flex: none;
-  padding: 1px 8px;
-  border-radius: var(--sb-radius-inner);
-  background: color-mix(in srgb, var(--sb-warning) 16%, transparent);
-  color: var(--sb-warning);
-  font-family: var(--sb-font);
-  font-size: 11px;
-  white-space: nowrap;
 }
 
 /* --- outline -------------------------------------------------------------- */
@@ -944,6 +882,226 @@ button.sb-select svg {
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* The group's description, after its count: one line, cut at the table's edge. */
+.sb-doc__heading-description {
+  min-width: 0;
+  margin-left: 12px;
+  overflow: hidden;
+  color: var(--sb-text-muted);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- variable details: Figma's edit panel, read-only ----------------------- */
+
+.sb-doc__cell--details {
+  justify-content: center;
+  padding: 0;
+}
+
+.sb-doc__details {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sb-radius);
+  background: none;
+  color: var(--sb-text-muted);
+  cursor: pointer;
+}
+
+.sb-doc__details:hover,
+.sb-doc__details[aria-expanded='true'] {
+  background: var(--sb-hover);
+  color: var(--sb-text);
+}
+
+.sb-var {
+  position: fixed;
+  z-index: 40;
+  width: 280px;
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius);
+  background: var(--sb-raised-bg);
+  box-shadow: 0 8px 24px var(--sb-shadow);
+  color: var(--sb-text);
+  font-family: var(--sb-font);
+  font-size: 12px;
+}
+
+.sb-var__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 8px 12px;
+  border-bottom: 1px solid var(--sb-border);
+}
+
+.sb-var__tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.sb-var__tab {
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--sb-radius-inner);
+  background: none;
+  color: var(--sb-text-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sb-var__tab[aria-selected='true'] {
+  background: var(--sb-hover);
+  color: var(--sb-text);
+}
+
+.sb-var__close {
+  display: inline-flex;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--sb-radius-inner);
+  background: none;
+  color: var(--sb-text-muted);
+  cursor: pointer;
+}
+
+.sb-var__close:hover {
+  background: var(--sb-hover);
+  color: var(--sb-text);
+}
+
+.sb-var__section {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+
+.sb-var__section + .sb-var__section {
+  border-top: 1px solid var(--sb-border);
+}
+
+.sb-var__title {
+  font-weight: 600;
+}
+
+.sb-var__row {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.sb-var__label {
+  overflow: hidden;
+  color: var(--sb-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-var__field {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  min-height: 28px;
+  padding: 0 8px;
+  border-radius: var(--sb-radius-inner);
+  background: color-mix(in srgb, var(--sb-text) 7%, transparent);
+  box-sizing: border-box;
+}
+
+.sb-var__field--name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-var__field--text {
+  padding-block: 6px;
+  line-height: 16px;
+  white-space: normal;
+}
+
+.sb-var__field--value {
+  overflow: hidden;
+}
+
+.sb-var__field--value .sb-doc__chip {
+  height: 22px;
+  border: 0;
+  padding-left: 0;
+}
+
+.sb-var__code {
+  width: 100%;
+  border: 0;
+  color: var(--sb-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sb-var__code svg {
+  flex: none;
+  color: var(--sb-text-muted);
+}
+
+.sb-var__code:hover {
+  color: var(--sb-accent);
+}
+
+.sb-var__note {
+  margin: 0;
+  color: var(--sb-warning);
+}
+
+.sb-var__check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 24px;
+}
+
+.sb-var__check--nested {
+  padding-left: 24px;
+}
+
+.sb-var__box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--sb-input-border);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.sb-var__box[data-state='true'],
+.sb-var__box[data-state='mixed'] {
+  border-color: var(--sb-accent);
+  background: var(--sb-accent);
+  color: #fff;
+}
+
+.sb-var__dash {
+  width: 8px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
 }
 
 /* --- popover -------------------------------------------------------------- */
@@ -1703,10 +1861,6 @@ button.sb-select svg {
 
   .sb-doc {
     --sb-doc-row: 44px;
-  }
-
-  .sb-doc__code {
-    align-self: stretch;
   }
 
   .sb-doc__chip {

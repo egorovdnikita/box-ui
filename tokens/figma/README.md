@@ -148,24 +148,40 @@ for (const f of fs.readdirSync("tokens/figma").filter(f=>f.endsWith(".txt")).sor
 без записи в `LAYERS`, если два пути претендуют на одно имя CSS-переменной или если алиас
 указывает в пустоту.
 
-## Code syntax и описания — `meta.json`
+## Code syntax, описания и скоупы — `meta.json`
 
-Рядом с дампами значений лежит `meta.json`: для каждой переменной её **Web code syntax** и
-**описание** из Figma, дословно. Из code syntax сборка берёт имя CSS-переменной, поэтому то,
-что разработчик видит в Dev Mode, и есть имя в таблице стилей. Описания показывает Storybook.
+Рядом с дампами значений лежит `meta.json`: для каждой переменной её **code syntax** на трёх
+платформах, **описание** и **скоупы** из Figma, дословно. Из Web code syntax сборка берёт имя
+CSS-переменной, поэтому то, что разработчик видит в Dev Mode, и есть имя в таблице стилей.
+Остальное показывает Storybook в панели переменной — кнопка в конце строки таблицы.
 
 ```
-{ "<коллекция>": { "d": ["описание", …], "v": [["путь", "--css-name", индекс-описания], …] } }
+{ "<коллекция>": {
+    "d": ["описание", …],
+    "s": [["FRAME_FILL", …], …],
+    "v": [["путь", "--css-name", индекс-описания, "android", "Category.ios", индекс-скоупов], …] } }
 ```
 
 Выгрузка на коллекцию (тот же `MAP`, что выше):
 
 ```js
 const col = await figma.variables.getVariableCollectionByIdAsync(ID);
-const all = await figma.variables.getLocalVariablesAsync();
-const vs = col.variableIds.map((id) => all.find((v) => v.id === id));
+const vs = [];
+for (const id of col.variableIds) vs.push(await figma.variables.getVariableByIdAsync(id));
 const d = [...new Set(vs.map((v) => v.description))];
-return JSON.stringify({ d, v: vs.map((v) => [v.name, v.codeSyntax.WEB.slice(4, -1), d.indexOf(v.description)]) });
+const sk = [...new Set(vs.map((v) => JSON.stringify(v.scopes)))];
+return JSON.stringify({
+  d,
+  s: sk.map((x) => JSON.parse(x)),
+  v: vs.map((v) => [
+    v.name,
+    v.codeSyntax.WEB.slice(4, -1),
+    d.indexOf(v.description),
+    v.codeSyntax.ANDROID,
+    v.codeSyntax.iOS,
+    sk.indexOf(JSON.stringify(v.scopes)),
+  ]),
+});
 ```
 
 Сверка — та же FNV-сумма, но по `JSON.stringify` объекта коллекции: в Figma от результата
@@ -175,9 +191,9 @@ return JSON.stringify({ d, v: vs.map((v) => [v.name, v.codeSyntax.WEB.slice(4, -
 
 ## Группы таблиц документации — `docs.json`
 
-Таблицы в Storybook сгруппированы так же, как таблицы на страницах документации в Figma, и
-показывают те же описания групп — не описания отдельных переменных. `docs.json` хранит их
-дословно, в порядке страницы:
+Таблицы в Storybook сгруппированы по `docs.json`: путь группы и её общее описание, которое
+стоит в заголовке группы (описание отдельной переменной — в её панели). Файл ведётся вручную,
+в порядке страницы:
 
 ```
 { "<коллекция>": [["<путь заголовка группы>", "описание группы" | null], …] }
