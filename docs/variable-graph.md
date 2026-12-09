@@ -7,30 +7,33 @@
 
 ```
 ◉ Primitives · Color       585 ─┐
-◉ Primitives · Spacing      29  │
-◉ Primitives · Rounding     31  ├─ сырые литералы, одна мода «Value»
-◉ Primitives · Size         29  │
-◉ Primitives · Typography   75 ─┘
+◉ Primitives · Spacing      48  │
+◉ Primitives · Rounding     50  ├─ сырые литералы, одна мода «Value»
+◉ Primitives · Size         48  │
+◉ Primitives · Typography  115 ─┘
     │
-    ├─ ◑ System · Color       76   именованные роли над палитрой
+    ├─ ◑ System · Color       71   именованные роли над палитрой
     │      │
     │      └─ ◑ System · Status    11  [data-status]  Positive · Warning · Negative · Information
     │               │
-    ├─ ☯︎ Brand · Contrast    282   [data-contrast]  Default · Contrast
+    ├─ ☯︎ Brand · Contrast    167   [data-contrast]  Default · Contrast
     │      │
     │      └─ ☯︎ Brand · Color   47   [data-accent]  Indigo · Teal · Lime · Fuchsia · Yellow · Monochrome
     │      │        │
-    │      └────────┴─ ◑ System · Theme   96  [data-theme]  Light · Dark
+    │      └────────┴─ ◑ System · Theme   98  [data-theme]  Light · Dark
     │                        │
-    │                        └─ ◑ Controls · Appearance  36  [data-appearance]  Solid · Soft · Outline · Ghost
+    │                        └─ ◑ Controls · Appearance  40  [data-appearance]  Solid · Soft · Outline · Ghost
     │                                   │
     │                                   └─ ◑ Controls · State  16  [data-state]
     │                                            Default · Hover · Active · Disabled
-    ├─ ☯︎ Brand · Rounding     11   [data-radius]      Low · Medium · High · Full
+    ├─ ☯︎ Brand · Rounding     18   [data-radius]      Low · Medium · High · Full
     ├─ ☯︎ Brand · Typography    2   [data-font]        Inter · Display · Tight · Variable
     ├─ ☯︎ Brand · Icon          1   [data-icon-style]  Bold … Outline
     │
-    └─ ◑ System · Responsive  73   [data-device]      LG · MD · SM · XS
+    └─ ◑ System · Responsive  82   [data-device]      LG · MD · SM · XS
+           │
+           └─ ◑ System · Position  40  [data-position]  Single · Row First · Row Last ·
+                                            Column First · Column Last · Middle
 ```
 
 Один цвет от начала до конца:
@@ -66,18 +69,19 @@
 
 ## Переключатели
 
-| Атрибут           | Коллекция Figma       | Значения                                                         | По умолчанию |
-| ----------------- | --------------------- | ---------------------------------------------------------------- | ------------ |
-| `data-theme`      | System · Theme        | `light` `dark`                                                   | `light`      |
-| `data-accent`     | Brand · Color         | `indigo` `teal` `lime` `fuchsia` `yellow` `monochrome`           | `indigo`     |
-| `data-contrast`   | Brand · Contrast      | `default` `contrast` — контрастная версия цвета, контент чёрный  | `default`    |
-| `data-radius`     | Brand · Rounding      | `low` `medium` `high` `full`                                     | `low`        |
-| `data-font`       | Brand · Typography    | `inter` `inter-display` `inter-tight` `inter-variable`           | `inter`      |
-| `data-device`     | System · Responsive   | `lg` `md` `sm` `xs`                                              | `lg`         |
-| `data-status`     | System · Status       | `positive` `warning` `negative` `information`                    | `positive`   |
-| `data-appearance` | Controls · Appearance | `solid` `soft` `outline` `ghost`                                 | `solid`      |
-| `data-state`      | Controls · State      | `default` `hover` `active` `disabled`                            | `default`    |
-| `data-icon-style` | Brand · Icon          | `bold` `bold-duotone` `broken` `line-duotone` `linear` `outline` | `bold`       |
+| Атрибут           | Коллекция Figma       | Значения                                                              | По умолчанию |
+| ----------------- | --------------------- | --------------------------------------------------------------------- | ------------ |
+| `data-theme`      | System · Theme        | `light` `dark`                                                        | `light`      |
+| `data-accent`     | Brand · Color         | `indigo` `teal` `lime` `fuchsia` `yellow` `monochrome`                | `indigo`     |
+| `data-contrast`   | Brand · Contrast      | `default` `contrast` — контрастная версия цвета, контент чёрный       | `default`    |
+| `data-radius`     | Brand · Rounding      | `low` `medium` `high` `full`                                          | `low`        |
+| `data-font`       | Brand · Typography    | `inter` `inter-display` `inter-tight` `inter-variable`                | `inter`      |
+| `data-device`     | System · Responsive   | `lg` `md` `sm` `xs`                                                   | `lg`         |
+| `data-status`     | System · Status       | `positive` `warning` `negative` `information`                         | `positive`   |
+| `data-appearance` | Controls · Appearance | `solid` `soft` `outline` `ghost`                                      | `solid`      |
+| `data-state`      | Controls · State      | `default` `hover` `active` `disabled`                                 | `default`    |
+| `data-icon-style` | Brand · Icon          | `bold` `bold-duotone` `broken` `line-duotone` `linear` `outline`      | `bold`       |
+| `data-position`   | System · Position     | `single` `row-first` `row-last` `column-first` `column-last` `middle` | `single`     |
 
 `data-state` руками обычно не выставляют: `@box-ui/tokens/css/controls.css` отображает моды
 этой коллекции на `:hover`, `:active` и `:disabled` для любого элемента с атрибутом

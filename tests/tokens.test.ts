@@ -138,6 +138,20 @@ describe('Figma dumps', () => {
   const collections = parseDumps(join(root, 'tokens/figma'));
   const byId = Object.fromEntries(collections.map((c) => [c.id, c]));
 
+  it('quotes the current variable and collection counts in the docs', () => {
+    // These numbers went stale twice; the dumps are the source of truth.
+    const total = collections.reduce((n, c) => n + Object.keys(c.variables).length, 0);
+    for (const file of ['README.md', 'packages/tokens/README.md']) {
+      const text = readFileSync(join(root, file), 'utf8').replace(/\s+/g, ' ');
+      expect(text, file).toContain(`${total} переменных в ${collections.length} коллекциях`);
+    }
+    const table = readFileSync(join(root, 'tokens/figma/README.md'), 'utf8');
+    for (const c of collections) {
+      const row = table.match(new RegExp(`\\| \`${c.id}\\.txt\`\\s*\\|[^|]*\\|\\s*(\\d+)\\s*\\|`));
+      expect(row?.[1], `${c.id} in tokens/figma/README.md`).toBe(String(Object.keys(c.variables).length));
+    }
+  });
+
   it('parses every collection in the Figma file', () => {
     expect(collections.map((c) => c.id).sort()).toEqual([
       'brand-color',

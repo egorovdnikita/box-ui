@@ -1,7 +1,7 @@
 # @box-ui/tokens
 
-Дизайн-токены, сгенерированные из переменных Figma «Foundation – Core» — 1139 переменных
-в 15 коллекциях.
+Дизайн-токены, сгенерированные из переменных Figma «Foundation – Core» — 1439 переменных
+в 17 коллекциях.
 
 ```bash
 npm run build -w @box-ui/tokens
