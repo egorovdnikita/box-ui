@@ -14,7 +14,7 @@ import { SELECT_STORY } from 'storybook/internal/core-events';
 import { Icon, ICON_STYLES, type IconStyle } from '@box-ui/icons';
 import { Text, type TextVariant } from '@box-ui/react';
 import { model, type TokenCollection, type TokenVariable } from '@box-ui/tokens';
-import figmaGroups from '../../../tokens/figma/docs.json';
+import docGroups from '../../../tokens/figma/docs.json';
 import {
   Counts,
   Empty,
@@ -67,21 +67,21 @@ export const STORY_OF: Record<string, string> = {
   'prim-rounding': 'tokens-primitives--rounding',
   'prim-spacing': 'tokens-primitives--spacing',
   'prim-size': 'tokens-primitives--size',
-  'brand-type': 'tokens-brand--typography',
-  'brand-rounding': 'tokens-brand--rounding',
   'brand-color': 'tokens-brand--color',
   'brand-contrast': 'tokens-brand--contrast',
+  'brand-rounding': 'tokens-brand--rounding',
+  'brand-type': 'tokens-brand--typography',
   'brand-icon': 'tokens-brand--icon',
   'sys-color': 'tokens-system--color',
-  'sys-status': 'tokens-system--status',
   'sys-theme': 'tokens-system--themes',
   'sys-appearance': 'tokens-system--appearance',
   'sys-state': 'tokens-system--state',
+  'sys-status': 'tokens-system--status',
   'sys-responsive': 'tokens-system--responsive',
   'sys-position': 'tokens-system--position',
 };
 
-/** Collections in the order of the sidebar: Primitives, Brand, System. */
+/** Collections in the order of the sidebar and of the Figma spec cards. */
 export const COLLECTION_ORDER = Object.keys(STORY_OF);
 
 function find(alias: string): { collection: string; variable: TokenVariable } | null {
@@ -415,24 +415,24 @@ function Specimen({
 export interface DocGroup {
   path: string[];
   variables: TokenVariable[];
-  /** The group's description from the Figma table; null where Figma describes each row. */
+  /** The group's description from docs.json; null where each variable's own description is shown. */
   description: string | null;
 }
 
 /**
- * The groups of each documentation table in Figma — heading path and the one
- * description written for the group — in the order the Figma page has them.
- * Exported from the file next to the value dumps (tokens/figma/docs.json).
+ * The groups of each collection's table — heading path and the one description
+ * written for the group — kept by hand in tokens/figma/docs.json next to the
+ * value dumps. tests/tokens.test.ts fails when a variable lands in no group.
  */
-const FIGMA_GROUPS = figmaGroups as unknown as Record<string, [string, string | null][]>;
+const DOC_GROUPS = docGroups as unknown as Record<string, [string, string | null][]>;
 
 /**
- * Groups variables the way the Figma table does: each one goes to the deepest
- * Figma group whose heading is a prefix of its path, groups keep Figma's order,
+ * Groups variables by docs.json: each one goes to the deepest
+ * group whose heading is a prefix of its path, groups keep docs.json's order,
  * rows keep the variables' order.
  */
 export function groupVariables(collectionId: string, variables: TokenVariable[]): DocGroup[] {
-  const defs = FIGMA_GROUPS[collectionId] ?? [];
+  const defs = DOC_GROUPS[collectionId] ?? [];
   const groups = defs.map(([path, description]) => ({
     path: path.split('/'),
     variables: [] as TokenVariable[],

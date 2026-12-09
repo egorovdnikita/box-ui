@@ -5,32 +5,33 @@ import { tokenStory } from './_story';
 const meta: Meta = { id: 'tokens-system', title: 'Tokens/System' };
 export default meta;
 
-// Each lead is the text of the page's card in Figma, verbatim.
+// Stories follow the order of the Figma spec cards. Export names stay as they
+// were so the story URLs do not change.
 
 export const Color = tokenStory(
   'sys-color',
   'Color',
   'Базовая палитра семантических цветов — бренд, нейтральные и статусные оттенки, на которые ссылается слой Mode.',
 );
-export const Status = tokenStory(
-  'sys-status',
-  'Status',
-  'Семантические статусные цвета для позитивных, предупреждающих, негативных и информационных состояний.',
-);
 export const Themes = tokenStory(
   'sys-theme',
-  'Themes',
+  'Theme',
   'Семантический слой цвета с режимами Light и Dark: фоны, контент и состояния, привязанные к палитре через алиасы.',
 );
 export const Appearance = tokenStory(
   'sys-appearance',
-  'Controls ・ Appearance',
+  'Appearance',
   'Семантические цвета контролов для вариантов Solid, Soft и Outline — с учётом текущей темы и бренда.',
 );
 export const State = tokenStory(
   'sys-state',
-  'Controls ・ State',
+  'State',
   'Семантические токены для элементов управления — заливка, контент и обводка в состояниях default, hover, active и disabled.',
+);
+export const Status = tokenStory(
+  'sys-status',
+  'Status',
+  'Семантические статусные цвета для позитивных, предупреждающих, негативных и информационных состояний.',
 );
 export const Responsive = tokenStory(
   'sys-responsive',
@@ -41,5 +42,5 @@ export const Responsive = tokenStory(
 export const Position = tokenStory(
   'sys-position',
   'Position',
-  'Скругления углов по месту элемента в группе: у края группы — полное, внутри — без скругления. Один элемент — Single.',
+  'Скругления углов по месту элемента в группе: у края группы — скругление шага, внутри — без скругления. Один элемент — Single.',
 );
