@@ -1,0 +1,9 @@
+{
+  "name": "Box UI · Обновить все таблицы",
+  "id": "box-ui-variable-tables",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}
