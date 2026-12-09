@@ -19,6 +19,7 @@
 - Ширина Icon Button не привязана к токену; компонентные токены и счётчик в кнопке не делаем; `ghost` есть только в коде.
 - Штатная палитра Storybook: приглушённый текст 4.01:1 (счётчики в заголовках документации 3.77:1 — исключены из `color-contrast` в тестах историй), выбранный пункт переключателя 2.78:1.
 - `@iconify-json/solar` закреплён на 1.2.6 и исключён из Dependabot: UI-иконки Figma нарисованы по нему, 1.2.18 перерисовал ~130 иконок. Обновлять только вместе с Figma.
+- TypeScript остаётся на 6.x и 7 исключён из Dependabot, пока typescript-eslint не поддерживает TypeScript 7.
 - Тест истории Button в a11y-режиме `todo`: белый на Indigo 500 — 4.46:1 (решение о фирменных заливках выше).
 - Иконки тяжелее 50 КБ на открытой поставке и UI-иконки на геометрии Solar — ждут правок в Figma и `FIGMA_TOKEN`.
 - В разработке, в аудитах не поднимать: Overview, Button, Focus, Cover, Changelog, описание репозитория на GitHub, LICENSE.
@@ -31,6 +32,7 @@
 - Тесты историй в CI — `9424a01`: `@storybook/addon-vitest`, 24 истории в headless Chromium (рендер, `play`, axe с `test: 'error'`), `npm run test:stories` входит в `check`. CI зелёный.
 - Шапка боковой панели Storybook — текст «Box UI · Open Source Design System» вместо логотипа (`30c6dbb`).
 - Версия 0.3.0 и релиз `v0.3.0` с перечнем breaking-изменений с 0.2.0.
+- Мажорные обновления Dependabot #9–#12 — своими коммитами: svgo 4 (`7a0412b`, выгрузка из Figma явно с `removeViewBox` — результат сверен с файлом в репо), eslint-plugin-react-hooks 7 (`6a4b4de`, переход по алиасу между страницами в колбэке — проверен в Storybook), eslint 10 (`1cd219c`, `@eslint/js` явно), TypeScript 6.0 вместо 7 (`b400132`, `noUncheckedSideEffectImports: false`).
 
 ## 2026-12-10 · `19da3a7` — полный аудит кода и архитектуры
 
