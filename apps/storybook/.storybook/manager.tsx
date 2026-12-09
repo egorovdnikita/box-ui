@@ -3,18 +3,23 @@ import { addons } from 'storybook/manager-api';
 import { themes } from 'storybook/theming';
 
 /**
- * The sidebar carries the box-ui logo from Foundation – Core (⌘ Overview, the
- * Badge frame, 116×32, drawn at 28 px high) instead of a text title — the name
- * is already in the logo — and links to the source. The wordmark is white in
- * Figma; the light Storybook theme gets it in its text colour
- * (public/logo-light.svg). The gradient mark is the same in both.
+ * The sidebar header is text, not a logo: the name and, under it, what the
+ * project is — smaller and in the theme's muted text colour. With `brandImage`
+ * set to null Storybook renders `brandTitle` as HTML (its documented way to
+ * style the title), linked to the source.
  */
 function themeFor(mode: string) {
-  const dark = mode === 'dark';
+  const base = mode === 'dark' ? themes.dark : themes.light;
   return {
-    ...(dark ? themes.dark : themes.light),
-    brandTitle: 'box-ui',
-    brandImage: dark ? './logo-dark.svg' : './logo-light.svg',
+    ...base,
+    brandTitle:
+      '<span style="display:flex;flex-direction:column;gap:2px;line-height:1.25">' +
+      `<span style="font-size:16px;font-weight:700;color:${base.textColor}">Box UI</span>` +
+      `<span style="font-size:12px;font-weight:400;color:${base.textMutedColor}">Open Source Design System</span>` +
+      '</span>',
+    // null, not undefined: undefined draws Storybook's own logo. The runtime
+    // checks for null; its types only list string | undefined.
+    brandImage: null as unknown as string,
     brandUrl: 'https://github.com/egorovdnikita/box-ui',
     brandTarget: '_blank',
   };
