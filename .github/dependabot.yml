@@ -14,6 +14,10 @@ updates:
       # the newest Node: @types/node 26 would offer APIs Node 22–24 lack.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # The UI icons in Figma were drawn from Solar 1.2.6. Solar 1.2.18 redrew
+      # ~130 of them (Volume, CPU, Laptop…) and hid Volume Cross, so a newer
+      # Solar would drift from Figma. Stays pinned until Figma moves.
+      - dependency-name: '@iconify-json/solar'
     groups:
       storybook:
         patterns:
