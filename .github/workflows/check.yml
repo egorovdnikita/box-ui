@@ -25,6 +25,9 @@ jobs:
           cache: npm
       # `prepare` builds the tokens, icons and llms.txt on install.
       - run: npm ci
+      # Headless Chromium for the story tests (`npm run test:stories`): every
+      # story renders, its `play` passes and axe finds no violations.
+      - run: npx playwright install --with-deps chromium-headless-shell
       - run: npm run check
       # What the packages ship: a known vulnerability in a runtime dependency
       # fails the build. Dev tooling is left to Dependabot.

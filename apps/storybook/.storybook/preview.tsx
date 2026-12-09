@@ -117,6 +117,15 @@ const preview: Preview = {
     controls: { disable: true },
     actions: { disable: true },
     interactions: { disable: true },
+    // An axe violation fails the story's test (`npm run test:stories`), not
+    // only shows up in the Accessibility tab.
+    // The token counts beside doc headings use Storybook's own muted text
+    // colour (3.77:1 at 11px), as the rest of its chrome does; they are left out
+    // of the contrast rule rather than repainted unlike Storybook.
+    a11y: {
+      test: 'error',
+      config: { rules: [{ id: 'color-contrast', selector: '*:not(.sb-doc__heading-count)' }] },
+    },
   },
 };
 

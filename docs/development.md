@@ -15,18 +15,25 @@ npm run build:storybook
 ## Проверки
 
 ```bash
-npm run check   # typecheck + lint + format:check + тесты + сборка Storybook
+npm run check   # typecheck + lint + format:check + тесты + тесты историй + сборка Storybook
 ```
 
 Части запускаются и по отдельности: `typecheck`, `lint` (`lint:fix`), `format`
-(`format:check`), `test` (`test:watch`). Тот же `npm run check` запускает CI
+(`format:check`), `test` (`test:watch`), `test:stories`. Тот же `npm run check` запускает CI
 ([`.github/workflows/check.yml`](../.github/workflows/check.yml)) на каждый пуш в `main` и на
 каждый pull request, а после него — `npm audit --omit=dev`: известная уязвимость в
 поставляемой зависимости роняет сборку. Обновления зависимостей приносит Dependabot
 ([`.github/dependabot.yml`](../.github/dependabot.yml)): npm раз в неделю группами, GitHub
-Actions раз в месяц.
+Actions раз в месяц. `@iconify-json/solar` закреплён на 1.2.6 и исключён из Dependabot:
+UI-иконки в Figma нарисованы по этой версии, а 1.2.18 перерисовал около 130 из них.
 
-81 тест — про то, что может тихо испортиться:
+`test:stories` — каждая история как тест (`@storybook/addon-vitest`, headless Chromium):
+история рендерится, её `play` проходит, axe не находит нарушений. Перед первым запуском
+нужен браузер: `npx playwright install chromium-headless-shell`. Исключения a11y: белый на
+Indigo 500 у Button (4.46:1, решение Figma — история в режиме `todo`) и счётчики в
+заголовках документации (приглушённый цвет самого Storybook).
+
+90 тестов — про то, что может тихо испортиться:
 
 - **Конвейер токенов.** Каждый `var()` в сгенерированном CSS обязан попасть в существующую
   переменную: переход, ведущий в никуда, — это прозрачный цвет или схлопнутая длина, и до

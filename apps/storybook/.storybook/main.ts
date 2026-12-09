@@ -18,7 +18,7 @@ const config: StorybookConfig = {
   ],
   // llms.txt is served from the site root, the way vkui.io publishes theirs.
   staticDirs: ['../public'],
-  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-designs'],
+  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-designs', '@storybook/addon-vitest'],
   // Backgrounds would fight the Тема mode, which already repaints the page.
   features: {
     backgrounds: false,
