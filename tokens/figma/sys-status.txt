@@ -1,9 +1,9 @@
 # collection: sys-status
 # figma: ❖ Status
 # modes: Positive, Warning, Negative, Information
-color/solid/low :: Positive=@sys-color:color/positive/550 | Warning=@sys-color:color/warning/550 | Negative=@sys-color:color/negative/450 | Information=@sys-color:color/informative/450
-color/solid/base :: Positive=@sys-color:color/positive/600 | Warning=@sys-color:color/warning/600 | Negative=@sys-color:color/negative/500 | Information=@sys-color:color/informative/500
-color/solid/high :: Positive=@sys-color:color/positive/650 | Warning=@sys-color:color/warning/650 | Negative=@sys-color:color/negative/550 | Information=@sys-color:color/informative/550
+color/solid/low :: Positive=@sys-color:color/positive/500 | Warning=@sys-color:color/warning/500 | Negative=@sys-color:color/negative/450 | Information=@sys-color:color/informative/450
+color/solid/base :: Positive=@sys-color:color/positive/550 | Warning=@sys-color:color/warning/550 | Negative=@sys-color:color/negative/500 | Information=@sys-color:color/informative/500
+color/solid/high :: Positive=@sys-color:color/positive/600 | Warning=@sys-color:color/warning/600 | Negative=@sys-color:color/negative/550 | Information=@sys-color:color/informative/550
 color/alpha/16 :: Positive=@sys-color:color/positive/alpha-16 | Warning=@sys-color:color/warning/alpha-16 | Negative=@sys-color:color/negative/alpha-16 | Information=@sys-color:color/informative/alpha-16
 color/alpha/24 :: Positive=@sys-color:color/positive/alpha-24 | Warning=@sys-color:color/warning/alpha-24 | Negative=@sys-color:color/negative/alpha-24 | Information=@sys-color:color/informative/alpha-24
 color/alpha/48 :: Positive=@sys-color:color/positive/alpha-48 | Warning=@sys-color:color/warning/alpha-48 | Negative=@sys-color:color/negative/alpha-48 | Information=@sys-color:color/informative/alpha-48
