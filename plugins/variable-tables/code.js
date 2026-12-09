@@ -202,12 +202,18 @@ async function updateTables(widgetId, updateCurrent) {
     const metadata = { id: table.id, name: table.name, modes: table.modes };
     const blocks = {};
     for (let i = 0; i < rows.length; i += 16) blocks[i / 16] = rows.slice(i, i + 16);
-    const state = { table: Object.assign(metadata, { blocks: Object.keys(blocks).length }) };
+    let hash = 2166136261;
+    const serialized = JSON.stringify(table);
+    for (let i = 0; i < serialized.length; i++) hash = Math.imul(hash ^ serialized.charCodeAt(i), 16777619);
+    const state = { table: Object.assign(metadata, { blocks: Object.keys(blocks).length, signature: '1/' + hash }) };
     const maps = { blocks, pages: {}, positions: {} };
     let node = owners.get(table.id);
     if (node) owners.delete(table.id);
     else node = unused.pop();
     if (node) {
+      const saved = node.widgetSyncedState.table;
+      if (saved && saved.signature === state.table.signature && node.width === tableWidth(table) && node.height > 44)
+        continue;
       if (node.id === widgetId) updateCurrent(state.table, blocks);
       else node.setWidgetSyncedState(state, maps);
       if (!firstLayout) right = Math.max(right, node.x + tableWidth(table) + 144);
@@ -226,9 +232,10 @@ async function updateTables(widgetId, updateCurrent) {
     }
     node.setPluginData('collection', table.id);
     node.name = table.name;
+    // Дать редактору обработать изменения одной коллекции перед следующей.
+    await new Promise((resolve) => setTimeout(resolve, 100));
   }
-  // Дождаться отрисовки клонов до завершения события или удаления стартового экземпляра.
-  await new Promise((resolve) => setTimeout(resolve, 1500));
+
   if (tables.length) for (const node of [...owners.values(), ...unused]) node.remove();
   else
     for (const node of peers) {
@@ -253,9 +260,6 @@ function VariableTables() {
       figma.notify('Не удалось обновить таблицы: ' + e.message, { error: true });
     }
   }
-  figma.widget.useEffect(() => {
-    if (!table) figma.widget.waitForTask(refresh());
-  });
   usePropertyMenu([{ itemType: 'action', propertyName: 'sync', tooltip: 'Обновить все таблицы' }], refresh);
   if (!table || table.empty)
     return h(
