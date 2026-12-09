@@ -4,13 +4,13 @@
 
 ## Источники
 
-| Что                                       | Где                                                                                                      |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Figma                                     | Foundation – Core, fileKey `gbgGmuUBQ7sIfL256KaDXX` — источник правды для токенов, иконок и документации |
-| Код                                       | этот репозиторий                                                                                         |
-| Storybook                                 | https://egorovdnikita.github.io/box-ui/                                                                  |
-| Аудит и открытые пункты                   | `docs/audits/2026-10-21-foundation-core.md`                                                              |
-| Синхронизация таблиц документации в Figma | скилл `.claude/skills/sync-variable-documentation`                                                       |
+| Что                                   | Где                                                                                                      |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Figma                                 | Foundation – Core, fileKey `gbgGmuUBQ7sIfL256KaDXX` — источник правды для токенов, иконок и документации |
+| Код                                   | этот репозиторий                                                                                         |
+| Storybook                             | https://egorovdnikita.github.io/box-ui/                                                                  |
+| Аудит и открытые пункты               | `docs/audits/2026-10-21-foundation-core.md`                                                              |
+| Синхронизация спецификаций переменных | скилл `.claude/skills/sync-variable-documentation`                                                       |
 
 Для работы с Figma нужен подключённый Figma MCP (`use_figma`). Перед первым вызовом `use_figma` загрузить скилл figma-use: через плагин Figma или ресурс `skill://figma/figma-use/SKILL.md`.
 
@@ -52,7 +52,9 @@
 
 Граф алиасов: Primitives → System · Color → Brand · Contrast → Brand · Color → Theme → Appearance → State; Status ← System · Color, Theme ← Status; Responsive ← Primitives, Brand · Rounding / Typography; Position ← Responsive (`rounding/base/*`). System · Color по факту — фундамент _под_ Brand (именованные шкалы и ахроматика для Monochrome). Brand · Contrast ссылается только на Primitives и System · Color, Brand · Color — только на Brand · Contrast, остальной Brand — на Primitives.
 
-Страницы Figma: `⌘ Overview` · `◉ PRIMITIVES` · `☯︎ BRAND` · `◑ SYSTEM` · `★ ICONS` (Master, System, Flags, Payments, Brands, Tech) · `❖ COMPONENTS` (Button, Icon Button) · `File` (masters DocTable) · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
+Страницы Figma: `⌘ Overview` · `◉ PRIMITIVES` · `☯︎ BRAND` · `◑ SYSTEM` · `★ ICONS` (Master, System, Flags, Payments, Brands, Tech) · `❖ COMPONENTS` (Button, Icon Button) · `File` · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
+
+Спецификации переменных — по одной на слой: Primitives на `◉ PRIMITIVES › Color`, Brand на `☯︎ BRAND`, System на `◑ SYSTEM`; карточка на коллекцию, строка на группу. Они собраны из обычных фреймов без компонентов, все отступы, скругления, размеры и цвета привязаны к токенам. Старые табличные подстраницы на DocTable — архив: компоненты DocTable удалены, таблицы не обновляются.
 
 Настройки страницы (панель Page, без выделения) — одинаковые на всех страницах, кроме `Cover` и `File`, и обязательны для новой: фон `#1E1E1E`, моды ★ Color = Indigo, ★ Contrast = Default, ★ Icon = Bold, ★ Rounding = Low, ★ Typography = Inter, ❖ Theme = Dark.
 
@@ -75,7 +77,7 @@
 2. **План** с перечнем путей и пометкой breaking / non-breaking. Breaking — только после «да».
 3. **Figma:** одна запись на коллекцию или страницу; вернуть ID изменённого.
 4. **Проверка Figma:** битых алиасов 0, `ALL_SCOPES` 0, WEB уникален, у новых переменных code syntax ×3 и описание.
-5. **Документация в Figma** — по скиллу `sync-variable-documentation`: обновить затронутые таблицы и сверить **данные ячеек** с Variables (в ячейке моды — прямая цель алиаса полным именем, Code syntax = `codeSyntax.WEB`), найти старые имена в текстах на всех страницах; скриншот изменённой таблицы.
+5. **Документация в Figma** — по скиллу `sync-variable-documentation`: обновить затронутые карточки спецификаций (строки, описания, Code Syntax на трёх платформах, моды), найти старые имена в текстах на всех страницах; скриншот изменённой карточки.
 6. **Репо:** перевыгрузить затронутые дампы и `meta.json` через `use_figma` по `tokens/figma/README.md`, сверить FNV-суммы с Figma, поправить код при переименованиях, `npm run check`.
 7. **Коммит и публикация:** понятное сообщение коммита с перечнем breaking-изменений, пуш в `main`. Storybook публикуется сам после зелёного `Check` (воркфлоу `storybook.yml`); проверить, что публикация прошла, и открыть сайт.
 8. **Аудит:** обновить статус пункта в `docs/audits/2026-10-21-foundation-core.md`.
@@ -101,7 +103,8 @@ Storybook стандартный, как у известных дизайн-си
 
 - Удалять переменные без проверки потребителей.
 - Пересоздавать коллекцию ради переименования (только `collection.name = …`, ID сохраняется).
-- Detach инстансов в компонентах и в DocTable; менять masters DocTable на странице `File` без согласования.
+- Detach инстансов в компонентах.
+- Вставлять компоненты в спецификации переменных.
 - Трогать `Cover` и `File`.
 - Трогать без запроса то, что в разработке: Overview, Button (описания, иконки, фреймы спецификаций), будущий компонент Focus.
 
