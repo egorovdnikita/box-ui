@@ -1,6 +1,6 @@
 {
   "name": "@box-ui/tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Дизайн-токены box-ui из переменных Figma Foundation – Core: CSS-переменные и типизированный JS-API.",
   "keywords": [
     "design-tokens",

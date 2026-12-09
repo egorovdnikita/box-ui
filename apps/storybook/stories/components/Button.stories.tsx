@@ -57,9 +57,9 @@ const meta: Meta<ButtonArgs> = {
     actions: { disable: false },
     interactions: { disable: false },
     docs: { codePanel: true },
-    // White on Indigo 500 is 4.46:1 against axe's 4.5:1 — a Figma colour
-    // decision, open in docs/AUDIT_LOG.md. Shown in the Accessibility tab, not
-    // failing the test until Figma changes the pair.
+    // White on Indigo 500 is 4.46:1 against axe's 4.5:1 — the owner's decision
+    // on brand fills (docs/AUDIT_LOG.md, «Сознательно не трогаем»). Shown in the
+    // Accessibility tab, not failing the test.
     a11y: { test: 'todo' },
     // One Figma set per Type, each in its own section of the Button page.
     design: [

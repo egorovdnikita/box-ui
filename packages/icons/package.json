@@ -1,6 +1,6 @@
 {
   "name": "@box-ui/icons",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Иконки box-ui — набор UI Icons из Foundation – Core, переключаемый по всем шести модам Style из Figma и размеряемый токенами box-ui.",
   "keywords": [
     "icons",
