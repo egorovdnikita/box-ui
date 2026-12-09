@@ -14,7 +14,7 @@ npm run build -w @box-ui/tokens
 | `dist/css/primitives.css` | 825 фиксированных значений (`◉ Primitives` и `◑ System ・ Color`), на `:root`            |
 | `dist/css/theme.css`      | по блоку на каждую моду Figma, выбираются атрибутами `data-*`                            |
 | `dist/css/controls.css`   | состояния контролов через `:hover` / `:active` / `:disabled`                             |
-| `dist/css/adaptive.css`   | необязательный: `prefers-color-scheme` → тёмная, брейкпоинты XS / SM / LG по ширине окна |
+| `dist/css/adaptive.css`   | необязательный: `prefers-color-scheme` → тёмная, брейкпоинты XS / SM / MD по ширине окна |
 | `dist/css/index.css`      | `primitives.css` + `theme.css`                                                           |
 | `dist/index.js` / `.d.ts` | `modes`, `attributes`, `defaults` и вложенные карты `var()`                              |
 | `dist/tokens.json`        | полный граф переменных Figma — для документации и инструментов                           |
@@ -68,20 +68,18 @@ Figma хранит как «эта шкала на N%», и в CSS они выв
 умеет менять атрибут по наведению, поэтому `controls.css` отображает те же моды на
 `:hover`, `:active` и `:disabled` для любого элемента с `data-box-control`.
 
-Там же переобъявляются 18 переменных `System ・ Theme`, ведущих в `System ・ Status`:
-кастомное свойство подставляется там, где объявлено, поэтому контрол, выставивший только
-`data-status`, иначе читал бы значение, которое предок уже разрешил под своей тональностью.
-Набор вычисляется из графа, а не выписан руками.
+## Мода на части страницы
 
-## Мода Brand на части страницы
-
-По той же причине `theme.css` переобъявляет переменные `❖ Theme` и `❖ Responsive`, ведущие в
-`★ Color`, `★ Rounding` и `★ Typography` (35, 11 и 2), на любом элементе со своим
-`data-accent`, `data-radius` или `data-font` без собственного `data-theme` / `data-device`.
-Поэтому `<div data-accent="bright">` — то, что рендерит `<BoxUIProvider accent="bright">`, —
-перекрашивает всё внутри, не требуя повторить тему. Ограничение то же, что у статусов: при
-вложенных противоположных темах (светлая внутри тёмной внутри светлой) побеждает правило,
-объявленное в файле последним.
+Кастомное свойство подставляется там, где объявлено, а переменные `❖ Theme` и `❖ Responsive`
+объявлены на элементе с `data-theme` / `data-device` (обычно `<html>`). Поэтому `theme.css`
+переобъявляет те из них, что ведут в нижнюю коллекцию, на любом элементе со своим
+`data-accent`, `data-contrast`, `data-radius`, `data-font` или `data-status` без собственного
+`data-theme` / `data-device`. `<div data-accent="teal">` — то, что рендерит
+`<BoxUIProvider accent="teal">`, — перекрашивает всё внутри, а текст или поле с
+`data-status="negative"` берут цвет своего статуса, не требуя повторить тему. Наборы
+вычисляются из графа, а не выписаны руками; `adaptive.css` повторяет их для темы и
+брейкпоинта, выбранных платформой. Ограничение: при вложенных противоположных темах (светлая
+внутри тёмной внутри светлой) побеждает правило, объявленное в файле последним.
 
 ## JavaScript
 
@@ -90,7 +88,7 @@ import { layout, modes, model, theme } from '@box-ui/tokens';
 
 theme.surface.base.fill.page; // 'var(--surface-base-fill-page)'
 layout.spacing.base.m; // 'var(--spacing-m)'
-modes['brand-color']; // ['deep', 'bright', 'monochrome']
+modes['brand-color']; // ['indigo', 'teal', 'lime', 'fuchsia', 'yellow', 'monochrome']
 model.collections['sys-theme'].variables; // каждый токен и его алиас в каждой моде
 ```
 

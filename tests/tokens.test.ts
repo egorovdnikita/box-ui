@@ -74,26 +74,27 @@ describe('generated CSS', () => {
     );
   });
 
-  it('re-declares the theme hops that reach Status on every control', () => {
-    // Status is the one collection Figma varies per instance. Those hops are
-    // declared inside the [data-theme] blocks, so without this a control that
-    // sets its own [data-status] would silently keep its ancestor's sentiment.
-    const controls = css('controls.css');
-    for (const selector of [
-      ':where(:root) [data-box-control]',
-      '[data-theme="light"] [data-box-control]',
-      '[data-theme="dark"] [data-box-control]',
-    ]) {
-      expect(controls, `${selector} is missing`).toContain(selector);
-    }
+  it('re-declares the theme hops that reach Status on any element with its own [data-status]', () => {
+    // Those hops are declared inside the [data-theme] blocks, on <html>. A text
+    // or a field with data-status="negative" (not only a control) kept the
+    // ancestor's Positive colour until this block existed.
+    const theme = css('theme.css');
+    const own = '[data-status]:not([data-theme])';
+    for (const selector of [`:where(:root) ${own}`, `[data-theme="light"] ${own}`, `[data-theme="dark"] ${own}`])
+      expect(theme, `${selector} is missing`).toContain(selector);
     // Each theme block carries its own hop: the dark theme sits one step lighter.
-    for (const [theme, step] of [
+    for (const [mode, step] of [
       ['light', 'base'],
       ['dark', 'low'],
     ]) {
-      const block = controls.split(`[data-theme="${theme}"] [data-box-control] {`)[1]?.split('}')[0] ?? '';
-      expect(block, `${theme} block`).toContain(`--status-fill-solid: var(--status-color-solid-${step});`);
+      const block = theme.split(`[data-theme="${mode}"] ${own} {`)[1]?.split('}')[0] ?? '';
+      expect(block, `${mode} block`).toContain(`--status-fill-solid: var(--status-color-solid-${step});`);
+      expect(block, `${mode} block`).toContain(
+        `--status-content-on-surface-default: var(--status-color-content-on-${mode});`,
+      );
     }
+    // The control rules no longer need their own copy.
+    expect(css('controls.css')).not.toContain('--status-fill-solid');
   });
 
   it('re-declares the upper-layer hops on an element that sets only a Brand mode', () => {
@@ -269,6 +270,37 @@ describe('Figma dumps', () => {
     }
     const shared = [...owners].filter(([, ids]) => ids.length > 1);
     expect(shared.length).toBeGreaterThan(0);
+  });
+});
+
+describe('adaptive.css', () => {
+  const adaptive = css('adaptive.css');
+  const media = (query: string) => adaptive.split(`@media ${query} {`)[1]?.split('@media')[0] ?? '';
+
+  it('re-declares the hops into a lower mode in the theme the platform picked', () => {
+    // <html> without data-theme in a dark OS: a control with its own status or a
+    // <div data-accent="teal"> got the light theme's colours from the
+    // `:where(:root)` re-declarations in theme.css.
+    const dark = media('(prefers-color-scheme: dark)');
+    for (const attr of ['data-status', 'data-accent', 'data-contrast']) {
+      const selector = `:where(:root:not([data-theme])) [${attr}]:not([data-theme]) {`;
+      expect(dark, selector).toContain(selector);
+    }
+    const status = dark.split('[data-status]:not([data-theme]) {')[1]?.split('}')[0] ?? '';
+    expect(status).toContain('--status-fill-solid: var(--status-color-solid-low);');
+    expect(status).toContain('--status-content-on-surface-default: var(--status-color-content-on-dark);');
+  });
+
+  it('re-declares the hops into a lower mode on the breakpoint the viewport picked', () => {
+    for (const query of [
+      '(max-width: 767px)',
+      '(min-width: 768px) and (max-width: 1023px)',
+      '(min-width: 1024px) and (max-width: 1439px)',
+    ])
+      for (const attr of ['data-radius', 'data-font']) {
+        const selector = `:where(:root:not([data-device])) [${attr}]:not([data-device]) {`;
+        expect(media(query), `${query} ${attr}`).toContain(selector);
+      }
   });
 });
 

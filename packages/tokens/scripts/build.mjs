@@ -8,18 +8,18 @@
  * exactly the way switching a mode does in Figma.
  *
  *   ◉ Primitives            raw literals, one "Value" mode
- *     ^-- ◑ System · Color       named ramps over the palette
- *          ^-- ◑ System · Status      [data-status]      Positive Warning Negative Information
- *     ^-- ☯︎ Brand · Contrast     [data-contrast]    Default Contrast (обе версии каждого цвета)
- *          ^-- ☯︎ Brand · Color        [data-accent]      Indigo Teal Lime Fuchsia Yellow Monochrome
- *               ^-- ◑ System · Theme       [data-theme]       Light Dark
- *                    ^-- ◑ System · Controls · Appearance  [data-appearance]  Solid Soft Outline Ghost
- *                         ^-- ◑ System · Controls · State  [data-state]       Default Hover Active Disabled
- *     ^-- ☯︎ Brand · Rounding     [data-radius]      Low Medium High Full
- *     ^-- ☯︎ Brand · Typography   [data-font]        Inter, Inter Display, Inter Tight, Inter Variable
- *     ^-- ☯︎ Brand · Icon         [data-icon-style]  Bold … Outline
- *          ^-- ◑ System · Responsive  [data-device]      LG MD SM XS (брейкпоинты)
- *               ^-- ◑ System · Position  [data-position]  Single, Row First, Row Last, Column First, Column Last, Middle
+ *     ^-- ❖ Color           named ramps over the palette
+ *          ^-- ❖ Status          [data-status]      Positive Warning Negative Information
+ *     ^-- ★ Contrast        [data-contrast]    Default Contrast (обе версии каждого цвета)
+ *          ^-- ★ Color           [data-accent]      Indigo Teal Lime Fuchsia Yellow Monochrome
+ *               ^-- ❖ Theme           [data-theme]       Light Dark
+ *                    ^-- ❖ Appearance      [data-appearance]  Solid Soft Outline Ghost
+ *                         ^-- ❖ State           [data-state]       Default Hover Active Disabled
+ *     ^-- ★ Rounding        [data-radius]      Low Medium High Full
+ *     ^-- ★ Typography      [data-font]        Inter, Inter Display, Inter Tight, Inter Variable
+ *     ^-- ★ Icon            [data-icon-style]  Bold … Outline
+ *          ^-- ❖ Responsive      [data-device]      LG MD SM XS (брейкпоинты)
+ *               ^-- ❖ Position        [data-position]  Single, Row First, Row Last, Column First, Column Last, Middle
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -242,74 +242,86 @@ for (const id of ORDER) {
 }
 
 /*
- * A Brand mode set on its own somewhere in the tree — `<div data-accent="teal">`,
- * which is what `<BoxUIProvider accent="teal">` renders — changed nothing: the
- * Theme and Responsive variables that read Brand are declared on the element that
- * carries `data-theme` / `data-device` (usually <html>), and a custom property is
- * substituted where it is declared. Their children inherit the already-resolved
- * Indigo colour, Low radius, Inter font.
+ * A mode set on its own somewhere in the tree — `<div data-accent="teal">`,
+ * which is what `<BoxUIProvider accent="teal">` renders, or `data-status` on a
+ * control — changed nothing by itself: the upper-layer variables that read that
+ * collection are declared on the element that carries `data-theme` /
+ * `data-device` (usually <html>), and a custom property is substituted where it
+ * is declared. Its children inherited the already-resolved Indigo colour, Low
+ * radius, Inter font, Positive status.
  *
- * So, as for Status on controls, the upper-layer variables that reach a Brand
- * collection are re-declared, per upper mode, on every element that sets that
- * Brand attribute without setting the upper one itself (an element that sets both
- * is covered by the blocks above). The sets are transitive closures over the alias
- * graph, not hand-written lists, and they cross collections: Brand · Contrast is
- * reached by Brand · Color directly and by Theme through Brand · Color, so an
- * element with its own [data-contrast] re-declares both.
+ * So the upper-layer variables that reach a lower collection are re-declared,
+ * per upper mode, on every element that sets the lower attribute without setting
+ * the upper one itself (an element that sets both is covered by the blocks
+ * above). The sets are transitive closures over the alias graph, not
+ * hand-written lists, and they cross collections: ★ Contrast is reached by
+ * ★ Color directly and by ❖ Theme through ★ Color, so an element with
+ * its own [data-contrast] re-declares both. adaptive.css repeats the same sets
+ * for the modes it picks from the platform.
  *
- * Limit, shared with the Status re-declaration: with opposite upper modes nested
- * (light inside dark inside light) the rule emitted last wins, because CSS has no
- * notion of the nearest ancestor.
+ * Limit: with opposite upper modes nested (light inside dark inside light) the
+ * rule emitted last wins, because CSS has no notion of the nearest ancestor.
  */
-{
-  const lowers = {
-    'brand-contrast': ['brand-color', 'sys-theme', 'sys-responsive'],
-    'brand-color': ['sys-theme', 'sys-responsive'],
-    'brand-rounding': ['sys-theme', 'sys-responsive'],
-    'brand-type': ['sys-theme', 'sys-responsive'],
-    'brand-icon': ['sys-theme', 'sys-responsive'],
-  };
-  for (const [lowerId, uppers] of Object.entries(lowers)) {
-    const lowerAttr = LAYERS[lowerId].switch.attr;
-    // `collection:path` of every upper variable that leads into the lower collection.
-    const reach = new Set();
-    for (let grew = true; grew;) {
-      grew = false;
-      for (const upperId of uppers)
-        for (const [path, v] of Object.entries(byId[upperId].variables)) {
-          const key = `${upperId}:${path}`;
-          if (reach.has(key)) continue;
-          const hit = Object.values(v.values).some((value) =>
-            [...aliasesIn(value)].some((a) => a.collection === lowerId || reach.has(`${a.collection}:${a.ref}`)),
-          );
-          if (hit) {
-            reach.add(key);
-            grew = true;
-          }
-        }
-    }
-    for (const upperId of uppers) {
-      const upper = byId[upperId];
-      const upperAttr = LAYERS[upperId].switch.attr;
-      const reaches = new Set(
-        [...reach].filter((k) => k.startsWith(`${upperId}:`)).map((k) => k.slice(upperId.length + 1)),
-      );
-      if (!reaches.size) continue;
+const LOWERS = {
+  'brand-contrast': ['brand-color', 'sys-theme', 'sys-responsive'],
+  'brand-color': ['sys-theme', 'sys-responsive'],
+  'brand-rounding': ['sys-theme', 'sys-responsive'],
+  'brand-type': ['sys-theme', 'sys-responsive'],
+  'brand-icon': ['sys-theme', 'sys-responsive'],
+  'sys-status': ['sys-theme'],
+};
 
-      const paths = [...reaches].sort();
-      themeCss.push(
-        `/* ${paths.length} переменных «${upper.figmaName}», ведущих в «${byId[lowerId].figmaName}» —\n * переобъявлены на элементе с собственным [${lowerAttr}]. */\n`,
-      );
-      const own = `[${lowerAttr}]:not([${upperAttr}])`;
-      for (const mode of upper.modes) {
-        const lines = paths.map((path) => declaration(upperId, path, upper.variables[path].values[mode]));
-        const selectors = [`[${upperAttr}="${modeSlug(mode)}"] ${own}`];
-        if (mode === LAYERS[upperId].switch.default) selectors.unshift(`:where(:root) ${own}`);
-        themeCss.push(block(selectors, lines));
+/** `{ [lower]: { [upper]: [path…] } }` — upper variables that lead into the lower collection. */
+const REACH = {};
+for (const [lowerId, uppers] of Object.entries(LOWERS)) {
+  const reach = new Set();
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const upperId of uppers)
+      for (const [path, v] of Object.entries(byId[upperId].variables)) {
+        const key = `${upperId}:${path}`;
+        if (reach.has(key)) continue;
+        const hit = Object.values(v.values).some((value) =>
+          [...aliasesIn(value)].some((a) => a.collection === lowerId || reach.has(`${a.collection}:${a.ref}`)),
+        );
+        if (hit) {
+          reach.add(key);
+          grew = true;
+        }
       }
-    }
+  }
+  REACH[lowerId] = {};
+  for (const upperId of uppers) {
+    const paths = [...reach]
+      .filter((k) => k.startsWith(`${upperId}:`))
+      .map((k) => k.slice(upperId.length + 1))
+      .sort();
+    if (paths.length) REACH[lowerId][upperId] = paths;
   }
 }
+if (!REACH['sys-status']['sys-theme']) throw new Error('No ❖ Theme variable reaches ❖ Status');
+
+/** `[data-accent]:not([data-theme])` — the lower attribute set without the upper one. */
+const ownLower = (lowerId, upperId) => `[${LAYERS[lowerId].switch.attr}]:not([${LAYERS[upperId].switch.attr}])`;
+
+/** Declarations of the upper variables that reach `lowerId`, in one upper mode. */
+const reachLines = (lowerId, upperId, mode) =>
+  REACH[lowerId][upperId].map((path) => declaration(upperId, path, byId[upperId].variables[path].values[mode]));
+
+for (const [lowerId, byUpper] of Object.entries(REACH))
+  for (const [upperId, paths] of Object.entries(byUpper)) {
+    const upper = byId[upperId];
+    const upperAttr = LAYERS[upperId].switch.attr;
+    themeCss.push(
+      `/* ${paths.length} переменных «${upper.figmaName}», ведущих в «${byId[lowerId].figmaName}» —\n * переобъявлены на элементе с собственным [${LAYERS[lowerId].switch.attr}]. */\n`,
+    );
+    const own = ownLower(lowerId, upperId);
+    for (const mode of upper.modes) {
+      const selectors = [`[${upperAttr}="${modeSlug(mode)}"] ${own}`];
+      if (mode === LAYERS[upperId].switch.default) selectors.unshift(`:where(:root) ${own}`);
+      themeCss.push(block(selectors, reachLines(lowerId, upperId, mode)));
+    }
+  }
 
 // --- controls.css: the State collection, driven by CSS instead of attributes -
 
@@ -336,64 +348,35 @@ const stateCss = [
   stateCss.push(block([`[data-box-control]:disabled`, `[data-box-control][aria-disabled="true"]`], lines('Disabled')));
 }
 
-/*
- * Status is the one collection Figma varies per *instance* — `Button/Status` is
- * a component set whose Status mode the designer picks on each button. In CSS
- * that does not work by itself: System · Status sits below System · Theme, so
- * every hop from a status token up to a control token is declared inside a
- * `[data-theme]` block and is therefore substituted on whichever ancestor
- * carries `data-theme`. A control that sets only `data-status` would keep the
- * value its ancestor already resolved.
- *
- * So the theme-layer variables that reach System · Status are re-declared here,
- * per theme, on every control — which puts the substitution back on the element
- * that owns the status. The set is the transitive closure computed from the
- * graph, not a hand-written list, so a new status token in Figma is picked up
- * without touching this file.
- */
-{
-  const theme = byId['sys-theme'];
-  const reaches = new Set();
-  for (let grew = true; grew;) {
-    grew = false;
-    for (const [path, v] of Object.entries(theme.variables)) {
-      if (reaches.has(path)) continue;
-      const hit = Object.values(v.values).some((value) =>
-        [...aliasesIn(value)].some(
-          (a) => a.collection === 'sys-status' || (a.collection === 'sys-theme' && reaches.has(a.ref)),
-        ),
-      );
-      if (hit) {
-        reaches.add(path);
-        grew = true;
-      }
-    }
-  }
-
-  const crossings = [...reaches].sort();
-  if (!crossings.length) throw new Error('No System · Theme variable reaches System · Status');
-
-  stateCss.push(
-    `/* ${crossings.length} переменных «System · Theme», ведущих в «System · Status» —\n * переобъявлены на контроле, чтобы его собственный [data-status] имел смысл. */\n`,
-  );
-  for (const mode of theme.modes) {
-    const lines = crossings.map((path) => declaration('sys-theme', path, theme.variables[path].values[mode]));
-    const selectors = [`[data-theme="${modeSlug(mode)}"] [data-box-control]`];
-    if (mode === LAYERS['sys-theme'].switch.default) selectors.unshift(':where(:root) [data-box-control]');
-    stateCss.push(block(selectors, lines));
-  }
-}
-
 // --- adaptive.css: let the platform pick a mode when the author has not ------
 
 const adaptive = [header('box-ui — автоматический выбор моды (подключается отдельно)')];
+
+/*
+ * The re-declarations of theme.css, in the mode the platform picked. `:where()`
+ * keeps them at the specificity of the default-mode rules they replace, and this
+ * file loads after theme.css, so an explicit upper attribute on an ancestor
+ * (`[data-theme="light"]`) still wins.
+ */
+const redeclared = (upperId, mode) => {
+  const upperAttr = LAYERS[upperId].switch.attr;
+  return Object.entries(REACH)
+    .filter(([, byUpper]) => byUpper[upperId])
+    .map(([lowerId]) =>
+      block(
+        [`  :where(:root:not([${upperAttr}])) ${ownLower(lowerId, upperId)}`],
+        reachLines(lowerId, upperId, mode).map((l) => `  ${l}`),
+      ),
+    )
+    .join('');
+};
 {
   const dark = Object.entries(byId['sys-theme'].variables).map(([p, v]) => declaration('sys-theme', p, v.values.Dark));
   adaptive.push(
     `@media (prefers-color-scheme: dark) {\n${block(
       ['  :root:not([data-theme="light"])'],
       dark.map((l) => `  ${l}`),
-    )}}\n`,
+    )}${redeclared('sys-theme', 'Dark')}}\n`,
   );
 
   // Breakpoints of ❖ Responsive: LG 1440+ is the default mode, the others
@@ -411,7 +394,7 @@ const adaptive = [header('box-ui — автоматический выбор м�
       `@media ${query} {\n${block(
         ['  :root:not([data-device])'],
         lines.map((l) => `  ${l}`),
-      )}}\n`,
+      )}${redeclared('sys-responsive', mode)}}\n`,
     );
   }
 }
