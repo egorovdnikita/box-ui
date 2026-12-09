@@ -101,6 +101,9 @@ function minify(svg, prefix) {
       floatPrecision: 2,
       plugins: [
         { name: 'preset-default', params: { overrides } },
+        // SVGO 4 keeps viewBox by default; SVGO 3 dropped it and the exports
+        // in figma/ were made that way. Kept off so a re-export matches them.
+        'removeViewBox',
         { name: 'prefixIds', params: { prefix } },
       ],
     }).data;
