@@ -246,13 +246,10 @@ describe('Figma dumps', () => {
       string,
       { v: [string, string, number][] }
     >;
-    const docs = JSON.parse(readFileSync(join(root, 'tokens/figma/docs.json'), 'utf8')) as Record<
-      string,
-      [string, string | null][]
-    >;
+    const docs = JSON.parse(readFileSync(join(root, 'tokens/figma/docs.json'), 'utf8')) as Record<string, string[]>;
     const orphans: string[] = [];
     for (const [id, { v }] of Object.entries(meta)) {
-      const groups = (docs[id] ?? []).map(([path]) => path);
+      const groups = docs[id] ?? [];
       for (const [path] of v) {
         if (!groups.some((g) => path === g || path.startsWith(`${g}/`))) orphans.push(`${id}/${path}`);
       }

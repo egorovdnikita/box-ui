@@ -681,16 +681,14 @@ function Specimen({
 export interface DocGroup {
   path: string[];
   variables: TokenVariable[];
-  /** The group's description from docs.json; kept as data, the table shows each variable's own in its panel. */
-  description: string | null;
 }
 
 /**
- * The groups of each collection's table — heading path and the one description
- * written for the group — kept by hand in tokens/figma/docs.json next to the
- * value dumps. tests/tokens.test.ts fails when a variable lands in no group.
+ * The group paths of each collection's table, kept by hand in
+ * tokens/figma/docs.json next to the value dumps. tests/tokens.test.ts fails
+ * when a variable lands in no group.
  */
-const DOC_GROUPS = docGroups as unknown as Record<string, [string, string | null][]>;
+const DOC_GROUPS = docGroups as Record<string, string[]>;
 
 /**
  * Groups variables by docs.json: each one goes to the deepest
@@ -699,16 +697,11 @@ const DOC_GROUPS = docGroups as unknown as Record<string, [string, string | null
  */
 export function groupVariables(collectionId: string, variables: TokenVariable[]): DocGroup[] {
   const defs = DOC_GROUPS[collectionId] ?? [];
-  const groups = defs.map(([path, description]) => ({
-    path: path.split('/'),
-    variables: [] as TokenVariable[],
-    description,
-  }));
+  const groups = defs.map((path) => ({ path: path.split('/'), variables: [] as TokenVariable[] }));
   for (const v of variables) {
     let best = -1;
-    defs.forEach(([path], i) => {
-      if ((v.path === path || v.path.startsWith(`${path}/`)) && (best < 0 || path.length > defs[best][0].length))
-        best = i;
+    defs.forEach((path, i) => {
+      if ((v.path === path || v.path.startsWith(`${path}/`)) && (best < 0 || path.length > defs[best].length)) best = i;
     });
     if (best >= 0) groups[best].variables.push(v);
   }
