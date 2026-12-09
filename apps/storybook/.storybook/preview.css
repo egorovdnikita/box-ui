@@ -884,17 +884,6 @@ button.sb-select svg {
   white-space: nowrap;
 }
 
-/* The group's description, after its count: one line, cut at the table's edge. */
-.sb-doc__heading-description {
-  min-width: 0;
-  margin-left: 12px;
-  overflow: hidden;
-  color: var(--sb-text-muted);
-  font-weight: 400;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 /* --- variable details: Figma's edit panel, read-only ----------------------- */
 
 .sb-doc__cell--details {

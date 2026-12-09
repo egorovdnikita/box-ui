@@ -23,7 +23,7 @@
 
 ## 2026-12-10 — Storybook: панель переменной как в Figma
 
-- Таблицы токенов: колонки Code syntax и Description убраны в панель по кнопке строки — вкладки Details (Name, Description, значения по модам, Code syntax Web · Android · iOS, Hide from publishing) и Scope (скоупы Figma для цвета, числа и строки, только чтение). Описание группы — в её заголовке.
+- Таблицы токенов: колонки Code syntax и Description убраны в панель по кнопке строки — вкладки Details (Name, Description, значения по модам, Code syntax Web · Android · iOS, Hide from publishing) и Scope (скоупы Figma для цвета, числа и строки, только чтение). Описание группы в таблице не показывается — оно дублировало описание в панели.
 - Иконки из спецификации Figma (`◉ TOKENS › Primitives`): тип переменной — color, number, string; платформы — Web, Android, iOS.
 - `meta.json`: добавлены Android, iOS и скоупы каждой переменной (`s` и два поля в `v`); сверено с Figma по FNV во всех 17 коллекциях. Модель `@box-ui/tokens`: новые поля `codeSyntaxAndroid`, `codeSyntaxIOS`, `scopes` — non-breaking. Регрессия — тест на Android, iOS и скоупы.
 

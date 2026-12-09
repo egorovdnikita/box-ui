@@ -36,7 +36,7 @@ import { FigmaIcon } from './_figma-icons';
 
 /*
  * A token table in the spirit of Figma's variables table: a heading per group
- * with the path dimmed, its last segment bright and the group's description,
+ * with the path dimmed and its last segment bright,
  * a name column with the variable's type, one value column per mode, and a
  * button that opens the variable's details the way Figma's edit panel does —
  * description, values, code syntax on all three platforms and scopes. It is
@@ -581,14 +581,11 @@ function Details(props: {
 function GroupHeading({
   path,
   count,
-  description,
   collapsed,
   onToggle,
 }: {
   path: string[];
   count: number;
-  /** The group's description from docs.json, beside its path. */
-  description: string | null;
   collapsed: boolean;
   onToggle: () => void;
 }) {
@@ -613,7 +610,6 @@ function GroupHeading({
           </Fragment>
         ))}
         <span className="sb-doc__heading-count">{count}</span>
-        {description && <span className="sb-doc__heading-description">{description}</span>}
       </span>
     </button>
   );
@@ -685,7 +681,7 @@ function Specimen({
 export interface DocGroup {
   path: string[];
   variables: TokenVariable[];
-  /** The group's description from docs.json; null where each variable's own description is shown. */
+  /** The group's description from docs.json; kept as data, the table shows each variable's own in its panel. */
   description: string | null;
 }
 
@@ -968,18 +964,6 @@ export function DocTable({
   const collection = collections[collectionId];
   const multi = collection.modes.length > 1;
   const scopeProp = SCOPE_PROP[collectionId];
-  // Many groups share one description (every step of a scale, every colour of
-  // a set): it is shown at the first group that has it, not repeated.
-  const shownDescription = useMemo(() => {
-    const seen = new Set<string>();
-    return new Map(
-      groups.map((g) => {
-        const text = g.description && !seen.has(g.description) ? g.description : null;
-        if (g.description) seen.add(g.description);
-        return [g.path.join('/'), text] as const;
-      }),
-    );
-  }, [groups]);
 
   // The table fits its canvas: each column wants its section's natural width
   // (see Sizer) and only the widest give way when they do not all fit (see
@@ -1024,7 +1008,6 @@ export function DocTable({
               <GroupHeading
                 path={group.path}
                 count={group.variables.length}
-                description={shownDescription.get(key) ?? null}
                 collapsed={isCollapsed}
                 onToggle={() => onToggle(key)}
               />
