@@ -113,19 +113,7 @@ const preview: Preview = {
     layout: 'fullscreen',
     // Token and icon stories are documentation pages, not components with args:
     // the addon panel is hidden there. Component stories switch it back on.
-    options: {
-      showPanel: false,
-      storySort: {
-        order: [
-          'Обзор',
-          'Tokens',
-          ['Primitives', 'Brand', 'System'],
-          'Icons',
-          ['System', 'Flags', 'Payments', 'Brands'],
-          'Components',
-        ],
-      },
-    },
+    options: { showPanel: false },
     controls: { disable: true },
     actions: { disable: true },
     interactions: { disable: true },
