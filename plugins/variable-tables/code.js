@@ -72,7 +72,7 @@ async function readTables(source, peers) {
   async function format(value) {
     if (value == null) return '—';
     if (typeof value !== 'object') return String(value);
-    if ('opacity' in value && 'color' in value) return (await format(value.color)) + ' · ' + value.opacity + '%';
+    if ('opacity' in value && 'color' in value) return format(value.color);
     if (value.type === 'VARIABLE_ALIAS') {
       if (!byId.has(value.id)) byId.set(value.id, await figma.variables.getVariableByIdAsync(value.id));
       const target = byId.get(value.id);
@@ -80,19 +80,16 @@ async function readTables(source, peers) {
       return target.name;
     }
     const rgba = [value.r, value.g, value.b];
-    if (value.a != null && value.a < 1) rgba.push(value.a);
+
     if (rgba.some((x) => typeof x !== 'number')) throw new Error('Неизвестный формат значения');
-    return (
-      '#' +
-      rgba
-        .map((x) =>
-          Math.round(x * 255)
-            .toString(16)
-            .padStart(2, '0'),
-        )
-        .join('')
-        .toUpperCase()
-    );
+    return rgba
+      .map((x) =>
+        Math.round(x * 255)
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')
+      .toUpperCase();
   }
 
   const owners = new Map(collections.map((c) => [c.id, c]));
@@ -121,14 +118,28 @@ async function readTables(source, peers) {
       const v = byId.get(id);
       if (!v) throw new Error('Не удалось прочитать переменную ' + id);
       const values = [];
-      for (const mode of collection.modes) values.push(await format(v.valuesByMode[mode.modeId]));
       const swatches = [];
-      if (v.resolvedType === 'COLOR') {
-        for (const mode of collection.modes) {
-          swatches.push(await swatch(v.valuesByMode[mode.modeId], collection.id, mode.modeId));
+      const colorValues = [];
+      for (const mode of collection.modes) {
+        const raw = v.valuesByMode[mode.modeId];
+        let display = raw;
+        if (v.resolvedType === 'COLOR') {
+          const color = await swatch(raw, collection.id, mode.modeId);
+          swatches.push(color);
+          const explicitAlpha = raw && 'opacity' in raw;
+          const showHex = !!color && (explicitAlpha || 'r' in raw);
+          if (showHex) display = color;
+          const percent = explicitAlpha ? raw.opacity : color && showHex && color.a < 1 ? color.a * 100 : null;
+          colorValues.push({
+            literal: showHex,
+            percent: percent == null ? null : String(Math.round(percent * 100) / 100),
+          });
         }
+        values.push(await format(display));
       }
       rows.push({
+        description: v.description.trim(),
+        colorValues,
         type: v.resolvedType,
         swatches,
         id,
@@ -171,18 +182,29 @@ async function measureColumns(tables) {
     };
     for (const table of tables) {
       const t = table.theme;
-      await applyFont(probe, t.caption);
-      const widths = [0, 1, 2].map((i) => maxWidth(table.rows.map((r) => r.syntax[i])));
-      table.syntaxWidth = Math.max(
-        586,
-        2 * (t.inset + t.gap) + widths.reduce((w, v) => w + t.icon + t.small + 2 * t.gap + v, 0),
-      );
       await applyFont(probe, t.body);
+      table.syntaxWidth = Math.max(400, 2 * t.inset + maxWidth(table.rows.map((r) => r.syntax[0])));
+      for (const rows of groupRows(table.rows, table.name).values()) {
+        for (const run of syntaxRuns(rows)) {
+          if (run.codes)
+            table.syntaxWidth = Math.max(
+              table.syntaxWidth,
+              2 * t.inset + 3 * t.gap + maxWidth(['Android', 'Web', 'iOS']) + maxWidth(run.codes),
+            );
+        }
+      }
       table.modeWidths = table.modes.map((m, i) =>
         Math.max(
           400,
           2 * t.inset + t.small + 2 * t.gap + t.icon + maxWidth(table.rows.map((r) => r.values[i])),
           2 * t.inset + maxWidth([m]),
+          2 * t.inset +
+            t.icon +
+            2 * t.gap +
+            64 +
+            maxWidth(
+              table.rows.filter((r) => r.colorValues[i] && r.colorValues[i].percent != null).map((r) => r.values[i]),
+            ),
         ),
       );
       table.nameWidth = Math.max(
@@ -194,11 +216,139 @@ async function measureColumns(tables) {
     probe.remove();
   }
 }
-const platformIcons = [
-  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">\n<path d="M8 3.33333C5.42267 3.33333 3.33333 5.42267 3.33333 8C3.33333 10.5773 5.42267 12.6667 8 12.6667C8.36819 12.6667 8.66667 12.9651 8.66667 13.3333C8.66667 13.7015 8.36819 14 8 14C4.68629 14 2 11.3137 2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8C14 8.7203 13.8728 9.41238 13.639 10.054C13.5209 10.3783 13.3204 10.6429 13.0981 10.848L13.0265 10.914C12.3068 11.578 11.2261 11.6631 10.4113 11.1199C10.0828 10.9009 9.82731 10.5985 9.66534 10.2511C9.19991 10.596 8.62377 10.8 8 10.8C6.4536 10.8 5.2 9.5464 5.2 8C5.2 6.4536 6.4536 5.2 8 5.2C9.5464 5.2 10.8 6.4536 10.8 8V9.35479C10.8 9.61828 10.9317 9.86434 11.1509 10.0105C11.4536 10.2123 11.8551 10.1807 12.1224 9.93401L12.194 9.86797C12.2929 9.77678 12.3548 9.68388 12.3862 9.59759C12.5675 9.1001 12.6667 8.56237 12.6667 8C12.6667 5.42267 10.5773 3.33333 8 3.33333ZM8 6.53333C8.81002 6.53333 9.46667 7.18998 9.46667 8C9.46667 8.81002 8.81002 9.46667 8 9.46667C7.18998 9.46667 6.53333 8.81002 6.53333 8C6.53333 7.18998 7.18998 6.53333 8 6.53333Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FAFAFA"/>\n</svg>\n',
-  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">\n<path d="M11.9033 6.41045L13.2306 4.36038C13.3055 4.24545 13.2602 4.09946 13.133 4.03267C13.0059 3.96589 12.8404 4.00472 12.7672 4.11965L11.4226 6.19612C10.3967 5.77834 9.24188 5.54538 7.99999 5.54538C6.75811 5.54538 5.6033 5.77834 4.57739 6.19612L3.23274 4.11965C3.15784 4.00472 2.99412 3.96589 2.86522 4.03267C2.73633 4.09946 2.69279 4.24545 2.76768 4.36038L4.09492 6.41045C1.80622 7.51625 0.256036 9.58186 0 12H16C15.744 9.58184 14.1938 7.51623 11.9033 6.41045ZM4.32658 9.99653C3.95558 9.99653 3.65599 9.72785 3.65599 9.39859C3.65599 9.06778 3.95732 8.80065 4.32658 8.80065C4.69758 8.80065 4.99716 9.06934 4.99716 9.39859C4.99891 9.72785 4.69758 9.99653 4.32658 9.99653ZM11.6717 9.99653C11.3007 9.99653 11.0011 9.72785 11.0011 9.39859C11.0011 9.06778 11.3024 8.80065 11.6717 8.80065C12.0427 8.80065 12.3423 9.06934 12.3423 9.39859C12.344 9.72785 12.0427 9.99653 11.6717 9.99653Z" fill="#FAFAFA"/>\n</svg>\n',
-  '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">\n<path d="M13.7485 11.9103C13.5331 12.3994 13.278 12.8496 12.9826 13.2635C12.5798 13.8278 12.25 14.2185 11.9959 14.4354C11.6019 14.7914 11.1798 14.9737 10.7278 14.9841C10.4033 14.9841 10.012 14.8934 9.5565 14.7093C9.09949 14.5261 8.6795 14.4354 8.29547 14.4354C7.89272 14.4354 7.46077 14.5261 6.99874 14.7093C6.53601 14.8934 6.16324 14.9893 5.87824 14.9988C5.44479 15.0169 5.01275 14.8294 4.5815 14.4354C4.30626 14.1994 3.96198 13.795 3.54955 13.2221C3.10705 12.6102 2.74325 11.9007 2.45824 11.0919C2.15301 10.2182 2 9.37218 2 8.55312C2 7.61489 2.2063 6.80568 2.61952 6.12756C2.94428 5.58288 3.37632 5.15321 3.91705 4.83779C4.45778 4.52236 5.04203 4.36163 5.67123 4.35134C6.01551 4.35134 6.46698 4.456 7.02802 4.66167C7.58748 4.86803 7.94671 4.97268 8.10421 4.97268C8.22196 4.97268 8.62102 4.85032 9.29752 4.60636C9.93727 4.38012 10.4772 4.28645 10.9195 4.32335C12.1181 4.4184 13.0186 4.88272 13.6175 5.71924C12.5455 6.35752 12.0152 7.2515 12.0258 8.39834C12.0355 9.29164 12.3652 10.035 13.0133 10.6252C13.307 10.8992 13.6351 11.1109 14 11.2613C13.9209 11.4868 13.8373 11.7028 13.7485 11.9103V11.9103ZM10.9996 1.28008C10.9996 1.98024 10.7393 2.63398 10.2204 3.23907C9.59431 3.95841 8.83699 4.37407 8.01574 4.30848C8.00528 4.22448 7.99921 4.13608 7.99921 4.04318C7.99921 3.37103 8.29697 2.65169 8.82574 2.06354C9.08973 1.76574 9.42547 1.51813 9.83263 1.32061C10.2389 1.12603 10.6232 1.01843 10.9846 1C10.9952 1.0936 10.9996 1.18721 10.9996 1.28007V1.28008Z" fill="#FAFAFA"/>\n</svg>\n',
-];
+// Редакторские описания привязаны к набору исходных фраз: изменение текста в Variables сбрасывает прежнюю сводку.
+const groupDescriptions = {
+  aee0a488: 'Контрастный, основной и приглушённый цвета текста и иконок поверх фирменной заливки.',
+  '2b77c540': 'Фирменный цвет контента статичного элемента управления в обычном состоянии, при наведении и нажатии.',
+  cb195524:
+    'Инверсный фирменный цвет контента статичного элемента управления в обычном состоянии, при наведении и нажатии.',
+  '4324e41a': 'Фирменный цвет заливки статичного элемента управления при наведении и нажатии.',
+  '8dadd122': 'Инверсный фирменный цвет заливки статичного элемента управления при наведении и нажатии.',
+  b82c42f7:
+    'Ступени скругления карточек и элементов управления включают увеличенные радиусы для сенсорных экранов и полное скругление для круглых и капсульных форм.',
+  ca2eda36: 'Гарнитуры для заголовков, крупного акцентного текста, основного текста, подписей и элементов интерфейса.',
+  '9f56b0c3': 'Радиусы задают скругление карточек, полей, кнопок и контейнеров вплоть до круглой или капсульной формы.',
+  c823fa52:
+    'Шкала начертаний задаёт насыщенность текста от тонких декоративных надписей до плотных заголовков, включая основной текст, подписи и кнопки.',
+  fd3e9e9f: 'Заливка акцентного элемента управления в обычном состоянии, при наведении и нажатии.',
+  d97d3e0: 'Основной и приглушённый цвета текста и иконок акцентного элемента управления в доступном состоянии.',
+  '1e241fa2': 'Обводка акцентного элемента управления в обычном состоянии, при наведении и нажатии.',
+  a8dc1058: 'Заливка статусного элемента управления в обычном состоянии, при наведении и нажатии.',
+  a60d2052: 'Основной и приглушённый цвета текста и иконок статусного элемента управления в доступном состоянии.',
+  '450525e1': 'Обводка статусного элемента управления в обычном состоянии, при наведении и нажатии.',
+  e90bbdb8:
+    'Заливка статичного элемента управления в обычном состоянии, при наведении и нажатии, а также в недоступном состоянии.',
+  '2add36fa':
+    'Основной и приглушённый цвета текста и иконок статичного элемента управления учитывают доступность, наведение и нажатие.',
+  '581297b4':
+    'Обводка статичного элемента управления в обычном состоянии, при наведении и нажатии, а также в недоступном состоянии.',
+  a259c645: 'Заливка нейтрального элемента управления в обычном состоянии, при наведении и нажатии.',
+  eb89b890: 'Основной и приглушённый цвета текста и иконок нейтрального элемента управления в доступном состоянии.',
+  '7e8aac90': 'Обводка нейтрального элемента управления в обычном состоянии, при наведении и нажатии.',
+  b45cdc8a: 'Заливка, обводка и цвет текста и иконок отключённых элементов управления.',
+  fb516489:
+    'Нейтральные цвета для текста, иконок и поверхностей включают полупрозрачные оттенки для мягких фонов, обводок и разделителей.',
+  ff61b202: 'Сплошные и полупрозрачные цвета для информационных сообщений и подсказок.',
+  dfc46d74: 'Сплошные и полупрозрачные цвета для успешных действий и подтверждений.',
+  '4262f94': 'Сплошные и полупрозрачные цвета для предупреждений и состояний внимания.',
+  '8f44ac1c': 'Сплошные и полупрозрачные цвета для ошибок и опасных действий.',
+  '6cc85af4': 'Белые и полупрозрачные белые оттенки для контента, поверхностей и элементов на тёмном фоне.',
+  '6e2268f':
+    'Чёрные оттенки используются для контента и поверхностей на светлом фоне, а полупрозрачные — для затемнений, наложений и теней.',
+  d86244b0: 'Начертания для основного и акцентного текста, заголовков и кнопок.',
+  f2066843: 'Размер, высота строки и межбуквенный интервал крупного акцентного текста.',
+  b2be40ac: 'Размер, высота строки и межбуквенный интервал среднего акцентного текста.',
+  '8c9a8cf9': 'Размер, высота строки и межбуквенный интервал малого акцентного текста.',
+  '5dee3c39': 'Размер, высота строки и межбуквенный интервал главного заголовка страницы.',
+  e591b235: 'Размер, высота строки и межбуквенный интервал заголовка раздела.',
+  aadad742: 'Размер, высота строки и межбуквенный интервал подзаголовка группы.',
+  '56a4495c': 'Размер, высота строки и межбуквенный интервал заголовка карточки или панели.',
+  dc5cfd15: 'Размер, высота строки и межбуквенный интервал малого служебного заголовка.',
+  d323640b: 'Размер, высота строки и межбуквенный интервал крупного основного текста.',
+  '34557e50': 'Размер, высота строки и межбуквенный интервал основного текста интерфейса.',
+  b821eec6: 'Размер, высота строки и межбуквенный интервал крупной подписи.',
+  c19fda81: 'Размер, высота строки и межбуквенный интервал малой подписи и метаданных.',
+  '57e3478b': 'Радиусы задают скругление карточек, полей, кнопок и контейнеров вплоть до круглой или капсульной формы.',
+  d75fe9c5:
+    'Шкала отступов охватывает микрозазоры, интервалы внутри компонентов и расстояния между блоками и секциями страницы.',
+  '990ea341': 'Размеры для иконок, кнопок, полей и других элементов управления с учётом площади касания.',
+  fc9ac81b:
+    'Заливка, обводка, основной и приглушённый цвета текста и иконок акцентного элемента управления с учётом его состояния.',
+  '4c839d1':
+    'Заливка, обводка, основной и приглушённый цвета текста и иконок статусного элемента управления с учётом его состояния.',
+  da0cfee7:
+    'Заливка, обводка, основной и приглушённый цвета текста и иконок статичного элемента управления с учётом его состояния.',
+  '74eda3a7':
+    'Заливка, обводка, основной и приглушённый цвета текста и иконок нейтрального элемента управления с учётом его состояния.',
+  d3507319: 'Заливки статусных сообщений с разной степенью акцента — от спокойной до выразительной.',
+  '78c80d59': 'Светлый и тёмный цвета статусного текста и иконок для контраста с фоном.',
+  '1030f0c1': 'Фоны для страницы, карточек, групп содержимого и всплывающих слоёв.',
+  '2b6863de':
+    'Белые поверхности сохраняют цвет в любой теме и допускают полупрозрачное наложение поверх тёмных изображений.',
+  '5b8b9649': 'Чёрные поверхности сохраняют цвет в любой теме и допускают мягкое полупрозрачное затемнение.',
+  a4c4db5d: 'Основной, вторичный и ненавязчивый цвета текста и иконок на поверхности.',
+  d3e82357: 'Основной и вторичный цвета текста и иконок на поверхности.',
+  f0daf4ee: 'Обводки карточек и контейнеров разной степени выраженности.',
+  c0266611: 'Заливка, обводка и цвет текста и иконок отключённого элемента управления.',
+  '26bdf92e': 'Основной и мягкий акцентные цвета для выделения элементов интерфейса.',
+  dc778932: 'Основной и приглушённый цвета текста и иконок на акцентном фоне.',
+  '8c7dadae': 'Основной цвет статусных элементов и мягкая заливка статусных сообщений.',
+  '5067ae2c': 'Основной и приглушённый цвета статусного текста и иконок.',
+  '376feb2f': 'Основной и приглушённый цвета текста и иконок акцентного элемента управления со сплошной заливкой.',
+  b96f0d0f: 'Основной и приглушённый цвета текста и иконок акцентного элемента управления с мягкой заливкой.',
+  '959d0783': 'Основной и приглушённый цвета текста и иконок акцентного элемента управления с обводкой.',
+  '510032c9': 'Основной и приглушённый цвета текста и иконок статусного элемента управления со сплошной заливкой.',
+  '36e47877': 'Основной и приглушённый цвета текста и иконок статусного элемента управления с мягкой заливкой.',
+  b194d5cd: 'Основной и приглушённый цвета текста и иконок статусного элемента управления с обводкой.',
+  cd83f9b1: 'Основной и приглушённый цвета текста и иконок нейтрального элемента управления со сплошной заливкой.',
+  '25349dd1': 'Основной и приглушённый цвета текста и иконок нейтрального элемента управления с мягкой заливкой.',
+  '5500d301': 'Основной и приглушённый цвета текста и иконок нейтрального элемента управления с обводкой.',
+  b0090ca0: 'Непрозрачная заливка статичного элемента управления в обычном состоянии, при наведении и нажатии.',
+  '582953ce': 'Мягкая заливка статичного элемента управления в обычном состоянии, при наведении и нажатии.',
+  '9f2ca5ee': 'Основной и приглушённый цвета текста и иконок статичного элемента управления без сплошной заливки.',
+  '7a82166e': 'Обводка статичного элемента управления в обычном состоянии, при наведении и нажатии.',
+  c5b23a8a:
+    'Основной и приглушённый цвета текста и иконок статичного элемента со сплошной заливкой в обычном состоянии, при наведении и нажатии.',
+  '4cb1d053': 'Углы элемента скругляются по выбранной ступени на внешнем краю группы и остаются прямыми внутри неё.',
+};
+
+function groupRows(rows, fallback) {
+  const groups = new Map();
+  for (const row of rows) {
+    const path = row.name.split('/').slice(0, -1).join('/') || fallback;
+    if (!groups.has(path)) groups.set(path, []);
+    groups.get(path).push(row);
+  }
+  return groups;
+}
+
+function sharedDescription(rows) {
+  const descriptions = [...new Set(rows.map((row) => row.description || ''))].sort();
+  if (descriptions.length === 1) return descriptions[0] || '—';
+  let hash = 2166136261;
+  const source = descriptions.join('\n');
+  for (let i = 0; i < source.length; i++) hash = Math.imul(hash ^ source.charCodeAt(i), 16777619);
+  return groupDescriptions[(hash >>> 0).toString(16)];
+}
+
+function syntaxRuns(rows) {
+  const runs = [];
+  for (const row of rows) {
+    const syntax = Array.isArray(row.syntax) ? row.syntax : [];
+    const numbers = syntax.map((code) => code.match(/(\d+)(?=\)?$)/));
+    const numeric = numbers.length === 3 && numbers.every((m) => m && m[1] === numbers[0][1]);
+    const codes = numeric ? syntax.map((code) => code.replace(/\d+(?=\)?$)/, '00')) : null;
+    const key = codes && JSON.stringify(codes);
+    const last = runs[runs.length - 1];
+    if (key && last && last.key === key && last.lastNumber !== numbers[0][1]) {
+      last.rows.push(row);
+      last.lastNumber = numbers[0][1];
+    } else runs.push({ key, codes, rows: [row], lastNumber: numeric ? numbers[0][1] : null });
+  }
+  for (const run of runs) if (run.rows.length < 3) run.codes = null;
+  return runs;
+}
+
 const ICONS = {
   STRING:
     '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">\n<path d="M11.5 3C12.3284 3 13 3.67157 13 4.5V11.5C13 12.3284 12.3284 13 11.5 13H4.5L4.34668 12.9922C3.59028 12.9154 3 12.2767 3 11.5V4.5C3 3.67157 3.67157 3 4.5 3H11.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5V11.5C4 11.7761 4.22386 12 4.5 12H11.5C11.7761 12 12 11.7761 12 11.5V4.5C12 4.22386 11.7761 4 11.5 4H4.5ZM10 5.5C10.2761 5.5 10.5 5.72386 10.5 6V6.5C10.5 6.77614 10.2761 7 10 7C9.72386 7 9.5 6.77614 9.5 6.5H8.5V9.5C8.77614 9.5 9 9.72386 9 10C9 10.2761 8.77614 10.5 8.5 10.5H7.5C7.22386 10.5 7 10.2761 7 10C7 9.72386 7.22386 9.5 7.5 9.5V6.5H6.5C6.5 6.77614 6.27614 7 6 7C5.72386 7 5.5 6.77614 5.5 6.5V6C5.5 5.72386 5.72386 5.5 6 5.5H10Z" fill="#FAFAFA"/>\n</svg>\n',
@@ -213,6 +363,7 @@ function tableWidth(table) {
     table.nameWidth +
     table.modeWidths.reduce((a, b) => a + b, 0) +
     table.syntaxWidth +
+    401 +
     table.modes.length +
     1 +
     2 * table.theme.small
@@ -250,7 +401,7 @@ async function updateTables(widgetId, updateCurrent) {
     let hash = 2166136261;
     const serialized = JSON.stringify(table);
     for (let i = 0; i < serialized.length; i++) hash = Math.imul(hash ^ serialized.charCodeAt(i), 16777619);
-    const state = { table: Object.assign(metadata, { blocks: Object.keys(blocks).length, signature: '3/' + hash }) };
+    const state = { table: Object.assign(metadata, { blocks: Object.keys(blocks).length, signature: '4/' + hash }) };
     const maps = { blocks, pages: {}, positions: {} };
     let node = owners.get(table.id);
     if (node) owners.delete(table.id);
@@ -367,24 +518,90 @@ function renderTable(table, blocks) {
       ? h(Rectangle, { width: t.icon, height: t.icon, cornerRadius: t.swatchRadius, fill: color })
       : icon(row.type);
     const label = text(value);
-    return cell(
-      [
+    const colorInfo = (row.colorValues || [])[index];
+    const chip = h(
+      AutoLayout,
+      {
+        spacing: t.gap,
+        padding: { left: t.small, right: t.gap, top: t.small, bottom: t.small },
+        cornerRadius: t.chipRadius,
+        stroke: t.border,
+        strokeWidth: 1,
+        verticalAlignItems: 'center',
+      },
+      symbol,
+      label,
+    );
+    const children = colorInfo && colorInfo.literal ? [symbol, label] : [chip];
+    if (colorInfo && colorInfo.percent != null) {
+      children.push(h(AutoLayout, { width: 'fill-parent' }));
+      children.push(
+        h(
+          AutoLayout,
+          { width: 64, spacing: 'auto', verticalAlignItems: 'center' },
+          text(colorInfo.percent),
+          text('%', { fill: t.muted }),
+        ),
+      );
+    }
+    return cell(children, { width });
+  }
+  const spanHeight = (count) => count * 45 - 1;
+  const column = (...children) => h(AutoLayout, { direction: 'vertical', spacing: 1 }, ...children);
+
+  function syntaxColumn(rows) {
+    const width = table.syntaxWidth;
+    const cells = [];
+    for (const run of syntaxRuns(rows)) {
+      if (!run.codes) {
+        for (const row of run.rows) cells.push(cell([text(row.syntax[0] || '—')], { width }));
+        continue;
+      }
+      const platforms = ['Web', 'Android', 'iOS'];
+      cells.push(
         h(
           AutoLayout,
           {
-            spacing: t.gap,
-            padding: { left: t.small, right: t.gap, top: t.small, bottom: t.small },
-            cornerRadius: t.chipRadius,
-            stroke: t.border,
-            strokeWidth: 1,
-            verticalAlignItems: 'center',
+            width,
+            height: spanHeight(run.rows.length),
+            direction: 'vertical',
+            fill: t.cell,
+            padding: t.inset,
+            spacing: t.inset,
           },
-          symbol,
-          label,
+          ...run.codes.map((code, i) =>
+            h(
+              AutoLayout,
+              { width: 'fill-parent', spacing: 'auto', verticalAlignItems: 'center' },
+              text(platforms[i]),
+              h(
+                AutoLayout,
+                {
+                  cornerRadius: t.chipRadius,
+                  stroke: t.border,
+                  strokeWidth: 1,
+                  padding: { vertical: t.small, horizontal: t.gap },
+                },
+                text(code),
+              ),
+            ),
+          ),
         ),
-      ],
-      { width },
-    );
+      );
+    }
+    return column(...cells);
+  }
+  function descriptionColumn(rows) {
+    const description = sharedDescription(rows);
+    const descriptionCell = (description, count) =>
+      cell([text(description, Object.assign({}, t.caption, { width: 'fill-parent' }))], {
+        width: 400,
+        height: spanHeight(count),
+        padding: { left: t.inset, right: t.inset, top: t.inset, bottom: 0 },
+        verticalAlignItems: 'start',
+      });
+    if (description) return descriptionCell(description, rows.length);
+    return column(...rows.map((r) => descriptionCell(r.description || '—', 1)));
   }
   function groupBody(path, rows, table) {
     const parts = path.split('/');
@@ -393,15 +610,12 @@ function renderTable(table, blocks) {
       if (i) segments.push(text('/', { fill: t.muted }));
       segments.push(text(part, { fill: i === parts.length - 1 ? t.ink : t.muted }));
     });
-    const lines = rows.map((row) =>
-      h(
-        AutoLayout,
-        { key: row.id, spacing: 1 },
-        cell([icon(row.type), text(row.name.split('/').pop())], { width: table.nameWidth || 400 }),
-        ...row.values.map((v, i) => valueCell(row, v, i, (table.modeWidths || [])[i] || 400)),
-        syntaxCell(row, table.syntaxWidth || 586),
-      ),
-    );
+    const columns = [
+      column(...rows.map((row) => cell([icon(row.type), text(row.name.split('/').pop())], { width: table.nameWidth }))),
+      ...table.modes.map((_, i) => column(...rows.map((row) => valueCell(row, row.values[i], i, table.modeWidths[i])))),
+      syntaxColumn(rows),
+      descriptionColumn(rows),
+    ];
     return h(
       AutoLayout,
       { key: path, direction: 'vertical' },
@@ -410,46 +624,12 @@ function renderTable(table, blocks) {
         { spacing: t.small, height: 44, verticalAlignItems: 'center', padding: { horizontal: t.inset, vertical: 0 } },
         ...segments,
       ),
-      h(
-        AutoLayout,
-        { spacing: 1, cornerRadius: t.groupRadius, overflow: 'hidden' },
-        h(AutoLayout, { direction: 'vertical', spacing: 1 }, ...lines),
-      ),
+      h(AutoLayout, { spacing: 1, cornerRadius: t.groupRadius, overflow: 'hidden' }, ...columns),
     );
   }
-  function syntaxCell(row, width) {
-    const codes = Array.isArray(row.syntax) ? row.syntax : (row.syntax || '').split('\n');
-    const chips = [];
-    codes.forEach((value, i) => {
-      if (!value) return;
-      chips.push(
-        h(
-          AutoLayout,
-          {
-            key: String(i),
-
-            spacing: t.small,
-            padding: { horizontal: t.gap, vertical: t.small },
-            cornerRadius: t.chipRadius,
-            stroke: t.border,
-            strokeWidth: 1,
-            verticalAlignItems: 'center',
-          },
-          h(SVG, { width: t.icon, height: t.icon, src: platformIcons[i].replace('#FAFAFA', t.ink) }),
-          text(value, t.caption),
-        ),
-      );
-    });
-    return cell(chips, { width });
-  }
-  const groups = new Map();
   const rows = [];
   for (let i = 0; i < table.blocks; i++) rows.push(...(blocks.get(String(i)) || []));
-  for (const row of rows) {
-    const path = row.name.split('/').slice(0, -1).join('/') || table.name;
-    if (!groups.has(path)) groups.set(path, []);
-    groups.get(path).push(row);
-  }
+  const groups = groupRows(rows, table.name);
   return h(
     AutoLayout,
     { name: table.name, direction: 'vertical', padding: t.small, cornerRadius: t.outerRadius, fill: t.page },
@@ -458,7 +638,8 @@ function renderTable(table, blocks) {
       { cornerRadius: t.groupRadius, overflow: 'hidden', spacing: 1 },
       cell([text('Name')], { width: table.nameWidth || 400 }),
       ...table.modes.map((s, i) => cell([text(s)], { width: (table.modeWidths || [])[i] || 400 })),
-      cell([text('Code syntax')], { width: table.syntaxWidth || 586 }),
+      cell([text('Code syntax')], { width: table.syntaxWidth }),
+      cell([text('Description')]),
     ),
     ...[...groups].map(([path, rows]) => groupBody(path, rows, table)),
   );
