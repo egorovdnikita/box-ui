@@ -1,4 +1,4 @@
-/* global figma */
+/* global figma, __html__ */
 
 function tableTheme(consumer, vars, styles, byId) {
   function token(collection, name) {
@@ -59,7 +59,16 @@ function tableTheme(consumer, vars, styles, byId) {
   };
 }
 
-async function readTables(source, peers) {
+function consumerModes(node) {
+  const modes = Object.assign({}, node.resolvedVariableModes);
+  for (let current = node; current && current.type !== 'DOCUMENT'; current = current.parent) {
+    for (const [id, mode] of Object.entries(current.explicitVariableModes || {})) {
+      if (!(id in modes)) modes[id] = mode;
+    }
+  }
+  return modes;
+}
+async function readTables(source, peers, filter) {
   const [collections, variables] = await Promise.all([
     figma.variables.getLocalVariableCollectionsAsync(),
     figma.variables.getLocalVariablesAsync(),
@@ -93,10 +102,10 @@ async function readTables(source, peers) {
   }
 
   const owners = new Map(collections.map((c) => [c.id, c]));
-  async function swatch(value, owner, mode, visited = new Set()) {
+  async function swatch(value, owner, mode, modes, visited = new Set()) {
     if (!value || typeof value !== 'object') return null;
     if ('opacity' in value) {
-      const base = await swatch(value.color, owner, mode, visited);
+      const base = await swatch(value.color, owner, mode, modes, visited);
       if (!base) return null;
       return Object.assign({}, base, { a: (base.a * value.opacity) / 100 });
     }
@@ -108,11 +117,14 @@ async function readTables(source, peers) {
     if (!v) return null;
     const c = owners.get(v.variableCollectionId);
     if (!c) return null;
-    const next = c.id === owner ? mode : (figma.currentPage.explicitVariableModes || {})[c.id] || c.defaultModeId;
-    return swatch(v.valuesByMode[next], owner, mode, visited);
+    const next = c.id === owner ? mode : modes[c.id] || c.defaultModeId;
+    return swatch(v.valuesByMode[next], owner, mode, modes, visited);
   }
   const tables = [];
   for (const collection of collections) {
+    if (filter && !filter.has(collection.id)) continue;
+    const consumer = peers.get(collection.id) || source;
+    const modes = consumerModes(consumer);
     const rows = [];
     for (const id of collection.variableIds) {
       const v = byId.get(id);
@@ -124,7 +136,7 @@ async function readTables(source, peers) {
         const raw = v.valuesByMode[mode.modeId];
         let display = raw;
         if (v.resolvedType === 'COLOR') {
-          const color = await swatch(raw, collection.id, mode.modeId);
+          const color = await swatch(raw, collection.id, mode.modeId, modes);
           swatches.push(color);
           const explicitAlpha = raw && 'opacity' in raw;
           const showHex = !!color && (explicitAlpha || 'r' in raw);
@@ -148,7 +160,6 @@ async function readTables(source, peers) {
         syntax: ['WEB', 'ANDROID', 'iOS'].map((k) => v.codeSyntax[k] || ''),
       });
     }
-    const consumer = peers.get(collection.id) || source;
     const theme = tableTheme(consumer, vars, styles, byId);
     tables.push({ theme, id: collection.id, name: collection.name, modes: collection.modes.map((m) => m.name), rows });
   }
@@ -321,19 +332,24 @@ function sharedDescription(rows) {
   return groupDescriptions[(hash >>> 0).toString(16)];
 }
 
-function syntaxRuns(rows) {
+function syntaxRuns(rows, collectionId) {
+  const primitives = ['7101:11364', '7101:11365', '7101:11366', '7101:11367', '7101:11368'];
+  if (!primitives.some((id) => collectionId === 'VariableCollectionId:' + id)) return [{ rows, codes: null }];
   const runs = [];
   for (const row of rows) {
+    const leaf = row.name.split('/').pop();
+    const token = leaf.replace(/-/g, '').toLowerCase();
+    const numeric = /^\d+$/.test(leaf);
     const syntax = Array.isArray(row.syntax) ? row.syntax : [];
-    const numbers = syntax.map((code) => code.match(/(\d+)(?=\)?$)/));
-    const numeric = numbers.length === 3 && numbers.every((m) => m && m[1] === numbers[0][1]);
-    const codes = numeric ? syntax.map((code) => code.replace(/\d+(?=\)?$)/, '00')) : null;
-    const key = codes && JSON.stringify(codes);
+    const codes = syntax.map((code, i) => {
+      const suffix = i === 0 ? leaf + ')' : token;
+      if (!code || !code.toLowerCase().endsWith(suffix.toLowerCase())) return null;
+      return code.slice(0, -suffix.length) + (numeric ? '00' : '*') + (i === 0 ? ')' : '');
+    });
+    const key = codes.length === 3 && codes.every(Boolean) ? JSON.stringify(codes) : null;
     const last = runs[runs.length - 1];
-    if (key && last && last.key === key && last.lastNumber !== numbers[0][1]) {
-      last.rows.push(row);
-      last.lastNumber = numbers[0][1];
-    } else runs.push({ key, codes, rows: [row], lastNumber: numeric ? numbers[0][1] : null });
+    if (key && last && last.key === key) last.rows.push(row);
+    else runs.push({ key, rows: [row], codes: key ? codes : null });
   }
   for (const run of runs) if (run.rows.length < 3) run.codes = null;
   return runs;
@@ -359,97 +375,100 @@ function tableWidth(table) {
     2 * table.theme.small
   );
 }
-async function updateTables(widgetId, updateCurrent) {
-  const source = await figma.getNodeByIdAsync(widgetId);
-  const peers = figma.currentPage.findWidgetNodesByWidgetId(source.widgetId);
-  const owners = new Map();
-  const unused = [];
-  for (const node of peers) {
-    const id = node.getPluginData('collection');
-    if (id && !owners.has(id)) owners.set(id, node);
-    else unused.push(node);
+function encodeTable(table) {
+  const rows = table.rows;
+  const metadata = {
+    theme: table.theme,
+    id: table.id,
+    name: table.name,
+    modes: table.modes,
+    nameWidth: table.nameWidth,
+    modeWidths: table.modeWidths,
+  };
+  const blocks = {};
+  for (let i = 0; i < rows.length; i += 16) blocks[i / 16] = rows.slice(i, i + 16);
+  let hash = 2166136261;
+  const serialized = JSON.stringify(table);
+  for (let i = 0; i < serialized.length; i++) hash = Math.imul(hash ^ serialized.charCodeAt(i), 16777619);
+  const state = { table: Object.assign(metadata, { blocks: Object.keys(blocks).length, signature: '6/' + hash }) };
+  const maps = { blocks, pages: {}, positions: {} };
+  return { state, maps, blocks };
+}
+async function fileWidgets(widgetId) {
+  const result = [];
+  for (const page of figma.root.children) {
+    await page.loadAsync();
+    result.push(...page.findWidgetNodesByWidgetId(widgetId));
   }
-  const tables = await readTables(source, owners);
-  unused.sort((a, b) => Number(a.id === source.id) - Number(b.id === source.id));
-  let right = Math.max(...peers.map((n) => n.x + n.width)) + 144;
-  const firstLayout = owners.size === 0;
-  const top = source.y;
-  if (firstLayout) right = source.x;
-  for (const table of tables) {
-    const rows = table.rows;
-    const metadata = {
-      theme: table.theme,
-      id: table.id,
-      name: table.name,
-      modes: table.modes,
-      nameWidth: table.nameWidth,
-      modeWidths: table.modeWidths,
-    };
-    const blocks = {};
-    for (let i = 0; i < rows.length; i += 16) blocks[i / 16] = rows.slice(i, i + 16);
-    let hash = 2166136261;
-    const serialized = JSON.stringify(table);
-    for (let i = 0; i < serialized.length; i++) hash = Math.imul(hash ^ serialized.charCodeAt(i), 16777619);
-    const state = { table: Object.assign(metadata, { blocks: Object.keys(blocks).length, signature: '5/' + hash }) };
-    const maps = { blocks, pages: {}, positions: {} };
-    let node = owners.get(table.id);
-    if (node) owners.delete(table.id);
-    else node = unused.pop();
-    if (node) {
-      const saved = node.widgetSyncedState.table;
-      if (saved && saved.signature === state.table.signature && node.width === tableWidth(table) && node.height > 44)
-        continue;
-      if (node.id === widgetId) updateCurrent(state.table, blocks);
-      else node.setWidgetSyncedState(state, maps);
-      if (!firstLayout) right = Math.max(right, node.x + tableWidth(table) + 144);
-    } else {
-      node = source.cloneWidget(state, maps);
-      if (!firstLayout) {
-        node.x = right;
-        node.y = top;
-        right += tableWidth(table) + 144;
+  return result;
+}
+async function refreshExisting(source, scope, updateCurrent, existing) {
+  const nodes = existing || (scope === 'file' ? await fileWidgets(source.widgetId) : [source]);
+  // Разные моды экземпляров требуют отдельного разрешения алиасов.
+  const batches = new Map();
+  for (const node of nodes) {
+    const id = node.getPluginData('collection') || (node.widgetSyncedState.table || {}).id;
+    if (!id) continue;
+    const key = JSON.stringify(Object.entries(consumerModes(node)).sort());
+    if (!batches.has(key)) batches.set(key, new Map());
+    const batch = batches.get(key);
+    if (!batch.has(id)) batch.set(id, []);
+    batch.get(id).push(node);
+  }
+  for (const batch of batches.values()) {
+    const consumers = new Map([...batch].map(([id, ns]) => [id, ns[0]]));
+    const tables = await readTables(source, consumers, consumers);
+    for (const table of tables) {
+      const { state, maps, blocks } = encodeTable(table);
+      for (const node of batch.get(table.id)) {
+        if (node.id === source.id) updateCurrent(state.table, blocks);
+        else node.setWidgetSyncedState(state, maps);
       }
     }
-    if (firstLayout) {
-      node.x = right;
-      node.y = top;
-      right += tableWidth(table) + 144;
-    }
-    node.setPluginData('collection', table.id);
-    node.name = table.name;
-    // Дать редактору обработать изменения одной коллекции перед следующей.
-    await new Promise((resolve) => setTimeout(resolve, 100));
   }
-
-  const sizes = new Map(tables.map((t) => [t.id, tableWidth(t)]));
-  const edges = new Map();
-  for (const n of figma.currentPage.findWidgetNodesByWidgetId(source.widgetId).sort((a, b) => a.x - b.x)) {
-    const width = sizes.get(n.getPluginData('collection'));
-    if (!width) continue;
-    const edge = edges.get(n.y);
-    if (edge != null && n.x < edge) n.x = edge;
-    edges.set(n.y, n.x + width + 144);
-  }
-  if (tables.length) for (const node of [...owners.values(), ...unused]) node.remove();
-  else
-    for (const node of peers) {
-      if (node.id === source.id) {
-        node.setWidgetSyncedState({ table: { empty: true } });
-        node.setPluginData('collection', '');
-      } else node.remove();
-    }
 }
 function VariableTables() {
   const [table, setTable] = useSyncedState('table', null);
   const blocks = figma.widget.useSyncedMap('blocks');
   const id = useWidgetId();
-  async function refresh() {
+  async function refresh(scope) {
     try {
-      await updateTables(id, (metadata, nextBlocks) => {
+      const updateCurrent = (metadata, nextBlocks) => {
         for (const key of Object.keys(nextBlocks)) blocks.set(key, nextBlocks[key]);
         for (const key of blocks.keys()) if (!(key in nextBlocks)) blocks.delete(key);
         setTable(metadata);
-      });
+      };
+      if (table && table.id) await refreshExisting(await figma.getNodeByIdAsync(id), scope, updateCurrent);
+      else {
+        const launcher = await figma.getNodeByIdAsync(id);
+        const existing = (await fileWidgets(launcher.widgetId)).filter(
+          (node) => node.getPluginData('collection') || (node.widgetSyncedState.table || {}).id,
+        );
+        {
+          if (existing.length) await refreshExisting(launcher, 'file', updateCurrent, existing);
+          const ids = new Set(
+            existing.map((node) => node.getPluginData('collection') || node.widgetSyncedState.table.id),
+          );
+          const collections = await figma.variables.getLocalVariableCollectionsAsync();
+          const missing = new Set(collections.filter((c) => !ids.has(c.id)).map((c) => c.id));
+          if (!collections.length) updateCurrent({ empty: true }, {});
+          else if (!missing.size) launcher.remove();
+          else {
+            const tables = await readTables(launcher, new Map(), missing);
+            let x = launcher.x;
+            for (const [index, t] of tables.entries()) {
+              const { state, maps, blocks } = encodeTable(t);
+              const node = index ? launcher.cloneWidget(state, maps) : launcher;
+              if (!index) updateCurrent(state.table, blocks);
+              node.setPluginData('collection', t.id);
+              node.name = t.name;
+              node.x = x;
+              node.y = launcher.y;
+              x += tableWidth(t) + 144;
+            }
+          }
+        }
+      }
     } catch (e) {
       figma.notify('Не удалось обновить таблицы: ' + e.message, { error: true });
     }
@@ -492,16 +511,36 @@ function VariableTables() {
       })(),
     );
   });
-  usePropertyMenu([{ itemType: 'action', propertyName: 'sync', tooltip: 'Обновить все таблицы' }], refresh);
+  function chooseScope() {
+    return new Promise((resolve) => {
+      figma.showUI(__html__, { width: 260, height: 104, themeColors: true, title: 'Обновить таблицы' });
+      figma.ui.onmessage = async (scope) => {
+        if (scope !== 'one' && scope !== 'file') return;
+        figma.ui.close();
+        try {
+          await refresh(scope);
+        } finally {
+          resolve();
+        }
+      };
+    });
+  }
+  usePropertyMenu(
+    [
+      { itemType: 'action', propertyName: 'one', tooltip: 'Обновить эту таблицу' },
+      { itemType: 'action', propertyName: 'file', tooltip: 'Обновить все таблицы в файле' },
+    ],
+    ({ propertyName }) => refresh(propertyName),
+  );
   if (!table || !table.theme)
     return h(
       AutoLayout,
       { padding: 12, fill: '#171717', cornerRadius: 8, onClick: refresh },
       h(Text, { fill: '#FAFAFA' }, 'Обновить все таблицы'),
     );
-  return renderTable(table, blocks);
+  return renderTable(table, blocks, chooseScope);
 }
-function renderTable(table, blocks) {
+function renderTable(table, blocks, onClick) {
   const t = table.theme;
   function text(value, props = {}) {
     return h(Text, Object.assign({ fill: t.ink }, t.body, props), value);
@@ -531,7 +570,14 @@ function renderTable(table, blocks) {
   function valueCell(row, value, index, width) {
     const color = row.swatches[index];
     const symbol = color
-      ? h(Rectangle, { width: t.icon, height: t.icon, cornerRadius: t.swatchRadius, fill: color })
+      ? h(Rectangle, {
+          width: t.icon,
+          height: t.icon,
+          cornerRadius: t.swatchRadius,
+          fill: color,
+          stroke: t.border,
+          strokeWidth: 1,
+        })
       : icon(row.type);
     const label = text(value);
     const colorInfo = (row.colorValues || [])[index];
@@ -555,8 +601,9 @@ function renderTable(table, blocks) {
         h(
           AutoLayout,
           { width: 64, spacing: 'auto', verticalAlignItems: 'center' },
-          text(colorInfo.percent),
-          text('%', { fill: t.muted }),
+          h(Rectangle, { width: 1, height: t.icon, fill: t.border }),
+          text(colorInfo.percent, { width: 20 }),
+          text('%'),
         ),
       );
     }
@@ -568,7 +615,7 @@ function renderTable(table, blocks) {
   function syntaxColumn(rows) {
     const width = 400;
     const cells = [];
-    for (const run of syntaxRuns(rows)) {
+    for (const run of syntaxRuns(rows, table.id)) {
       if (!run.codes) {
         for (const row of run.rows)
           cells.push(cell([text(row.syntax[0] || '—', { width: width - 2 * t.inset })], { width }));
@@ -649,7 +696,7 @@ function renderTable(table, blocks) {
   const groups = groupRows(rows, table.name);
   return h(
     AutoLayout,
-    { name: table.name, direction: 'vertical', padding: t.small, cornerRadius: t.outerRadius, fill: t.page },
+    { onClick, name: table.name, direction: 'vertical', padding: t.small, cornerRadius: t.outerRadius, fill: t.page },
     h(
       AutoLayout,
       { cornerRadius: t.groupRadius, overflow: 'hidden', spacing: 1 },

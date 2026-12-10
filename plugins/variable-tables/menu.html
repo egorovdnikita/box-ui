@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <style>
+    body {
+      margin: 12px;
+      display: grid;
+      gap: 8px;
+      font:
+        13px Inter,
+        sans-serif;
+      color: var(--figma-color-text);
+      background: var(--figma-color-bg);
+    }
+    button {
+      height: 36px;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      background: var(--figma-color-bg-secondary);
+      border: 1px solid var(--figma-color-border);
+      border-radius: 6px;
+    }
+    button:hover {
+      background: var(--figma-color-bg-hover);
+    }
+  </style>
+  <button data-scope="one">Обновить эту таблицу</button>
+  <button data-scope="file">Обновить все таблицы в файле</button>
+  <script>
+    for (const button of document.querySelectorAll('button')) {
+      button.onclick = () => parent.postMessage({ pluginMessage: button.dataset.scope }, '*');
+    }
+  </script>
+</html>

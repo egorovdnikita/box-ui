@@ -46,3 +46,75 @@ it('восстанавливает Description старой таблицы и и
   expect(JSON.stringify(tree)).toContain(description);
   expect(JSON.stringify(tree)).not.toContain('1131');
 });
+
+it('объединяет именованную шкалу примитивов и оставляет построчный Web у Brand и System', () => {
+  const source = readFileSync(new URL('../plugins/variable-tables/code.js', import.meta.url), 'utf8');
+  const rows = ['thin', 'regular', 'bold'].map((weight) => {
+    const suffix = weight[0].toUpperCase() + weight.slice(1);
+    return {
+      name: 'typography/font-weight/' + weight,
+      syntax: ['var(--font-weight-' + weight + ')', 'fontWeight' + suffix, 'Typography.fontWeight' + suffix],
+    };
+  });
+  const context = { figma: { widget: { register() {} } }, rows };
+  const runs = (id: string) =>
+    runInNewContext(source + '\nsyntaxRuns(rows, ' + JSON.stringify(id) + ')', { ...context });
+  expect(runs('VariableCollectionId:7101:11365')[0].codes).toEqual([
+    'var(--font-weight-*)',
+    'fontWeight*',
+    'Typography.fontWeight*',
+  ]);
+  for (const id of ['VariableCollectionId:6564:14', 'VariableCollectionId:6566:2'])
+    expect(runs(id)).toEqual([{ rows, codes: null }]);
+});
+
+it('обновляет выбранный экземпляр отдельно, а все экземпляры — на всех страницах', async () => {
+  const source = readFileSync(new URL('../plugins/variable-tables/code.js', import.meta.url), 'utf8');
+  const writes: string[] = [];
+  let loads = 0;
+  const node = (id: string) => ({
+    id,
+    widgetId: 'tables',
+    parent: { id: 'page' },
+    getPluginData: () => 'collection',
+    resolvedVariableModes: {},
+    setWidgetSyncedState: () => writes.push(id),
+  });
+  const first = node('first'),
+    copy = node('copy'),
+    otherPage = node('otherPage');
+  const figma = {
+    widget: { register() {} },
+    loadAllPagesAsync: async () => {
+      loads++;
+    },
+    root: {
+      children: [
+        {
+          loadAsync: async () => {
+            loads++;
+          },
+          findWidgetNodesByWidgetId: () => [first, copy],
+        },
+        {
+          loadAsync: async () => {
+            loads++;
+          },
+          findWidgetNodesByWidgetId: () => [otherPage],
+        },
+      ],
+    },
+  };
+  const invoke = (scope: string) =>
+    runInNewContext(
+      source + '\nreadTables=async()=>[{id:"collection",rows:[]}];refreshExisting(first,scope,updateCurrent)',
+      { figma, first, scope, updateCurrent: () => writes.push(first.id) },
+    );
+  await invoke('one');
+  expect(writes).toEqual(['first']);
+  expect(loads).toBe(0);
+  writes.length = 0;
+  await invoke('file');
+  expect(writes).toEqual(['first', 'copy', 'otherPage']);
+  expect(loads).toBe(2);
+});

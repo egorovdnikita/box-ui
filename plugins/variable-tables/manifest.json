@@ -6,6 +6,7 @@
   "containsWidget": true,
   "editorType": ["figma"],
   "main": "code.js",
+  "ui": "menu.html",
   "documentAccess": "dynamic-page",
   "networkAccess": {
     "allowedDomains": ["none"]
