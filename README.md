@@ -62,7 +62,7 @@ import { Icon } from '@box-ui/icons';
 - [Иконки](docs/icons.md)
 - [Storybook и его публикация](docs/storybook.md)
 - [Пересборка из Figma, проверки и работа с Claude](docs/development.md)
-- **Виджет таблиц Variables.** В Figma Desktop импортируйте [manifest.json](plugins/variable-tables/manifest.json) через Widgets → Development → Import widget from manifest… и вставьте «Box UI · Таблицы коллекций» на холст. Нажмите «Обновить все таблицы». На текущей странице появится отдельный виджет для каждой локальной коллекции. В каждой таблице видны все группы и моды. Чтобы синхронизировать комплект, выберите любой виджет и нажмите «Обновить все таблицы» в его меню.
+- **Виджет таблиц Variables.** В Figma Desktop импортируйте [manifest.json](plugins/variable-tables/manifest.json) через Widgets → Development → Import widget from manifest… и вставьте «Box UI · Таблицы коллекций» на холст. При вставке на текущей странице появится отдельный виджет для каждой локальной коллекции. В каждой таблице видны все группы и моды. Высота строк — 44 px. Code syntax показывает Web, Android и iOS в отдельных чипах. При синхронизации виджет читает цвета, интервалы, размеры и скругления из Variables с учётом мод экземпляра, а типографику — из стилей Body/M/Medium и Caption/L/Medium. Чтобы синхронизировать комплект, выберите любой виджет и нажмите «Обновить все таблицы» в его меню.
 - [Перевыгрузка дампов Figma](tokens/figma/README.md)
 - [Журнал аудитов](docs/AUDIT_LOG.md)
 - [Аудит: состояние, решения и открытые пункты](docs/audits/2026-10-21-foundation-core.md)
