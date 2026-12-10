@@ -183,16 +183,6 @@ async function measureColumns(tables) {
     for (const table of tables) {
       const t = table.theme;
       await applyFont(probe, t.body);
-      table.syntaxWidth = Math.max(400, 2 * t.inset + maxWidth(table.rows.map((r) => r.syntax[0])));
-      for (const rows of groupRows(table.rows, table.name).values()) {
-        for (const run of syntaxRuns(rows)) {
-          if (run.codes)
-            table.syntaxWidth = Math.max(
-              table.syntaxWidth,
-              2 * t.inset + 3 * t.gap + maxWidth(['Android', 'Web', 'iOS']) + maxWidth(run.codes),
-            );
-        }
-      }
       table.modeWidths = table.modes.map((m, i) =>
         Math.max(
           400,
@@ -362,7 +352,7 @@ function tableWidth(table) {
   return (
     table.nameWidth +
     table.modeWidths.reduce((a, b) => a + b, 0) +
-    table.syntaxWidth +
+    400 +
     401 +
     table.modes.length +
     1 +
@@ -394,14 +384,13 @@ async function updateTables(widgetId, updateCurrent) {
       modes: table.modes,
       nameWidth: table.nameWidth,
       modeWidths: table.modeWidths,
-      syntaxWidth: table.syntaxWidth,
     };
     const blocks = {};
     for (let i = 0; i < rows.length; i += 16) blocks[i / 16] = rows.slice(i, i + 16);
     let hash = 2166136261;
     const serialized = JSON.stringify(table);
     for (let i = 0; i < serialized.length; i++) hash = Math.imul(hash ^ serialized.charCodeAt(i), 16777619);
-    const state = { table: Object.assign(metadata, { blocks: Object.keys(blocks).length, signature: '4/' + hash }) };
+    const state = { table: Object.assign(metadata, { blocks: Object.keys(blocks).length, signature: '5/' + hash }) };
     const maps = { blocks, pages: {}, positions: {} };
     let node = owners.get(table.id);
     if (node) owners.delete(table.id);
@@ -466,7 +455,34 @@ function VariableTables() {
     }
   }
   figma.widget.useEffect(() => {
-    if (table) return;
+    if (table) {
+      if (!table.id || !table.blocks) return;
+      const oldBlocks = blocks
+        .keys()
+        .filter((key) => (blocks.get(key) || []).some((row) => row.description === undefined));
+      if (!oldBlocks.length) return;
+      figma.widget.waitForTask(
+        (async () => {
+          const variables = await figma.variables.getLocalVariablesAsync();
+          const descriptions = new Map(
+            variables.filter((v) => v.variableCollectionId === table.id).map((v) => [v.id, v.description.trim()]),
+          );
+          for (const key of oldBlocks) {
+            const rows = blocks.get(key);
+            if (rows && rows.some((row) => row.description === undefined))
+              blocks.set(
+                key,
+                rows.map((row) =>
+                  row.description === undefined
+                    ? Object.assign({}, row, { description: descriptions.get(row.id) || '' })
+                    : row,
+                ),
+              );
+          }
+        })(),
+      );
+      return;
+    }
     figma.widget.waitForTask(
       (async () => {
         const node = await figma.getNodeByIdAsync(id);
@@ -550,11 +566,12 @@ function renderTable(table, blocks) {
   const column = (...children) => h(AutoLayout, { direction: 'vertical', spacing: 1 }, ...children);
 
   function syntaxColumn(rows) {
-    const width = table.syntaxWidth;
+    const width = 400;
     const cells = [];
     for (const run of syntaxRuns(rows)) {
       if (!run.codes) {
-        for (const row of run.rows) cells.push(cell([text(row.syntax[0] || '—')], { width }));
+        for (const row of run.rows)
+          cells.push(cell([text(row.syntax[0] || '—', { width: width - 2 * t.inset })], { width }));
         continue;
       }
       const platforms = ['Web', 'Android', 'iOS'];
@@ -594,7 +611,7 @@ function renderTable(table, blocks) {
   function descriptionColumn(rows) {
     const description = sharedDescription(rows);
     const descriptionCell = (description, count) =>
-      cell([text(description, Object.assign({}, t.caption, { width: 'fill-parent' }))], {
+      cell([text(description, Object.assign({}, t.caption, { width: 400 - 2 * t.inset }))], {
         width: 400,
         height: spanHeight(count),
         padding: { left: t.inset, right: t.inset, top: t.inset, bottom: 0 },
@@ -638,7 +655,7 @@ function renderTable(table, blocks) {
       { cornerRadius: t.groupRadius, overflow: 'hidden', spacing: 1 },
       cell([text('Name')], { width: table.nameWidth || 400 }),
       ...table.modes.map((s, i) => cell([text(s)], { width: (table.modeWidths || [])[i] || 400 })),
-      cell([text('Code syntax')], { width: table.syntaxWidth }),
+      cell([text('Code syntax')]),
       cell([text('Description')]),
     ),
     ...[...groups].map(([path, rows]) => groupBody(path, rows, table)),
