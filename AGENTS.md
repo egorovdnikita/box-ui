@@ -1,21 +1,6 @@
-# Box UI — инструкции по работе с проектом
+# box-ui — правила для Claude
 
 Дизайн-система box-ui. Один агент ведёт и Figma, и этот репозиторий: правит переменные и документацию в Figma через Figma MCP, затем в той же сессии синхронизирует код, проверяет и публикует. Пересылки между чатами и changelog-блоки не нужны.
-
-## Работа в репозитории
-
-Команды выполняй из корня монорепозитория. Используй npm workspaces и Node из `.nvmrc` (24). Для чистой установки выполни `npm ci`. Скрипт `prepare` соберёт токены, иконки и `llms.txt`.
-
-| Задача           | Где менять                                                                                                                 | Как проверить                                           |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Токены и моды    | Дампы в `tokens/figma/`, преобразование в CSS в `packages/tokens/scripts/build.mjs`                                        | `npm run build:tokens`, затем `npm test`                |
-| Иконки           | Манифесты и исходная графика в `packages/icons/`, порядок экспорта в `docs/icons.md`                                       | `npm run build:icons`, затем `npm test`                 |
-| React-компоненты | `packages/react/src/components.tsx` и `styles.css`, публичные экспорты в `index.ts`, моды провайдера в `BoxUIProvider.tsx` | `npm run typecheck`, `npm test` и история компонента    |
-| Storybook        | Истории в `apps/storybook/stories/`, тулбар и декораторы в `apps/storybook/.storybook/`                                    | `npm run storybook` (порт 6006), `npm run test:stories` |
-
-Правь исходники генераторов или входные данные. Для обновления `packages/tokens/dist/`, наборов в `packages/icons/src/data/` и `llms.txt` запускай сборку. При изменении логики добавь в `tests/` тест, который воспроизводит исходную ошибку или проверяет новое поведение.
-
-Перед отправкой изменений запускай `npm run check`. Команда собирает пакеты, проверяет типы, ESLint и форматирование, запускает Vitest и тесты историй и собирает Storybook. Для тестов историй при первом запуске установи браузер командой `npx playwright install chromium-headless-shell`. CI дополнительно выполняет `npm audit --omit=dev --audit-level=moderate`. Для визуальной правки открой изменённую историю и проверь соседние варианты в Chrome через расширение ChatGPT. В отчёте укажи, какие варианты видел и какие проверки прошли автоматически.
 
 ## Источники
 
@@ -25,7 +10,7 @@
 | Код                                   | этот репозиторий                                                                                         |
 | Storybook                             | https://egorovdnikita.github.io/box-ui/                                                                  |
 | Аудит и открытые пункты               | `docs/audits/2026-10-21-foundation-core.md`                                                              |
-| Синхронизация спецификаций переменных | [навык синхронизации](.agents/skills/sync-variable-documentation/SKILL.md)                               |
+| Синхронизация спецификаций переменных | скилл `.claude/skills/sync-variable-documentation`                                                       |
 
 Для работы с Figma нужен подключённый Figma MCP (`use_figma`). Перед первым вызовом `use_figma` загрузить скилл figma-use: через плагин Figma или ресурс `skill://figma/figma-use/SKILL.md`.
 
@@ -67,9 +52,9 @@
 
 Граф алиасов: Primitives → System · Color → Brand · Contrast → Brand · Color → Theme → Appearance → State; Status ← System · Color, Theme ← Status; Responsive ← Primitives, Brand · Rounding / Typography; Position ← Responsive (`rounding/base/*`). System · Color по факту — фундамент _под_ Brand (именованные шкалы и ахроматика для Monochrome). Brand · Contrast ссылается только на Primitives и System · Color, Brand · Color — только на Brand · Contrast, остальной Brand — на Primitives.
 
-В Foundation – Core спецификации распределены по страницам коллекций внутри разделов `◉ PRIMITIVES`, `★ BRAND` и `❖ SYSTEM`. Название `Color` встречается во всех трёх разделах. Сначала получи список страниц, затем выбери страницу по разделу и ID. Для поиска по имени используй `name.trim()`. В разделе `★ ICONS` находятся Master, System, Flags, Payments и Brands, в `❖ COMPONENTS` — Button и Icon Button.
+Страницы Figma: `⌘ Overview` · `◉ TOKENS` (Primitives, Brand, System) · `★ ICONS` (Master, System, Flags, Payments, Brands) · `❖ COMPONENTS` (Button, Icon Button) · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
 
-Спецификации переменных собраны из обычных фреймов. При обновлении сохраняй привязки отступов, скруглений, размеров и цветов к токенам.
+Спецификации переменных — страницы `◉ TOKENS › Primitives`, `Brand`, `System`: карточка на коллекцию (фрейм верхнего уровня страницы), строка на группу. Они собраны из обычных фреймов без компонентов, все отступы, скругления, размеры и цвета привязаны к токенам. DocTable удалён полностью.
 
 Настройки страницы (панель Page, без выделения) — одинаковые на всех страницах, кроме `Cover`, и обязательны для новой: фон `#1E1E1E`, моды ★ Color = Indigo, ★ Contrast = Default, ★ Icon = Bold, ★ Rounding = Low, ★ Typography = Inter, ❖ Theme = Dark.
 
@@ -86,7 +71,7 @@
 - **Brand · Color:** `solid/*`, `alpha/*`, `on-solid`, `on-solid-muted`, `on-solid-alpha/*`, `contrast`, `static/{fill|content}/{default|hover|active}`; всё зеркально в `inverse/`. Слово `control` в бренде не использовать.
 - **Публикация:** файл не публикуется как библиотека, `Hide from publishing` не используется.
 
-## Изменение переменных Figma и синхронизация с кодом
+## Протокол любой правки
 
 1. **Прочитать.** Read-only `use_figma`: ID коллекций, моды, имена в зоне правки, все ссылки на них (алиасы во всех модах, привязки в компонентах и стилях), использование в коде (`grep` по `packages/`, `apps/`, `scripts/`, `tests/`).
 2. **План** с перечнем путей и пометкой breaking / non-breaking. Breaking — только после «да».
@@ -95,7 +80,7 @@
 5. **Документация в Figma** — по скиллу `sync-variable-documentation`: обновить затронутые карточки спецификаций (строки, описания, Code Syntax на трёх платформах, моды), найти старые имена в текстах на всех страницах; скриншот изменённой карточки.
 6. **Репо:** перевыгрузить затронутые дампы и `meta.json` через `use_figma` по `tokens/figma/README.md`, сверить FNV-суммы с Figma, поправить код при переименованиях, `npm run check`.
 7. **Коммит и публикация:** понятное сообщение коммита с перечнем breaking-изменений, пуш в `main`. Storybook публикуется сам после зелёного `Check` (воркфлоу `storybook.yml`); проверить, что публикация прошла, и открыть сайт.
-8. **При работе по аудиту:** запись в `docs/AUDIT_LOG.md`; решения владельца — в его раздел «Сознательно не трогаем»; статус открытого пункта — в `docs/audits/2026-10-21-foundation-core.md`.
+8. **Аудит:** запись в `docs/AUDIT_LOG.md`; решения владельца — в его раздел «Сознательно не трогаем»; статус открытого пункта — в `docs/audits/2026-10-21-foundation-core.md`.
 
 ## Иконки
 
