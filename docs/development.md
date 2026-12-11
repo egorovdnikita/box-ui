@@ -64,7 +64,7 @@ Indigo 500 у Button (4.46:1, решение Figma — история в реж�
 Figma и этот репозиторий ведёт один агент в Claude Code: правит переменные и документацию в
 Figma через Figma MCP и в той же сессии синхронизирует код, проверяет и публикует Storybook.
 
-- [`CLAUDE.md`](../CLAUDE.md) — правила: источники, карта коллекций, конвенции переменных,
+- [`AGENTS.md`](../AGENTS.md) — правила: источники, карта коллекций, конвенции переменных,
   протокол любой правки и что считается breaking.
 - [`docs/audits/2026-10-21-foundation-core.md`](audits/2026-10-21-foundation-core.md) — текущее состояние, принятые решения и открытые пункты.
 - [`.claude/skills/sync-variable-documentation`](../.claude/skills/sync-variable-documentation/SKILL.md)

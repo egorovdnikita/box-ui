@@ -56,7 +56,7 @@ import { Icon } from '@box-ui/icons';
 
 ## Документация
 
-- [Паспорт проекта и правила для агентов](CLAUDE.md)
+- [Паспорт проекта и правила для агентов](AGENTS.md)
 - [Граф переменных и переключатели мод](docs/variable-graph.md)
 - [Пакеты](docs/packages.md)
 - [Иконки](docs/icons.md)
