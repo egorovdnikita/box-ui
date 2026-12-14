@@ -16,11 +16,11 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/addon-a11y": "^11.0.5",
     "@storybook/addon-designs": "^13.0.0",
-    "@storybook/addon-docs": "^11.0.3",
-    "@storybook/addon-vitest": "^11.0.3",
-    "@storybook/react-vite": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/addon-vitest": "^11.0.5",
+    "@storybook/react-vite": "^11.0.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitest/browser": "^5.1.2",
