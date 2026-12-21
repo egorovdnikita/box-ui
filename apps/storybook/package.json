@@ -21,12 +21,12 @@
     "@storybook/addon-docs": "^11.0.3",
     "@storybook/addon-vitest": "^11.0.3",
     "@storybook/react-vite": "^11.0.3",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitest/browser": "^5.1.2",
     "@vitest/browser-playwright": "^5.1.2",
-    "playwright": "^1.65.2",
+    "playwright": "^1.66.1",
     "storybook": "^11.0.3",
-    "vite": "^8.4.1"
+    "vite": "^8.4.4"
   }
 }
