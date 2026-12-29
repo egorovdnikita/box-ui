@@ -16,7 +16,7 @@
  *                    ^-- ❖ Appearance      [data-appearance]  Solid Soft Outline Ghost
  *                         ^-- ❖ State           [data-state]       Default Hover Active Disabled
  *     ^-- ★ Rounding        [data-radius]      Low Medium High Full
- *     ^-- ★ Typography      [data-font]        Inter, Inter Display, Inter Tight, Inter Variable
+ *     ^-- ★ Typography      [data-font]        Inter, Inter Display, Inter Tight, Inter Variable, SF Pro Rounded
  *     ^-- ★ Icon            [data-icon-style]  Bold … Outline
  *          ^-- ❖ Responsive      [data-device]      LG MD SM XS (брейкпоинты)
  *               ^-- ❖ Position        [data-position]  Single, Row First, Row Last, Column First, Column Last, Middle

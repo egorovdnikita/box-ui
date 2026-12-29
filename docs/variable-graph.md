@@ -27,10 +27,10 @@
     │                                   └─ ◑ Controls · State  16  [data-state]
     │                                            Default · Hover · Active · Disabled
     ├─ ☯︎ Brand · Rounding     18   [data-radius]      Low · Medium · High · Full
-    ├─ ☯︎ Brand · Typography    2   [data-font]        Inter · Display · Tight · Variable
+    ├─ ☯︎ Brand · Typography   18   [data-font]        Inter · Inter Display · Inter Tight · Inter Variable · SF Pro Rounded
     ├─ ☯︎ Brand · Icon          1   [data-icon-style]  Bold … Outline
     │
-    └─ ◑ System · Responsive  82   [data-device]      LG · MD · SM · XS
+    └─ ◑ System · Responsive  84   [data-device]      LG · MD · SM · XS
            │
            └─ ◑ System · Position  40  [data-position]  Single · Row First · Row Last ·
                                             Column First · Column Last · Middle
@@ -69,19 +69,19 @@
 
 ## Переключатели
 
-| Атрибут           | Коллекция Figma       | Значения                                                              | По умолчанию |
-| ----------------- | --------------------- | --------------------------------------------------------------------- | ------------ |
-| `data-theme`      | System · Theme        | `light` `dark`                                                        | `light`      |
-| `data-accent`     | Brand · Color         | `indigo` `teal` `lime` `fuchsia` `yellow` `monochrome`                | `indigo`     |
-| `data-contrast`   | Brand · Contrast      | `default` `contrast` — контрастная версия цвета, контент чёрный       | `default`    |
-| `data-radius`     | Brand · Rounding      | `low` `medium` `high` `full`                                          | `low`        |
-| `data-font`       | Brand · Typography    | `inter` `inter-display` `inter-tight` `inter-variable`                | `inter`      |
-| `data-device`     | System · Responsive   | `lg` `md` `sm` `xs`                                                   | `lg`         |
-| `data-status`     | System · Status       | `positive` `warning` `negative` `information`                         | `positive`   |
-| `data-appearance` | Controls · Appearance | `solid` `soft` `outline` `ghost`                                      | `solid`      |
-| `data-state`      | Controls · State      | `default` `hover` `active` `disabled`                                 | `default`    |
-| `data-icon-style` | Brand · Icon          | `bold` `bold-duotone` `broken` `line-duotone` `linear` `outline`      | `bold`       |
-| `data-position`   | System · Position     | `single` `row-first` `row-last` `column-first` `column-last` `middle` | `single`     |
+| Атрибут           | Коллекция Figma       | Значения                                                                | По умолчанию |
+| ----------------- | --------------------- | ----------------------------------------------------------------------- | ------------ |
+| `data-theme`      | System · Theme        | `light` `dark`                                                          | `light`      |
+| `data-accent`     | Brand · Color         | `indigo` `teal` `lime` `fuchsia` `yellow` `monochrome`                  | `indigo`     |
+| `data-contrast`   | Brand · Contrast      | `default` `contrast` — контрастная версия цвета, контент чёрный         | `default`    |
+| `data-radius`     | Brand · Rounding      | `low` `medium` `high` `full`                                            | `low`        |
+| `data-font`       | Brand · Typography    | `inter` `inter-display` `inter-tight` `inter-variable` `sf-pro-rounded` | `inter`      |
+| `data-device`     | System · Responsive   | `lg` `md` `sm` `xs`                                                     | `lg`         |
+| `data-status`     | System · Status       | `positive` `warning` `negative` `information`                           | `positive`   |
+| `data-appearance` | Controls · Appearance | `solid` `soft` `outline` `ghost`                                        | `solid`      |
+| `data-state`      | Controls · State      | `default` `hover` `active` `disabled`                                   | `default`    |
+| `data-icon-style` | Brand · Icon          | `bold` `bold-duotone` `broken` `line-duotone` `linear` `outline`        | `bold`       |
+| `data-position`   | System · Position     | `single` `row-first` `row-last` `column-first` `column-last` `middle`   | `single`     |
 
 `data-state` руками обычно не выставляют: `@box-ui/tokens/css/controls.css` отображает моды
 этой коллекции на `:hover`, `:active` и `:disabled` для любого элемента с атрибутом

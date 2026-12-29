@@ -180,7 +180,7 @@ function typeStyle(variant: TextVariant): CSSProperties {
   return {
     margin: 0,
     fontFamily: `var(--font-family-${heading ? 'heading' : 'body'})`,
-    fontWeight: `var(--type-font-weight-${heading ? 'semibold' : 'medium'})`,
+    fontWeight: heading ? 'var(--type-font-weight-heading-semibold)' : 'var(--type-font-weight-medium)',
     fontSize: `var(--type-${variant}-font-size)`,
     lineHeight: `var(--type-${variant}-line-height)`,
     letterSpacing: `var(--type-${variant}-letter-spacing)`,
@@ -219,8 +219,9 @@ function Preview({ variable, kind, mode }: { variable: TokenVariable; kind: Kind
     );
   }
   if (/font-weight/.test(path)) {
+    const fontFamily = path.includes('/heading/') ? 'var(--font-family-heading)' : 'var(--font-family-body)';
     return (
-      <span className="sb-doc__preview sb-doc__aa" style={{ fontWeight: v }}>
+      <span className="sb-doc__preview sb-doc__aa" style={{ fontFamily, fontWeight: v }}>
         Aa
       </span>
     );
@@ -271,8 +272,12 @@ function ValueCell({
 
   // Alias (optionally at an opacity): a chip naming the variable it points at.
   if (value.alias) {
-    const target = aliasPath(value.alias);
     const alias = value.alias;
+    // В пяти колонках ★ Typography оставляем видимым шаг шкалы. Подсказка и переход сохраняют полный путь.
+    const target =
+      variable.cssVar.startsWith('--brand-') && alias.startsWith('prim-type:typography/')
+        ? alias.slice('prim-type:typography/'.length)
+        : aliasPath(alias);
     return (
       <>
         <button

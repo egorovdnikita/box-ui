@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { MODE_CONTROLS } from '../apps/storybook/.storybook/modes';
 import { aliasesIn, parseDumps } from '../packages/tokens/scripts/parse-figma.mjs';
 
 const root = join(import.meta.dirname, '..');
@@ -64,6 +65,22 @@ describe('generated CSS', () => {
     // `:where(:root)` so an explicit attribute deeper in the tree always wins,
     // whichever order the two rules happen to be emitted in.
     expect(css('theme.css')).toContain(':where(:root),\n[data-theme="light"]');
+  });
+
+  it('переключает веса заголовков, основного текста и трекинг вместе с гарнитурой', () => {
+    const theme = css('theme.css');
+    const rounded = theme.split('[data-font="sf-pro-rounded"] {')[1]?.split('}')[0] ?? '';
+    expect(rounded).toContain('--brand-font-weight-heading-medium: var(--font-weight-semibold);');
+    expect(rounded).toContain('--brand-font-weight-heading-semibold: var(--font-weight-bold);');
+    expect(rounded).toContain('--brand-font-weight-body-medium: var(--font-weight-medium);');
+    expect(rounded).toContain('--brand-font-weight-body-semibold: var(--font-weight-semibold);');
+    expect(rounded.match(/--brand-letter-spacing-[\w-]+: var\(--letter-spacing-0\);/g)).toHaveLength(12);
+    for (const device of ['lg', 'md', 'sm', 'xs']) {
+      const local = theme.split(`[data-device="${device}"] [data-font]:not([data-device]) {`)[1]?.split('}')[0] ?? '';
+      expect(local).toContain('--type-font-weight-heading-semibold: var(--brand-font-weight-heading-semibold);');
+      expect(local).toContain('--type-font-weight-medium: var(--brand-font-weight-body-medium);');
+      expect(local.match(/--type-[\w-]+-letter-spacing: var\(--brand-letter-spacing-/g)).toHaveLength(12);
+    }
   });
 
   it('spells an opacity override as color-mix rather than a flattened hex', () => {
@@ -138,6 +155,13 @@ describe('generated CSS', () => {
 describe('Figma dumps', () => {
   const collections = parseDumps(join(root, 'tokens/figma'));
   const byId = Object.fromEntries(collections.map((c) => [c.id, c]));
+
+  it('показывает все гарнитуры Figma в тулбаре Storybook', () => {
+    const font = MODE_CONTROLS.find((control) => control.attribute === 'data-font');
+    expect(font?.items).toEqual(
+      byId['brand-type'].modes.map((title) => ({ title, value: title.toLowerCase().replaceAll(' ', '-') })),
+    );
+  });
 
   it('quotes the current variable and collection counts in the docs', () => {
     // These numbers went stale twice; the dumps are the source of truth.

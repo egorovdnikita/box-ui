@@ -85,6 +85,7 @@ export const MODE_CONTROLS: ModeControl[] = [
       ['inter-display', 'Inter Display'],
       ['inter-tight', 'Inter Tight'],
       ['inter-variable', 'Inter Variable'],
+      ['sf-pro-rounded', 'SF Pro Rounded'],
     ),
   },
   {

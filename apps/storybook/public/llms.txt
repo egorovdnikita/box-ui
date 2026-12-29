@@ -11,7 +11,7 @@
 
 ## Токены
 
-Примитивных значений: 846. Семантических токенов: 593. Выводятся как
+Примитивных значений: 846. Семантических токенов: 611. Выводятся как
 CSS-переменные с теми же именами, что Code syntax в Figma (`var(--surface-base-fill-page)`). Алиас Figma превращается в переход `var()`,
 поэтому ничего не дублируется под каждую тему.
 
@@ -34,7 +34,7 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 - `data-contrast`: default | contrast (по умолчанию `default`) — коллекция Figma «★ Contrast»
 - `data-accent`: indigo | teal | lime | fuchsia | yellow | monochrome (по умолчанию `indigo`) — коллекция Figma «★ Color»
 - `data-radius`: low | medium | high | full (по умолчанию `low`) — коллекция Figma «★ Rounding»
-- `data-font`: inter | inter-display | inter-tight | inter-variable (по умолчанию `inter`) — коллекция Figma «★ Typography»
+- `data-font`: inter | inter-display | inter-tight | inter-variable | sf-pro-rounded (по умолчанию `inter`) — коллекция Figma «★ Typography»
 - `data-icon-style`: bold | bold-duotone | broken | line-duotone | linear | outline (по умолчанию `bold`) — коллекция Figma «★ Icon»
 - `data-status`: positive | warning | negative | information (по умолчанию `positive`) — коллекция Figma «❖ Status»
 - `data-theme`: light | dark (по умолчанию `light`) — коллекция Figma «❖ Theme»
@@ -65,11 +65,11 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 - `brand-contrast` — переменных: 167, мод: 2, из «★ Contrast»
 - `brand-color` — переменных: 47, мод: 6, из «★ Color»
 - `brand-rounding` — переменных: 18, мод: 4, из «★ Rounding»
-- `brand-type` — переменных: 2, мод: 4, из «★ Typography»
+- `brand-type` — переменных: 18, мод: 5, из «★ Typography»
 - `brand-icon` — переменных: 1, мод: 6, из «★ Icon»
 - `sys-status` — переменных: 11, мод: 4, из «❖ Status»
 - `sys-theme` — переменных: 98, мод: 2, из «❖ Theme»
-- `sys-responsive` — переменных: 82, мод: 4, из «❖ Responsive»
+- `sys-responsive` — переменных: 84, мод: 4, из «❖ Responsive»
 - `sys-position` — переменных: 40, мод: 6, из «❖ Position»
 - `sys-appearance` — переменных: 40, мод: 4, из «❖ Appearance»
 - `sys-state` — переменных: 16, мод: 4, из «❖ State»

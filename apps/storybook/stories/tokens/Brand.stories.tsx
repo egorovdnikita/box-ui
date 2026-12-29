@@ -25,7 +25,7 @@ export const Rounding = tokenStory(
 export const Typography = tokenStory(
   'brand-type',
   'Typography',
-  'Токены типографии, не применять напрямую в компонентах — только через семантические токены.',
+  'Гарнитура задаёт насыщенность заголовков и основного текста, а также трекинг каждого стиля. В компонентах используйте токены из Responsive.',
 );
 export const Icon = tokenStory(
   'brand-icon',
