@@ -118,3 +118,158 @@ it('обновляет выбранный экземпляр отдельно, �
   expect(writes).toEqual(['first', 'copy', 'otherPage']);
   expect(loads).toBe(2);
 });
+
+it('строит таблицу с двумя модами без коллекций и стилей Box UI', async () => {
+  const source = readFileSync(new URL('../plugins/variable-tables/code.js', import.meta.url), 'utf8');
+  const collection = {
+    name: 'Палитра',
+    id: 'other',
+    variableIds: ['brand', 'action', 'enabled'],
+    modes: [
+      { modeId: 'a', name: 'День' },
+      { modeId: 'b', name: 'Ночь' },
+    ],
+  };
+  const alias = { type: 'VARIABLE_ALIAS', id: 'brand' };
+  const variables = [
+    {
+      id: 'brand',
+      name: 'color/brand',
+      resolvedType: 'COLOR',
+      valuesByMode: { a: { r: 1, g: 0, b: 0 }, b: { r: 0, g: 0, b: 1 } },
+    },
+    { id: 'action', name: 'color/action', resolvedType: 'COLOR', valuesByMode: { a: alias, b: alias } },
+    { id: 'enabled', name: 'enabled', resolvedType: 'BOOLEAN', valuesByMode: { a: true, b: false } },
+  ].map((v) => ({ ...v, variableCollectionId: 'other', description: '', codeSyntax: {} }));
+  let removed = false;
+  const figma = {
+    widget: { register() {} },
+    variables: {
+      getLocalVariableCollectionsAsync: async () => [collection],
+      getLocalVariablesAsync: async () => variables,
+    },
+    getLocalTextStylesAsync: async () => [],
+    listAvailableFontsAsync: async () => [{ fontName: { family: 'Inter', style: 'Medium' } }],
+    loadFontAsync: async () => {},
+    createText: () => ({
+      width: 90,
+      remove: () => {
+        removed = true;
+      },
+    }),
+  };
+  const [table] = await runInNewContext(source + '\nreadTables({},new Map())', { figma });
+  expect(removed).toBe(true);
+  expect(table.theme).toMatchObject({ page: '#0a0a0a', cell: '#171717', body: { fontFamily: 'Inter', fontSize: 14 } });
+  expect(table.modeWidths).toEqual([400, 400]);
+  expect(table.rows[0].values).toEqual(['FF0000', '0000FF']);
+  expect(table.rows[1].values).toEqual(['color/brand', 'color/brand']);
+  expect(table.rows[1].swatches).toEqual(table.rows[0].swatches);
+  expect(table.rows[2].values).toEqual(['true', 'false']);
+});
+
+it('сохраняет тему экземпляра Box UI и переключается на встроенную при отсутствии стиля', () => {
+  const source = readFileSync(new URL('../plugins/variable-tables/code.js', import.meta.url), 'utf8');
+  const consumer = { color: { r: 1, g: 1, b: 1, a: 1 } };
+  const vars = {
+    has: () => true,
+    get: (key: string) => ({
+      resolveForConsumer: (node: typeof consumer) =>
+        key.includes('surface/') ? { resolvedType: 'COLOR', value: node.color } : { resolvedType: 'FLOAT', value: 10 },
+    }),
+  };
+  const styles = ['Body/M/Medium', 'Caption/L/Medium'].map((name) => ({
+    name,
+    fontName: { family: 'Inter Tight' },
+    fontSize: 15,
+    lineHeight: { unit: 'PIXELS', value: 20 },
+    letterSpacing: { unit: 'PIXELS', value: 0 },
+  }));
+  const theme = () =>
+    runInNewContext(source + '\ntableTheme(consumer,vars,styles,new Map())', {
+      figma: { widget: { register() {} } },
+      vars,
+      styles,
+      consumer,
+    });
+  expect(theme()).toMatchObject({ page: '#ffffffff', gap: 10, body: { fontFamily: 'Inter Tight' } });
+  styles.pop();
+  expect(theme()).toMatchObject({ page: '#0a0a0a', gap: 8, body: { fontFamily: 'Inter' } });
+});
+
+it('в пустом файле подсказывает, как создать таблицы, и разрешает повторить запуск', async () => {
+  const source = readFileSync(new URL('../plugins/variable-tables/code.js', import.meta.url), 'utf8');
+  let state: unknown = null;
+  let render!: () => { props: { onClick: () => Promise<void> } };
+  let pending: Promise<void> | undefined;
+  const figma = {
+    getNodeByIdAsync: async () => ({ getPluginData: () => '', setPluginData() {} }),
+    root: { children: [] },
+    variables: { getLocalVariableCollectionsAsync: async () => [] },
+    widget: {
+      register: (fn: typeof render) => {
+        render = fn;
+      },
+      useWidgetId: () => 'widget',
+      usePropertyMenu() {},
+      useSyncedState: () => [
+        state,
+        (next: unknown) => {
+          state = next;
+        },
+      ],
+      useSyncedMap: () => new Map(),
+      useEffect: (fn: () => void) => fn(),
+      waitForTask: (task: Promise<void>) => {
+        pending = task;
+      },
+      h: (_: unknown, props: unknown, ...children: unknown[]) => ({ props, children }),
+    },
+  };
+  runInNewContext(source, { figma });
+  render();
+  await pending;
+  expect(state).toEqual({ empty: true });
+  const launcher = render();
+  expect(JSON.stringify(launcher)).toContain('Добавьте локальные переменные');
+  await launcher.props.onClick();
+  expect(state).toEqual({ empty: true });
+});
+
+it('при повторной вставке обновляет готовые таблицы без удаления активного виджета и клонирования', async () => {
+  const source = readFileSync(new URL('../plugins/variable-tables/code.js', import.meta.url), 'utf8');
+  const writes: unknown[] = [];
+  const launcher = {
+    id: 'new',
+    widgetId: 'tables',
+    getPluginData: () => '',
+    setPluginData() {},
+    widgetSyncedState: {},
+  };
+  const existing = {
+    id: 'existing',
+    getPluginData: () => 'palette',
+    setWidgetSyncedState: () => writes.push('updated'),
+  };
+  let task!: Promise<void>;
+  const figma = {
+    getNodeByIdAsync: async () => launcher,
+    root: { children: [{ loadAsync: async () => {}, findWidgetNodesByWidgetId: () => [launcher, existing] }] },
+    variables: { getLocalVariableCollectionsAsync: async () => [{ id: 'palette' }] },
+    widget: {
+      register() {},
+      useWidgetId: () => launcher.id,
+      usePropertyMenu() {},
+      useSyncedState: () => [null, (state: unknown) => writes.push(state)],
+      useSyncedMap: () => new Map(),
+      useEffect: (fn: () => void) => fn(),
+      waitForTask: (p: Promise<void>) => {
+        task = p;
+      },
+      h() {},
+    },
+  };
+  runInNewContext(source + '\nreadTables=async()=>[{id:"palette",rows:[]}];VariableTables()', { figma });
+  await task;
+  expect(writes).toEqual(['updated', { empty: false }]);
+});

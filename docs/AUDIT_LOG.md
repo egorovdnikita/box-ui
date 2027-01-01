@@ -26,6 +26,12 @@
 - В разработке, в аудитах не поднимать: Overview, Button, Focus, Cover, Changelog, описание репозитория на GitHub, LICENSE.
 - В `@box-ui/react` только компоненты из Figma (Button, Icon Button); компонентов без макета не добавлять.
 
+## 2027-01-02 — «Таблицы коллекций» в файлах без Box UI
+
+Добавили встроенную тему Dark · LG · Low · Inter и подсказку для пустого файла. В Foundation сохранили чтение переменных и стилей экземпляра. При повторной вставке в файл с полным набором таблиц Figma запрещала удалять активный виджет. Теперь он остаётся кнопкой обновления. Регрессионные тесты находятся в `tests/variable-tables.test.ts`.
+
+Для [обложки Community](../plugins/variable-tables/assets/cover.png) использованы две демонстрационные шкалы палитры Box UI.
+
 ## 2027-01-02 — Иконка виджета «Таблицы коллекций»
 
 Для [иконки виджета](../plugins/variable-tables/assets/widget-icon.svg) взяли знак `widget` из Box UI в стиле Bold и фон `color/fuchsia/solid/600`. Геометрия знака сохранена. [Solar](https://www.figma.com/community/file/1166831539721848736) © 480 Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

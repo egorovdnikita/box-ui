@@ -1,9 +1,33 @@
 /* global figma, __html__ */
 
+// Box UI · Dark, LG, Low, Inter. Для файлов без локальных коллекций и стилей Box UI.
+const defaultTheme = {
+  page: '#0a0a0a',
+  cell: '#171717',
+  ink: '#fafafa',
+  muted: '#a3a3a3',
+  border: '#737373',
+  small: 4,
+  gap: 8,
+  inset: 12,
+  outerRadius: 12,
+  groupRadius: 8,
+  chipRadius: 4,
+  swatchRadius: 2,
+  icon: 16,
+  body: { fontFamily: 'Inter', fontWeight: 500, fontSize: 14, lineHeight: 18, letterSpacing: -0.5 },
+  caption: { fontFamily: 'Inter', fontWeight: 500, fontSize: 12, lineHeight: 16, letterSpacing: -0.5 },
+};
+
 function tableTheme(consumer, vars, styles, byId) {
+  if (
+    !vars.has('VariableCollectionId:6562:2/surface/base/fill/page') ||
+    !vars.has('VariableCollectionId:6566:2/spacing/base/4xs')
+  )
+    return defaultTheme;
   function token(collection, name) {
     const variable = vars.get(collection + '/' + name);
-    if (!variable) throw new Error('Не найден токен ' + name);
+    if (!variable) return undefined;
     const { value, resolvedType } = variable.resolveForConsumer(consumer);
     if (resolvedType !== 'COLOR') return value;
     return (
@@ -19,10 +43,11 @@ function tableTheme(consumer, vars, styles, byId) {
   }
   function typography(name) {
     const style = styles.find((s) => s.name === name);
-    if (!style) throw new Error('Не найден текстовый стиль ' + name);
+    if (!style) return undefined;
     const read = (key, fallback) => {
       const binding = (style.boundVariables || {})[key];
-      return binding ? byId.get(binding.id).resolveForConsumer(consumer).value : fallback;
+      const variable = binding && byId.get(binding.id);
+      return variable ? variable.resolveForConsumer(consumer).value : fallback;
     };
     const fontSize = read('fontSize', style.fontSize);
     const length = (key) => {
@@ -40,7 +65,7 @@ function tableTheme(consumer, vars, styles, byId) {
   }
   const color = (name) => token('VariableCollectionId:6562:2', 'surface/base/' + name);
   const metric = (name) => token('VariableCollectionId:6566:2', name);
-  return {
+  const theme = {
     page: color('fill/page'),
     cell: color('fill/raised'),
     ink: color('content/strong'),
@@ -57,6 +82,7 @@ function tableTheme(consumer, vars, styles, byId) {
     body: typography('Body/M/Medium'),
     caption: typography('Caption/L/Medium'),
   };
+  return Object.values(theme).includes(undefined) ? defaultTheme : theme;
 }
 
 function consumerModes(node) {
@@ -451,8 +477,8 @@ function VariableTables() {
           );
           const collections = await figma.variables.getLocalVariableCollectionsAsync();
           const missing = new Set(collections.filter((c) => !ids.has(c.id)).map((c) => c.id));
-          if (!collections.length) updateCurrent({ empty: true }, {});
-          else if (!missing.size) launcher.remove();
+          // Активный виджет нельзя удалить из его собственного обработчика.
+          if (!missing.size) updateCurrent({ empty: !collections.length }, {});
           else {
             const tables = await readTables(launcher, new Map(), missing);
             let x = launcher.x;
@@ -535,8 +561,19 @@ function VariableTables() {
   if (!table || !table.theme)
     return h(
       AutoLayout,
-      { padding: 12, fill: '#171717', cornerRadius: 8, onClick: refresh },
-      h(Text, { fill: '#FAFAFA' }, 'Обновить все таблицы'),
+      {
+        padding: defaultTheme.inset,
+        fill: defaultTheme.cell,
+        cornerRadius: defaultTheme.groupRadius,
+        onClick: refresh,
+      },
+      h(
+        Text,
+        { fill: defaultTheme.ink },
+        table && table.empty
+          ? 'Добавьте локальные переменные и нажмите, чтобы создать таблицы'
+          : 'Обновить все таблицы',
+      ),
     );
   return renderTable(table, blocks, chooseScope);
 }
