@@ -142,6 +142,7 @@ it('строит таблицу с двумя модами без коллекц
     { id: 'enabled', name: 'enabled', resolvedType: 'BOOLEAN', valuesByMode: { a: true, b: false } },
   ].map((v) => ({ ...v, variableCollectionId: 'other', description: '', codeSyntax: {} }));
   let removed = false;
+  const loaded = new Set<string>();
   const figma = {
     widget: { register() {} },
     variables: {
@@ -150,8 +151,14 @@ it('строит таблицу с двумя модами без коллекц
     },
     getLocalTextStylesAsync: async () => [],
     listAvailableFontsAsync: async () => [{ fontName: { family: 'Inter', style: 'Medium' } }],
-    loadFontAsync: async () => {},
+    loadFontAsync: async (font: { style: string }) => {
+      loaded.add(font.style);
+    },
     createText: () => ({
+      fontName: { family: 'Inter', style: 'Regular' },
+      set textAutoResize(_value: string) {
+        if (!loaded.has('Regular')) throw new Error('Inter Regular не загружен до изменения textAutoResize');
+      },
       width: 90,
       remove: () => {
         removed = true;
@@ -160,6 +167,7 @@ it('строит таблицу с двумя модами без коллекц
   };
   const [table] = await runInNewContext(source + '\nreadTables({},new Map())', { figma });
   expect(removed).toBe(true);
+  expect([...loaded]).toEqual(['Regular', 'Medium']);
   expect(table.theme).toMatchObject({ page: '#0a0a0a', cell: '#171717', body: { fontFamily: 'Inter', fontSize: 14 } });
   expect(table.modeWidths).toEqual([400, 400]);
   expect(table.rows[0].values).toEqual(['FF0000', '0000FF']);

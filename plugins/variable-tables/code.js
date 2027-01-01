@@ -211,6 +211,8 @@ async function measureColumns(tables) {
   const probe = figma.createText();
   try {
     probe.visible = false;
+    // При повторном запуске Figma ещё не загрузила исходный шрифт нового текстового слоя.
+    await figma.loadFontAsync(probe.fontName);
     probe.textAutoResize = 'WIDTH_AND_HEIGHT';
     const maxWidth = (values) => {
       if (!values.length) return 0;
