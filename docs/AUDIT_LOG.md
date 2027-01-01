@@ -26,6 +26,12 @@
 - В разработке, в аудитах не поднимать: Overview, Button, Focus, Cover, Changelog, описание репозитория на GitHub, LICENSE.
 - В `@box-ui/react` только компоненты из Figma (Button, Icon Button); компонентов без макета не добавлять.
 
+## 2027-01-02 — Иконка виджета «Таблицы коллекций»
+
+Для [иконки виджета](../plugins/variable-tables/assets/widget-icon.svg) взяли знак `widget` из Box UI в стиле Bold и фон `color/fuchsia/solid/600`. Геометрия знака сохранена. [Solar](https://www.figma.com/community/file/1166831539721848736) © 480 Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+[PNG 128 × 128](../plugins/variable-tables/assets/widget-icon.png) загружается в [форме публикации Figma](https://help.figma.com/hc/en-us/articles/4410337103639-Publish-widgets-to-the-Figma-Community). В манифесте виджета поля для иконки нет.
+
 ## 2026-12-10 — «на потом» из аудита `60388ac`
 
 - `features.experimentalChunkedPreviewRuntime` проверен и не взят: чанки тоже меньше 500 КБ (кроме axe-core), но JS первой загрузки больше — страница Button 3,7 МБ против 2,3 МБ, обзор 4,3 МБ против 3,6 МБ. Причина записана в `main.ts` и в «Сознательно не трогаем».
