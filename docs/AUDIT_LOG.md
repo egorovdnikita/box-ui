@@ -24,9 +24,22 @@
 - Иконки тяжелее 50 КБ на открытой поставке и UI-иконки на геометрии Solar — ждут правок в Figma и `FIGMA_TOKEN`.
 - Чанки Storybook режет своя настройка `viteFinal`, а не штатный `features.experimentalChunkedPreviewRuntime`: с ним первая загрузка страницы компонента — 3,7 МБ JS вместо 2,3 МБ (замер 10.12.2026).
 - В разработке, в аудитах не поднимать: Overview, Button, Cover, Changelog, описание репозитория на GitHub, LICENSE.
-- В `@box-ui/react` только компоненты из Figma (Button, Icon Button, Checkbox, Radio Button, Switch, Input, Textarea); компонентов без макета не добавлять.
+- В `@box-ui/react` только компоненты из Figma. Актуальный список доступен в [каталоге](https://egorovdnikita.github.io/box-ui/?path=/story/components-catalog--overview).
 - Общие моды бренда остаются в тулбаре Storybook. Для локального исключения достаточно существующей моды ★ Rounding на экземпляре или контейнере.
 - По решению владельца Focus сохраняет приглушённый `accent/border/default`. На фоне `surface/base/fill/page` при Contrast = Default в 8 из 12 сочетаний темы и акцента контраст ниже 3∶1.
+
+## 2027-01-03 — Базовые компоненты и каталог
+
+После Textarea добавлены 28 страниц, 138 мастеров и 98 переходов. В каждом разделе Figma сохранены оформление документации, пример и матрица. Новых коллекций и переменных нет. Вложенные экземпляры Menu Item, Focus, иконок и кнопок сохраняют связь с источником. Идентификаторы наборов для вкладки Design находятся в `apps/storybook/stories/components/design.ts`.
+
+- Формы — Select, Number Input, Slider, Segmented Control, Rating, File Upload и Pin Input.
+- Навигация и раскрытие — Link, Tabs, Breadcrumbs, Pagination, Accordion, Menu Item, Menu и Tooltip.
+- Данные и обратная связь — Avatar, Badge, Tag, Divider, Card, Progress, Spinner, Skeleton и Alert.
+- Окна и уведомления — Dialog, Drawer, Popover и Toast.
+
+В Segmented Control выбранный пункт использует Soft, нейтральный текст и границу акцента. В Accordion пояснение использует основной цвет с непрозрачностью 72%. У Pin Input в Figma доступны Six Digits и Masked. Реальный ввод, произвольные значения шкал, выбор файлов, таймеры и клавиатурное управление проверяются в приложении.
+
+В Storybook добавлен каталог с переходами в 36 историй. Превью в каталоге не принимают ввод. В тестах проверяются уникальность названий, переполнение карточек, порядок размеров и ссылки на Figma. Число одновременно запускаемых проверок историй ограничено четырьмя из-за тайм-аутов при параллельной загрузке галерей.
 
 ## 2027-01-03 — Textarea
 

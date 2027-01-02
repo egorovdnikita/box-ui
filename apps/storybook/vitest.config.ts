@@ -15,6 +15,8 @@ export default defineConfig({
   plugins: [storybookTest({ configDir })],
   test: {
     name: 'storybook',
+    // Ограничиваем одновременную загрузку галерей и проверок доступности в Chromium.
+    maxWorkers: 4,
     browser: {
       enabled: true,
       headless: true,

@@ -1,0 +1,254 @@
+/* Общая рамка Input сохраняет размеры, скругления и плавающую подпись. */
+.box-picker .box-input__body,
+.box-picker .box-input__field {
+  cursor: pointer;
+}
+.box-picker
+  .box-input__field:not([data-focus]):not(:focus-within)
+  .box-input__stack:not([data-filled])
+  .box-input__label {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+.box-picker__value {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  align-self: flex-end;
+}
+.box-picker .box-input__description,
+.box-picker .box-input__error,
+.box-pin .box-input__description,
+.box-pin .box-input__error {
+  font-size: var(--type-caption-l-font-size);
+  line-height: var(--type-caption-l-line-height);
+  letter-spacing: var(--type-caption-l-letter-spacing);
+}
+.box-picker .box-input__body > :is(input, select),
+.box-slider > input,
+.box-segments__item > input,
+.box-rating__star > input,
+.box-pin__cells > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+}
+.box-picker .box-input__body > :disabled,
+.box-slider > input:disabled,
+.box-segments__item > input:disabled,
+.box-rating__star > input:disabled,
+.box-pin__cells > input:disabled,
+.box-input__action:disabled {
+  cursor: not-allowed;
+}
+.box-picker input[type='file']::file-selector-button {
+  cursor: inherit;
+}
+.box-picker select {
+  color: var(--surface-base-content-strong);
+  background: var(--surface-base-fill-raised);
+  font: inherit;
+}
+.box-input__stack > input[type='number'] {
+  appearance: textfield;
+}
+.box-input__stack > input[type='number']::-webkit-inner-spin-button,
+.box-input__stack > input[type='number']::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.box-input__action:disabled {
+  color: var(--interaction-disabled-content);
+}
+
+/* Прозрачный range задаёт размер зоны взаимодействия и шаг клавиш. */
+.box-slider {
+  --box-slider-thumb: var(--size-3xs);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  min-width: var(--box-slider-thumb);
+  height: var(--size-xs);
+  border-radius: var(--rounding-full);
+}
+.box-slider[data-size='l'] {
+  --box-slider-thumb: var(--size-2xs);
+  height: var(--size-s);
+}
+.box-slider[data-size='s'] {
+  --box-slider-thumb: var(--size-min);
+  height: var(--size-2xs);
+}
+.box-slider__track {
+  background: var(--control-neutral-fill);
+  width: 100%;
+  height: var(--spacing-4xs);
+  border-radius: var(--rounding-full);
+}
+.box-slider__track > span {
+  display: block;
+  height: 100%;
+  width: calc((100% - var(--box-slider-thumb)) * var(--box-slider-progress) + var(--box-slider-thumb) / 2);
+  border-radius: inherit;
+  background: var(--control-accent-fill);
+}
+.box-slider__thumb {
+  position: absolute;
+  inset-inline-start: calc((100% - var(--box-slider-thumb)) * var(--box-slider-progress));
+  width: var(--box-slider-thumb);
+  height: var(--box-slider-thumb);
+  display: grid;
+  place-items: center;
+  border-radius: var(--rounding-full);
+  background: var(--control-accent-fill);
+}
+.box-slider__thumb::after {
+  content: '';
+  width: var(--spacing-3xs);
+  height: var(--spacing-3xs);
+  border-radius: inherit;
+  background: var(--surface-achromatic-light-fill-solid);
+}
+.box-slider > input {
+  appearance: none;
+}
+.box-slider > input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--box-slider-thumb);
+  height: var(--box-slider-thumb);
+}
+.box-slider > input::-moz-range-thumb {
+  width: var(--box-slider-thumb);
+  height: var(--box-slider-thumb);
+  border: none;
+}
+
+.box-segments {
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--size-xl);
+  padding: var(--spacing-4xs);
+  border-radius: var(--rounding-l);
+  background: var(--control-neutral-fill);
+  font-family: var(--font-family-body);
+  font-size: var(--type-body-m-font-size);
+  font-weight: var(--type-font-weight-medium);
+  letter-spacing: var(--type-body-m-letter-spacing);
+  line-height: var(--type-body-m-line-height);
+}
+.box-segments[data-size='l'] {
+  height: var(--size-2xl);
+}
+.box-segments[data-size='s'] {
+  height: var(--size-l);
+}
+.box-segments__item {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--spacing-3xs);
+  border-radius: var(--rounding-m);
+  color: var(--control-neutral-content);
+}
+.box-segments__item > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.box-segments__item:has(:checked) {
+  box-shadow: inset 0 0 0 1px var(--accent-border-default);
+  background: var(--control-accent-fill);
+  color: var(--control-neutral-content);
+}
+.box-segments__item[aria-disabled]:has(:checked) {
+  box-shadow: inset 0 0 0 1px var(--interaction-disabled-border);
+}
+.box-segments__item:not(:has(:checked)):has(:enabled:hover) {
+  background: var(--control-neutral-fill);
+}
+.box-rating {
+  display: inline-flex;
+  gap: var(--spacing-4xs);
+}
+.box-rating__star {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--rounding-full);
+  color: var(--surface-base-border-strong);
+}
+.box-rating__star:has(:checked),
+.box-rating__star:has(~ .box-rating__star :checked) {
+  color: var(--control-accent-fill);
+}
+@media (hover: hover) {
+  .box-rating:not([aria-disabled]):has(.box-rating__star:hover) .box-rating__star {
+    color: var(--control-accent-fill);
+  }
+  .box-rating:not([aria-disabled]) .box-rating__star:hover ~ .box-rating__star {
+    color: var(--surface-base-border-strong);
+  }
+}
+
+.box-pin {
+  width: fit-content;
+  max-width: 100%;
+}
+.box-pin__cells {
+  position: relative;
+  display: flex;
+  gap: var(--spacing-3xs);
+}
+.box-pin__cells > input {
+  cursor: text;
+}
+.box-pin__cell {
+  display: grid;
+  place-items: center;
+  width: var(--box-input-height);
+  min-width: 0;
+  height: var(--box-input-height);
+  border-radius: var(--rounding-l);
+  background: var(--control-neutral-fill);
+  color: var(--control-neutral-content);
+  box-shadow: inset 0 0 0 1px var(--control-neutral-border);
+}
+.box-pin__cells[data-invalid] .box-pin__cell {
+  box-shadow: inset 0 0 0 1px var(--box-input-error-border);
+}
+@media (forced-colors: active) {
+  .box-segments,
+  .box-slider__track,
+  .box-pin__cell {
+    outline: 1px solid ButtonText;
+  }
+  .box-slider__thumb,
+  .box-segments__item:has(:checked) {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+  .box-rating__star:has(:checked),
+  .box-rating__star:has(~ .box-rating__star :checked) {
+    color: Highlight;
+    forced-color-adjust: none;
+  }
+}

@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { MODE_CONTROLS } from '../apps/storybook/.storybook/modes';
 
+type Design = { type: string; url: string };
 interface ComponentStory {
+  id: string;
+  tags: string[];
+  parameters: { design: Design | Design[] };
   title: string;
   args: Record<string, unknown>;
   argTypes: Record<
@@ -13,9 +17,35 @@ interface ComponentStory {
   >;
 }
 
-const stories = import.meta.glob<ComponentStory>('../apps/storybook/stories/components/**/*.stories.tsx', {
-  eager: true,
-  import: 'default',
+const stories = import.meta.glob<ComponentStory>(
+  [
+    '../apps/storybook/stories/components/**/*.stories.tsx',
+    '!../apps/storybook/stories/components/Catalog.stories.tsx',
+  ],
+  {
+    eager: true,
+    import: 'default',
+  },
+);
+
+it('у каждого компонента своя история и собственный узел Design', () => {
+  const links = new Set<string>();
+  const ids = new Set<string>();
+  for (const { id, title, tags, parameters } of Object.values(stories)) {
+    expect(tags).toContain('component');
+    expect(id).toBe(title.toLowerCase().replaceAll(/[ /]/g, '-'));
+    expect(ids.has(id)).toBe(false);
+    ids.add(id);
+    const designs = [parameters.design].flat();
+    expect(designs.length).toBeGreaterThan(0);
+    for (const { type, url } of designs) {
+      expect(type).toBe('figma');
+      const node = new URL(url).searchParams.get('node-id')!;
+      expect(node).toMatch(/^\d+-\d+$/);
+      expect(links.has(node), title).toBe(false);
+      links.add(node);
+    }
+  }
 });
 
 for (const { title, args, argTypes } of Object.values(stories)) {

@@ -1,4 +1,4 @@
-/* box-ui React components — Button, Icon Button, Checkbox, Radio Button, Switch, Input and Textarea from Figma.
+/* box-ui React components from Foundation – Core.
  * Every declaration below resolves through a Figma variable — there are no
  * literal colours, radii, sizes or font sizes in this file. Change a mode on
  * the element (or on <html>) and everything re-resolves.
@@ -43,7 +43,19 @@
 
 /* Focus в Figma. На кнопке обводим сам элемент, у полей — индикатор рядом с input.
  * Принудительный показ нужен для документации и не переносит фокус клавиатуры. */
-.box-input__field:has(:is(input, textarea):focus-visible),
+.box-nav-action:focus-visible,
+.box-nav-action[data-focus],
+.box-display-action:focus-visible,
+.box-display-action[data-focus],
+.box-segments[data-preview] .box-field-focus:has(:checked),
+.box-rating[data-preview] .box-field-focus:has(:checked),
+.box-rating[data-preview]:not(:has(:checked)) .box-field-focus:first-child,
+.box-field-focus:focus-visible,
+.box-field-focus[data-focus],
+.box-field-focus:has(> input:focus-visible),
+.box-field-focus:has(> select:focus-visible),
+.box-pin:has(input:focus-visible) .box-pin__cell[data-active],
+.box-input__field:has(:is(input, textarea, select):focus-visible),
 .box-input__action:focus-visible,
 .box-input__field[data-focus],
 .box-button:focus-visible,

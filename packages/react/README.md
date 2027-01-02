@@ -1,8 +1,6 @@
 # @box-ui/react
 
-Компоненты из Figma — Button, Icon Button, Checkbox, Radio Button, Switch, Input и Textarea — на токенах box-ui: в
-[`src/styles.css`](src/styles.css) нет ни одного литерального цвета, радиуса, размера или
-кегля. Компонентов, которых нет в Figma, в пакете нет.
+[Каталог Box UI](https://egorovdnikita.github.io/box-ui/?path=/story/components-catalog--overview) объединяет 36 компонентов из Figma. В пакете 35 React-компонентов. Общая рамка Focus реализована в CSS и доступна в каталоге отдельно. Цвета, размеры, скругления и типографика следуют за токенами Box UI.
 
 ```tsx
 import '@box-ui/react/styles.css';
@@ -194,3 +192,106 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 ошибка, очистка, счётчик и декоративные иконки работают как у Input.
 В Figma задайте текст в Value. В прототипе Enter показывает заготовленный пример,
 а в Storybook можно вводить свой текст и менять число строк.
+
+## Выбор и ввод
+
+Для выбора одного значения из длинного списка используйте Select. Для нескольких коротких вариантов на одной строке подойдёт SegmentedControl. Если выбор меняет видимый раздел страницы, используйте Tabs.
+
+```tsx
+const options = [
+  { value: 'day', label: 'День' },
+  { value: 'week', label: 'Неделя' },
+  { value: 'month', label: 'Месяц' },
+];
+
+<Select label="Период" options={options} name="period" />
+<SegmentedControl label="Масштаб" options={options} defaultValue="week" />
+<NumberInput label="Количество" min={1} max={20} defaultValue={2} />
+<Slider label="Громкость" min={0} max={100} defaultValue={50} />
+<Rating label="Оценка" defaultValue={4} />
+<FileUpload label="Документ" name="attachment" accept=".pdf" />
+<PinInput label="Код подтверждения" length={6} masked />
+```
+
+В Slider и NumberInput параметры диапазона задают допустимые границы и шаг. FileUpload выбирает локальный файл, за отправку отвечает приложение. PinInput использует одно нативное поле и поддерживает вставку кода целиком. Не записывайте коды в аналитику.
+
+## Навигация
+
+Link ведёт по ссылке, Breadcrumbs показывает путь. В Tabs и Menu у каждого пункта есть стабильное значение `value` и подпись `label`. Для одиночного пункта есть MenuItem. В Pagination номер первой страницы равен единице.
+
+```tsx
+<Link href="/projects">Проекты</Link>
+<Breadcrumbs items={[{ label: 'Проекты', href: '/projects' }, { label: 'Файлы', href: '/projects/files' }]} />
+<Tabs aria-label="Разделы" items={options} />
+<Pagination pageCount={8} defaultPage={2} />
+<Accordion label="Как получить доступ?">Обратитесь к администратору проекта.</Accordion>
+<Menu aria-label="Режим просмотра" items={options} />
+<Tooltip description="Подробнее о режиме"><Button size="s">Справка</Button></Tooltip>
+```
+
+Вкладки переключаются горизонтальными стрелками, пункты меню — вертикальными. У Tooltip сохраняйте самостоятельное доступное имя у элемента, к которому относится подсказка.
+
+## Данные и обратная связь
+
+Avatar показывает фотографию, инициалы или иконку. Badge обозначает статус, Tag — категорию, которую можно удалить через `onRemove`. Divider разделяет группы, Card объединяет связанные данные.
+
+При известной доле выполнения выберите Progress. При неизвестной длительности подойдёт Spinner. Когда известна форма будущего содержимого, используйте Skeleton. Alert остаётся на странице рядом с контекстом сообщения.
+
+```tsx
+<Avatar alt="Анна Белова" initials="АБ" />
+<Badge status="positive">Готово</Badge>
+<Tag label="Архив" onRemove={removeFilter} />
+<Divider />
+<Card title="Отчёт" description="Данные за неделю" />
+<Progress label="Загрузка" value={60} showLabel showValue />
+<Spinner label="Загрузка" />
+<Skeleton shape="line" />
+<Alert title="Изменения сохранены" status="positive" />
+```
+
+## Dialog и Drawer
+
+[Dialog](https://egorovdnikita.github.io/box-ui/?path=/story/components-dialog--variants) запрашивает решение.
+[Drawer](https://egorovdnikita.github.io/box-ui/?path=/story/components-drawer--variants) открывает дополнительные настройки сбоку.
+Оба используют нативный `dialog`. Передайте `open` и `onOpenChange` и оставьте кнопку открытия на странице,
+чтобы при закрытии фокус мог вернуться к ней. Escape, крестик и нажатие на затемнение закрывают окно.
+
+```tsx
+const [open, setOpen] = useState(false);
+return (
+  <>
+    <Button size="s" onClick={() => setOpen(true)}>
+      Настроить
+    </Button>
+    <Drawer
+      open={open}
+      onOpenChange={setOpen}
+      side="right"
+      title="Фильтры"
+      description="Выберите параметры списка"
+      actionLabel="Применить"
+      onAction={applyFilters}
+    />
+  </>
+);
+```
+
+В Dialog доступны размеры L, M, S и дополнительная кнопка `cancelLabel`.
+В Drawer укажите `side="left"` или `side="right"`. При ошибке валидации
+вызовите `event.preventDefault()` в обработчике `onAction`, чтобы окно осталось открытым.
+
+## Popover и Toast
+
+[Popover](https://egorovdnikita.github.io/box-ui/?path=/story/components-popover--variants) открывается по нажатию на кнопку.
+Если места с выбранной стороны мало, панель смещается внутрь экрана.
+Нажатие за пределами панели или Escape закрывает её.
+
+[Toast](https://egorovdnikita.github.io/box-ui/?path=/story/components-toast--variants) сообщает о результате через `role="status"` и оставляет фокус на месте.
+По умолчанию уведомление видно до закрытия. `duration` задаёт время в миллисекундах.
+При наведении или фокусе отсчёт приостанавливается и начинается заново после ухода.
+Для каждого нового уведомления создавайте новый экземпляр с отдельным `key`.
+
+```tsx
+<Popover triggerLabel="Подробнее" title="Доступ" description="Только для команды" placement="bottom" />
+<Toast description="Заметка удалена" actionLabel="Отменить" onAction={restoreNote} />
+```
