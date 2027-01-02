@@ -33,7 +33,7 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 | `IconButton`  | как у `Button`, без подписи: квадрат `size/base/*`, иконка `size/base/*`; `aria-label` обязателен                                                                                                                                              |
 | `Checkbox`    | `rounding/compact/*` из Position, `size/base/*`, `spacing/base/*`, цвета из State и Theme                                                                                                                                                      |
 | `RadioButton` | `rounding/base/full`, `size/base/*`, `spacing/base/*`, нейтральная обводка и акцентная заливка из State                                                                                                                                        |
-| `Switch`      | `rounding/base/full`, `size/base/*`, `spacing/base/min`, нейтральные и акцентные цвета из State                                                                                                                                                |
+| `Switch`      | `rounding/base/full`, `size/base/*`, `spacing/base/min`, цвета дорожки из State и `surface/achromatic/light/fill/solid` для бегунка                                                                                                            |
 
 ## Checkbox
 
@@ -106,5 +106,6 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 настроек с бегунком у правого края используйте `labelPosition="left"` и `fullWidth`.
 
 На LG размеры S, M и L соответствуют дорожкам 28 × 16, 36 × 20 и 44 × 24 px.
+Белый бегунок имеет пропорции 5:4 и отступ 2 px от края. Для M это 20 × 16 px.
 При смене темы и скругления форма дорожки и бегунка сохраняется. В режиме
 сокращённого движения положение меняется без анимации.

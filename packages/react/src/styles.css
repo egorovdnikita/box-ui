@@ -488,30 +488,29 @@
   width: var(--box-switch-width);
   border-radius: var(--rounding-full);
   background: var(--control-neutral-fill);
-  color: var(--control-neutral-content);
   pointer-events: none;
 }
 .box-switch__indicator::after {
+  --thumb-width: calc((var(--box-check-size) - 2 * var(--spacing-min)) * 5 / 4);
   content: '';
   position: absolute;
   inset-block: var(--spacing-min);
   inset-inline-start: var(--spacing-min);
-  aspect-ratio: 1;
+  width: var(--thumb-width);
   border-radius: inherit;
-  background: currentColor;
+  background: var(--surface-achromatic-light-fill-solid);
+  /* Как в Figma, от цвета State берём только прозрачность для Disabled. */
+  mask-image: linear-gradient(var(--control-neutral-content) 0 0);
 }
 .box-switch > input:checked + .box-switch__indicator {
   background: var(--control-accent-fill);
-  color: var(--control-accent-content);
 }
 .box-switch > input:checked + .box-switch__indicator::after {
-  inset-inline-start: calc(100% - var(--box-check-size) + var(--spacing-min));
+  inset-inline-start: calc(100% - var(--thumb-width) - var(--spacing-min));
 }
 @media (prefers-reduced-motion: no-preference) {
   .box-switch__indicator {
-    transition:
-      background-color 120ms ease,
-      color 120ms ease;
+    transition: background-color 120ms ease;
   }
   .box-switch__indicator::after {
     transition: inset-inline-start 120ms ease;

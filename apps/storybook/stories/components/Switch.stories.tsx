@@ -91,6 +91,10 @@ export const Variants: StoryObj<Args> = {
   },
   play: async ({ args, canvas, canvasElement, userEvent }) => {
     const toggle = canvas.getByRole('switch', { name: args.label.trim() || 'Label' }) as HTMLInputElement;
+    const indicator = canvasElement.querySelector('.box-switch__indicator')!;
+    const thumb = getComputedStyle(indicator, '::after');
+    await expect(parseFloat(thumb.width) / parseFloat(thumb.height)).toBeCloseTo(5 / 4);
+    await expect(thumb.backgroundColor).toBe('rgb(255, 255, 255)');
     const before = args.value === 'On';
     await expect(toggle.checked).toBe(before);
     if (args.state === 'disabled') {
