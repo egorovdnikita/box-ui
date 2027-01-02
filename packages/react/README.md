@@ -1,6 +1,6 @@
 # @box-ui/react
 
-Компоненты из Figma — Button, Icon Button и Checkbox — на токенах box-ui: в
+Компоненты из Figma — Button, Icon Button, Checkbox и Radio Button — на токенах box-ui: в
 [`src/styles.css`](src/styles.css) нет ни одного литерального цвета, радиуса, размера или
 кегля. Компонентов, которых нет в Figma, в пакете нет.
 
@@ -27,11 +27,12 @@ import { BoxUIProvider, Button, Checkbox } from '@box-ui/react';
 Все пути — из коллекций ❖ Theme, ❖ Responsive и ❖ State;
 CSS-имя каждой переменной — её Web code syntax (`spacing/base/m` → `--spacing-m`).
 
-| Компонент    | На какие токены опирается                                                                                                                                                                                                                      |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`     | `control/*` из Controls · State, `size/base/*` (высота и иконка), `spacing/base/*`, `rounding/base/m` · `l` · `xl` · `2xl`, `typography/body/*`, `typography/caption/*`, Sublabel — `control/*/content-muted`; фокус — `accent/border/default` |
-| `IconButton` | как у `Button`, без подписи: квадрат `size/base/*`, иконка `size/base/*`; `aria-label` обязателен                                                                                                                                              |
-| `Checkbox`   | `rounding/compact/*` из Position, `size/base/*`, `spacing/base/*`, цвета из State и Theme                                                                                                                                                      |
+| Компонент     | На какие токены опирается                                                                                                                                                                                                                      |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`      | `control/*` из Controls · State, `size/base/*` (высота и иконка), `spacing/base/*`, `rounding/base/m` · `l` · `xl` · `2xl`, `typography/body/*`, `typography/caption/*`, Sublabel — `control/*/content-muted`; фокус — `accent/border/default` |
+| `IconButton`  | как у `Button`, без подписи: квадрат `size/base/*`, иконка `size/base/*`; `aria-label` обязателен                                                                                                                                              |
+| `Checkbox`    | `rounding/compact/*` из Position, `size/base/*`, `spacing/base/*`, цвета из State и Theme                                                                                                                                                      |
+| `RadioButton` | `rounding/base/full`, `size/base/*`, `spacing/base/*`, нейтральная обводка и акцентная заливка из State                                                                                                                                        |
 
 ## Checkbox
 
@@ -57,3 +58,28 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 `data-radius` на контейнере. Свойство `radius` у Checkbox задаёт тот же атрибут
 на корневом элементе экземпляра. Low, Medium и High дают 4, 6 и 8 px. В Full все углы
 получают 9999 px даже внутри группы. Остальные компоненты сохраняют свои шкалы.
+
+## Radio Button
+
+Для одного выбора из нескольких вариантов задайте полям одинаковый `name` и разные
+`value`. Браузер переключает выбор стрелками, снимает его с предыдущего пункта
+и отправляет значение выбранного поля. Повторный клик сохраняет выбор.
+Для начального выбора используйте `defaultChecked`, для управляемого — `checked` и `onChange`.
+
+```tsx
+<fieldset aria-describedby={error ? 'delivery-error' : undefined}>
+  <legend>Способ доставки</legend>
+  <RadioButton name="delivery" value="courier" label="Курьером" description="Завтра с 10 до 14 часов" required />
+  <RadioButton name="delivery" value="pickup" label="Самовывоз" required />
+  {error && (
+    <p id="delivery-error" role="alert">
+      Выберите способ доставки
+    </p>
+  )}
+</fieldset>
+```
+
+Ошибка относится ко всей группе. У каждого варианта есть `Label` и необязательное
+пояснение `Description`. Без видимого текста передайте `aria-label` или `aria-labelledby`.
+Размеры S, M и L, положение подписи и `fullWidth` работают как у Checkbox.
+Индикатор всегда круглый. Внутренняя точка занимает половину его диаметра.

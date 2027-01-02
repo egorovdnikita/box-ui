@@ -3,7 +3,7 @@ import { useArgs } from 'storybook/preview-api';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { Checkbox, type CheckboxProps } from '@box-ui/react';
-import { mode, size, variant } from './controls';
+import { field, mode, size, variant } from './controls';
 
 type Args = Pick<
   CheckboxProps,
@@ -18,12 +18,6 @@ type Args = Pick<
   errorText: string;
   onChange: (checked: boolean) => void;
 };
-
-const field = (name: string, toggle = false) => ({
-  name,
-  control: toggle ? ('boolean' as const) : ('text' as const),
-  table: { category: 'Variants' },
-});
 
 const meta: Meta<Args> = {
   id: 'components-checkbox',

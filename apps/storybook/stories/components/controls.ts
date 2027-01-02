@@ -35,3 +35,9 @@ export function mode(id: string) {
     table: { category: 'Modes' },
   };
 }
+
+export const field = (name: string, toggle = false) => ({
+  name,
+  control: toggle ? ('boolean' as const) : ('text' as const),
+  table: { category: 'Variants' },
+});
