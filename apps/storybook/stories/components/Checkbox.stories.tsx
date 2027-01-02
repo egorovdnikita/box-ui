@@ -37,7 +37,8 @@ const meta: Meta<Args> = {
   title: 'Components/Checkbox',
   tags: ['component'],
   parameters: {
-    layout: 'padded',
+    layout: 'centered',
+    options: { showPanel: true, selectedPanel: 'storybook/controls/panel' },
     controls: { disable: false, sort: 'none', expanded: false },
     actions: { disable: false },
     interactions: { disable: false },
@@ -103,28 +104,23 @@ function Example({
   if (local.initial !== value) setLocal({ initial: value, selection: value });
   const { selection } = local;
   const name = label.trim() || 'Label';
-  return (
-    <div
-      style={{
-        padding: 'var(--spacing-l)',
-        background: 'var(--surface-base-fill-page)',
+  const checkbox = (
+    <Checkbox
+      {...args}
+      {...(showLabel ? { label: name } : { 'aria-label': name })}
+      radius={radius === 'auto' ? undefined : radius}
+      checked={selection === 'Mixed' ? 'mixed' : selection === 'On'}
+      description={showLabel && description ? descriptionText : undefined}
+      error={showLabel && error ? errorText : undefined}
+      onChange={(e) => {
+        const next = e.currentTarget.checked ? 'On' : 'Off';
+        setLocal({ initial: value, selection: next });
+        onChange(e.currentTarget.checked);
       }}
-    >
-      <Checkbox
-        {...args}
-        {...(showLabel ? { label: name } : { 'aria-label': name })}
-        radius={radius === 'auto' ? undefined : radius}
-        checked={selection === 'Mixed' ? 'mixed' : selection === 'On'}
-        description={showLabel && description ? descriptionText : undefined}
-        error={showLabel && error ? errorText : undefined}
-        onChange={(e) => {
-          const next = e.currentTarget.checked ? 'On' : 'Off';
-          setLocal({ initial: value, selection: next });
-          onChange(e.currentTarget.checked);
-        }}
-      />
-    </div>
+    />
   );
+  // На узком Canvas по 1 rem с каждой стороны отводят и Storybook, и .sb-surface.
+  return args.fullWidth ? <div style={{ width: 'min(360px, 100vw - 4rem)' }}>{checkbox}</div> : checkbox;
 }
 
 // Два шага play образуют одну проверку. Промежуточное значение не должно
