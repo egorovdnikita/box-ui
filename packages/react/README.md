@@ -1,6 +1,6 @@
 # @box-ui/react
 
-Компоненты из Figma — Button, Icon Button, Checkbox и Radio Button — на токенах box-ui: в
+Компоненты из Figma — Button, Icon Button, Checkbox, Radio Button и Switch — на токенах box-ui: в
 [`src/styles.css`](src/styles.css) нет ни одного литерального цвета, радиуса, размера или
 кегля. Компонентов, которых нет в Figma, в пакете нет.
 
@@ -33,6 +33,7 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 | `IconButton`  | как у `Button`, без подписи: квадрат `size/base/*`, иконка `size/base/*`; `aria-label` обязателен                                                                                                                                              |
 | `Checkbox`    | `rounding/compact/*` из Position, `size/base/*`, `spacing/base/*`, цвета из State и Theme                                                                                                                                                      |
 | `RadioButton` | `rounding/base/full`, `size/base/*`, `spacing/base/*`, нейтральная обводка и акцентная заливка из State                                                                                                                                        |
+| `Switch`      | `rounding/base/full`, `size/base/*`, `spacing/base/min`, нейтральные и акцентные цвета из State                                                                                                                                                |
 
 ## Checkbox
 
@@ -83,3 +84,27 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 пояснение `Description`. Без видимого текста передайте `aria-label` или `aria-labelledby`.
 Размеры S, M и L, положение подписи и `fullWidth` работают как у Checkbox.
 Индикатор всегда круглый. Внутренняя точка занимает половину его диаметра.
+
+## Switch
+
+Используйте Switch для настройки, которая применяется сразу. Название остаётся
+одинаковым при включении и выключении. Для выбора нескольких пунктов с последующей
+отправкой формы используйте Checkbox.
+
+```tsx
+<Switch
+  label="Уведомления"
+  description="О новых сообщениях"
+  checked={enabled}
+  onChange={(event) => setEnabled(event.currentTarget.checked)}
+/>
+```
+
+Для начального состояния без внешнего управления передайте `defaultChecked`.
+Переключатель реагирует на нажатие по всей строке и на пробел в фокусе.
+Если подпись скрыта, задайте `aria-label` или `aria-labelledby`. Для строки
+настроек с бегунком у правого края используйте `labelPosition="left"` и `fullWidth`.
+
+На LG размеры S, M и L соответствуют дорожкам 28 × 16, 36 × 20 и 44 × 24 px.
+При смене темы и скругления форма дорожки и бегунка сохраняется. В режиме
+сокращённого движения положение меняется без анимации.

@@ -29,3 +29,4 @@ export {
 } from './components';
 export { Checkbox, type CheckboxProps, type CheckboxSize, type CheckboxValue } from './Checkbox';
 export { RadioButton, type RadioButtonProps, type RadioButtonSize } from './RadioButton';
+export { Switch, type SwitchProps, type SwitchSize } from './Switch';

@@ -1,4 +1,4 @@
-/* box-ui React components — Button, Icon Button, Checkbox and Radio Button from Figma.
+/* box-ui React components — Button, Icon Button, Checkbox, Radio Button and Switch from Figma.
  * Every declaration below resolves through a Figma variable — there are no
  * literal colours, radii, sizes or font sizes in this file. Change a mode on
  * the element (or on <html>) and everything re-resolves.
@@ -333,9 +333,10 @@
   }
 }
 
-/* Checkbox и Radio Button */
+/* Checkbox, Radio Button и Switch */
 .box-checkbox,
-.box-radio__row {
+.box-radio__row,
+.box-switch {
   --box-check-size: var(--size-3xs);
   --box-check-line: var(--type-body-l-line-height);
   display: inline-flex;
@@ -353,26 +354,31 @@
   vertical-align: middle;
 }
 .box-checkbox--s,
-.box-radio--s {
+.box-radio--s,
+.box-switch--s {
   --box-check-size: var(--size-min);
   --box-check-line: var(--type-body-m-line-height);
   font-size: var(--type-body-m-font-size);
   letter-spacing: var(--type-body-m-letter-spacing);
 }
 .box-checkbox--l,
-.box-radio--l {
+.box-radio--l,
+.box-switch--l {
   --box-check-size: var(--size-2xs);
 }
 .box-checkbox--fill,
-.box-radio--fill {
+.box-radio--fill,
+.box-switch--fill {
   width: 100%;
 }
 .box-checkbox[data-label-position='left'] .box-checkbox__indicator,
-.box-radio__row[data-label-position='left'] .box-radio__indicator {
+.box-radio__row[data-label-position='left'] .box-radio__indicator,
+.box-switch[data-label-position='left'] .box-switch__indicator {
   order: 1;
 }
 .box-checkbox > input,
-.box-radio__row > input {
+.box-radio__row > input,
+.box-switch > input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -382,7 +388,8 @@
   cursor: inherit;
 }
 .box-checkbox__indicator,
-.box-radio__indicator {
+.box-radio__indicator,
+.box-switch__indicator {
   display: grid;
   place-items: center;
   flex: none;
@@ -399,13 +406,16 @@
 }
 .box-checkbox > input:focus-visible + .box-checkbox__indicator,
 .box-radio__row > input:focus-visible + .box-radio__indicator,
+.box-switch > input:focus-visible + .box-switch__indicator,
 .box-checkbox[data-focus] .box-checkbox__indicator,
-.box-radio__row[data-focus] .box-radio__indicator {
+.box-radio__row[data-focus] .box-radio__indicator,
+.box-switch[data-focus] .box-switch__indicator {
   outline: 2px solid var(--accent-border-default);
   outline-offset: 2px;
 }
 .box-checkbox__text,
-.box-radio__text {
+.box-radio__text,
+.box-switch__text {
   display: grid;
   flex: auto;
   min-width: 0;
@@ -413,25 +423,29 @@
   gap: var(--spacing-min);
 }
 .box-checkbox__text > :first-child,
-.box-radio__text > :first-child {
+.box-radio__text > :first-child,
+.box-switch__text > :first-child {
   padding-block: max(0px, (var(--box-check-size) - var(--box-check-line)) / 2);
 }
 .box-checkbox__description,
 .box-radio__description,
+.box-switch__description,
 .box-checkbox__error {
   font-size: var(--type-caption-l-font-size);
   line-height: var(--type-caption-l-line-height);
   letter-spacing: var(--type-caption-l-letter-spacing);
 }
 .box-checkbox__description,
-.box-radio__description {
+.box-radio__description,
+.box-switch__description {
   color: var(--surface-base-content-muted);
 }
 .box-checkbox__error {
   color: var(--status-content-on-surface-default);
 }
 .box-checkbox[aria-disabled='true'],
-.box-radio__row[aria-disabled='true'] {
+.box-radio__row[aria-disabled='true'],
+.box-switch[aria-disabled='true'] {
   cursor: not-allowed;
 }
 .box-radio {
@@ -459,19 +473,66 @@
   border-radius: inherit;
   background: var(--control-accent-content);
 }
+
+.box-switch {
+  --box-switch-width: var(--size-m);
+}
+.box-switch--s {
+  --box-switch-width: var(--size-xs);
+}
+.box-switch--l {
+  --box-switch-width: var(--size-xl);
+}
+.box-switch__indicator {
+  position: relative;
+  width: var(--box-switch-width);
+  border-radius: var(--rounding-full);
+  background: var(--control-neutral-fill);
+  color: var(--control-neutral-content);
+  pointer-events: none;
+}
+.box-switch__indicator::after {
+  content: '';
+  position: absolute;
+  inset-block: var(--spacing-min);
+  inset-inline-start: var(--spacing-min);
+  aspect-ratio: 1;
+  border-radius: inherit;
+  background: currentColor;
+}
+.box-switch > input:checked + .box-switch__indicator {
+  background: var(--control-accent-fill);
+  color: var(--control-accent-content);
+}
+.box-switch > input:checked + .box-switch__indicator::after {
+  inset-inline-start: calc(100% - var(--box-check-size) + var(--spacing-min));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .box-switch__indicator {
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
+  }
+  .box-switch__indicator::after {
+    transition: inset-inline-start 120ms ease;
+  }
+}
 @media (forced-colors: active) {
   .box-checkbox > input,
-  .box-radio__row > input {
+  .box-radio__row > input,
+  .box-switch > input {
     opacity: 1;
     width: var(--box-check-size);
     height: var(--box-check-size);
   }
   .box-checkbox[data-label-position='left']:has(.box-checkbox__text) > input,
-  .box-radio__row[data-label-position='left']:has(.box-radio__text) > input {
+  .box-radio__row[data-label-position='left']:has(.box-radio__text) > input,
+  .box-switch[data-label-position='left']:has(.box-switch__text) > input {
     inset-inline-start: auto;
   }
   .box-checkbox__indicator,
-  .box-radio__indicator {
+  .box-radio__indicator,
+  .box-switch__indicator {
     visibility: hidden;
   }
 }
