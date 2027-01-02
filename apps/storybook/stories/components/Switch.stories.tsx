@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { Switch, type SwitchProps } from '@box-ui/react';
 import { choiceSize, field, mode, variant } from './controls';
+import { checkKeyboardFocus } from './checkKeyboardFocus';
 
 type Args = Pick<SwitchProps, 'size' | 'labelPosition' | 'fullWidth' | 'focus' | 'state'> & {
   value: 'Off' | 'On';
@@ -91,6 +92,7 @@ export const Variants: StoryObj<Args> = {
   },
   play: async ({ args, canvas, canvasElement, userEvent }) => {
     const toggle = canvas.getByRole('switch', { name: args.label.trim() || 'Label' }) as HTMLInputElement;
+    await checkKeyboardFocus(toggle, userEvent, args.focus);
     const indicator = canvasElement.querySelector('.box-switch__indicator')!;
     const thumb = getComputedStyle(indicator, '::after');
     await expect(parseFloat(thumb.width) / parseFloat(thumb.height)).toBeCloseTo(5 / 4);

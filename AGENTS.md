@@ -52,7 +52,7 @@
 
 Граф алиасов: Primitives → System · Color → Brand · Contrast → Brand · Color → Theme → Appearance → State; Status ← System · Color, Theme ← Status; Responsive ← Primitives, Brand · Rounding / Typography; Position ← Responsive (`rounding/base/*`). System · Color по факту — фундамент _под_ Brand (именованные шкалы и ахроматика для Monochrome). Brand · Contrast ссылается только на Primitives и System · Color, Brand · Color — только на Brand · Contrast, остальной Brand — на Primitives.
 
-Страницы Figma: `⌘ Overview` · `◉ TOKENS` (Primitives, Brand, System) · `★ ICONS` (Master, System, Flags, Payments, Brands) · `❖ COMPONENTS` (Button, Icon Button, Checkbox, Radio Button, Switch) · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
+Страницы Figma: `⌘ Overview` · `◉ TOKENS` (Primitives, Brand, System) · `★ ICONS` (Master, System, Flags, Payments, Brands) · `❖ COMPONENTS` (Button, Icon Button, Checkbox, Radio Button, Switch, Focus) · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
 
 Спецификации переменных — страницы `◉ TOKENS › Primitives`, `Brand`, `System`: карточка на коллекцию (фрейм верхнего уровня страницы), строка на группу. Они собраны из обычных фреймов без компонентов, все отступы, скругления, размеры и цвета привязаны к токенам. DocTable удалён полностью.
 
@@ -94,6 +94,10 @@
 
 В матрицах Figma и в Size на панели Controls Storybook показывай размеры от большего к меньшему, как у Button и Icon Button. Полная шкала — XXL, XL, L, M, S, XS, XXS. Для Checkbox, Radio Button и Switch — L, M, S. Пропускай отсутствующие размеры, сохраняя порядок. Перемещай колонки сетки вместе с заголовками и проверяй каждый ряд. Figma берёт начальный вариант из левой верхней ячейки. Сохраняй исходный размер примеров и значение по умолчанию в коде.
 
+## Focus
+
+Используй экземпляр общего мастера Focus (`15762:337`) на кнопке или индикаторе. Привяжи видимость к свойству Focus, каждый угол к той же переменной, что у родителя. Растяни по обеим осям с отступом −2 px. Рамка снаружи толщиной 2 px использует `accent/border/default`. В коде добавляй компонент в общее правило `:focus-visible` и проверяй переход Tab без изменения размеров.
+
 ## Тексты компонентов
 
 Для всех новых и изменяемых компонентов применяй [словарь текстовых ролей](docs/component-text.md). Имя текстового слоя, его значение по умолчанию в мастере Figma и исходный текст в Storybook должны совпадать. Выбирай роль по смыслу. Для действия или выбора используй `Label`, для краткого дополнения действия — `Sublabel`, для пояснения — `Description`, для ошибки — `Error`. Пара `Title` и `Subtitle` относится к заголовку самостоятельного блока. Проверяй также скрытые слои. Предметный текст допустим в экземплярах документации и продуктовых макетах.
@@ -117,7 +121,7 @@ Storybook стандартный, как у известных дизайн-си
 - Detach инстансов в компонентах.
 - Вставлять компоненты в спецификации переменных.
 - Трогать `Cover`.
-- Трогать без запроса то, что в разработке: Overview, Button (описания, иконки, фреймы спецификаций), будущий компонент Focus.
+- Трогать без запроса то, что в разработке: Overview, Button (описания, иконки, фреймы спецификаций).
 
 ## Ограничения
 

@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { Checkbox, type CheckboxProps } from '@box-ui/react';
 import { choiceSize, field, mode, variant } from './controls';
+import { checkKeyboardFocus } from './checkKeyboardFocus';
 
 type Args = Pick<
   CheckboxProps,
@@ -116,6 +117,7 @@ export const Variants: StoryObj<Args> = {
   },
   play: async ({ args, canvas, canvasElement, userEvent }) => {
     const box = canvas.getByRole('checkbox', { name: args.label.trim() || 'Label' }) as HTMLInputElement;
+    await checkKeyboardFocus(box, userEvent, args.focus);
     if (args.state === 'disabled') {
       await expect(box).toBeDisabled();
       return;

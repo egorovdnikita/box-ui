@@ -41,6 +41,20 @@
   --box-ctl-border: var(--control-neutral-border);
 }
 
+/* Focus в Figma. На кнопке обводим сам элемент, у полей — индикатор рядом с input.
+ * Принудительный показ нужен для документации и не переносит фокус клавиатуры. */
+.box-button:focus-visible,
+.box-button:enabled[data-focus-visible]:not([data-focus-visible='false']),
+.box-checkbox > input:focus-visible + .box-checkbox__indicator,
+.box-radio__row > input:focus-visible + .box-radio__indicator,
+.box-switch > input:focus-visible + .box-switch__indicator,
+.box-checkbox[data-focus] .box-checkbox__indicator,
+.box-radio__row[data-focus] .box-radio__indicator,
+.box-switch[data-focus] .box-switch__indicator {
+  outline: 2px solid var(--accent-border-default);
+  outline-offset: var(--spacing-min);
+}
+
 /* --- Button -------------------------------------------------------------- */
 
 .box-button {
@@ -191,12 +205,6 @@
   --box-button-sublabel-font-size: var(--type-body-m-font-size);
   --box-button-sublabel-line-height: var(--type-body-m-line-height);
   --box-button-sublabel-letter-spacing: var(--type-body-m-letter-spacing);
-}
-
-.box-button:focus-visible,
-.box-button[data-focus-visible] {
-  outline: 2px solid var(--accent-border-default);
-  outline-offset: 2px;
 }
 
 .box-button:disabled {
@@ -403,15 +411,6 @@
   box-shadow: inset 0 0 0 1.5px var(--box-ctl-border);
   border-radius: var(--position-rounding-compact-top-left) var(--position-rounding-compact-top-right)
     var(--position-rounding-compact-bottom-right) var(--position-rounding-compact-bottom-left);
-}
-.box-checkbox > input:focus-visible + .box-checkbox__indicator,
-.box-radio__row > input:focus-visible + .box-radio__indicator,
-.box-switch > input:focus-visible + .box-switch__indicator,
-.box-checkbox[data-focus] .box-checkbox__indicator,
-.box-radio__row[data-focus] .box-radio__indicator,
-.box-switch[data-focus] .box-switch__indicator {
-  outline: 2px solid var(--accent-border-default);
-  outline-offset: 2px;
 }
 .box-checkbox__text,
 .box-radio__text,

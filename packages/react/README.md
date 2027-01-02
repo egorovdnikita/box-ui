@@ -35,6 +35,20 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 | `RadioButton` | `rounding/base/full`, `size/base/*`, `spacing/base/*`, нейтральная обводка и акцентная заливка из State                                                                                                                                        |
 | `Switch`      | `rounding/base/full`, `size/base/*`, `spacing/base/min`, цвета дорожки из State и `surface/achromatic/light/fill/solid` для бегунка                                                                                                            |
 
+## Focus
+
+Клавиша Tab переводит фокус на элемент. У Button и Icon Button рамка повторяет
+контур кнопки, у Checkbox, Radio Button и Switch охватывает только индикатор.
+Обводка и зазор по 2 px не меняют размеры элемента. Цвет рамки задаёт
+`accent/border/default`. На части фонов контраст рамки ниже 3∶1.
+
+В Figma Focus — общий вложенный компонент. В React ту же задачу выполняет
+`:focus-visible` без дополнительного элемента в порядке Tab. В истории
+[Focus](https://egorovdnikita.github.io/box-ui/?path=/story/components-focus--variants)
+выберите Component и выключите Focus, чтобы проверить переход с клавиатуры.
+Включённый Focus показывает рамку для сравнения, не перемещая фокус ввода.
+У отключённого элемента рамка скрыта.
+
 ## Checkbox
 
 У Checkbox один тип. Пустой индикатор использует нейтральную рамку, выбранный и частично выбранный — акцент бренда. Ошибка относится к проверке поля. При переходе со старого API удалите `family` и `status`. Для ошибки передайте сообщение в `error`.

@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { RadioButton, type RadioButtonProps } from '@box-ui/react';
 import { choiceSize, field, mode, variant } from './controls';
+import { checkKeyboardFocus } from './checkKeyboardFocus';
 
 type Args = Pick<RadioButtonProps, 'size' | 'labelPosition' | 'fullWidth' | 'focus' | 'state'> & {
   value: 'Off' | 'On';
@@ -93,6 +94,7 @@ export const Variants: StoryObj<Args> = {
   },
   play: async ({ args, canvas, canvasElement, userEvent }) => {
     const radio = canvas.getByRole('radio', { name: args.label.trim() || 'Label' }) as HTMLInputElement;
+    await checkKeyboardFocus(radio, userEvent, args.focus);
     await expect(radio.checked).toBe(args.value === 'On');
     if (args.state === 'disabled') {
       await expect(radio).toBeDisabled();

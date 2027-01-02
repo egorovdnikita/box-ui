@@ -11,6 +11,7 @@ import {
   type StatusTone,
 } from '@box-ui/react';
 import { buttonSize, buttonType, mode, variant } from './controls';
+import { checkKeyboardFocus } from './checkKeyboardFocus';
 
 /**
  * One button, switched the way the Figma component is: its set (Type — a separate
@@ -248,6 +249,7 @@ export const Variants: StoryObj<ButtonArgs> = {
   play: async ({ args, canvas, userEvent }) => {
     // By role alone: with a Sublabel the name is «Label Sublabel».
     const button = canvas.getByRole('button');
+    await checkKeyboardFocus(button, userEvent, args.focus);
     await userEvent.click(button);
     if (args.state === 'disabled' || args.loading) await expect(args.onClick).not.toHaveBeenCalled();
     else await expect(args.onClick).toHaveBeenCalledOnce();

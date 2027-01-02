@@ -11,6 +11,7 @@ import {
   type StatusTone,
 } from '@box-ui/react';
 import { buttonSize, buttonType, mode } from './controls';
+import { checkKeyboardFocus } from './checkKeyboardFocus';
 
 /**
  * The icon-only button, a component of its own in Figma (Icon Button/Priority,
@@ -140,6 +141,7 @@ export const Variants: StoryObj<IconButtonArgs> = {
   // and a click reaches onClick — or, when Disabled or Loading, does not.
   play: async ({ args, canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: args.label });
+    await checkKeyboardFocus(button, userEvent, args.focus);
     await userEvent.click(button);
     if (args.state === 'disabled' || args.loading) await expect(args.onClick).not.toHaveBeenCalled();
     else await expect(args.onClick).toHaveBeenCalledOnce();
