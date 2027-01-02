@@ -11,7 +11,7 @@ import {
   Badge,
   Breadcrumbs,
   Button,
-  Card,
+  Counter,
   Checkbox,
   Divider,
   FileUpload,
@@ -25,7 +25,6 @@ import {
   PinInput,
   Progress,
   RadioButton,
-  Rating,
   SegmentedControl,
   Select,
   Skeleton,
@@ -83,8 +82,7 @@ const groups: { title: string; items: [string, ReactNode][] }[] = [
       ['Number Input', <NumberInput label="Label" defaultValue={1} />],
       ['Slider', <Slider label="Label" defaultValue={60} />],
       ['Segmented Control', <SegmentedControl options={options} label="Label" />],
-      ['Rating', <Rating label="Label" defaultValue={4} />],
-      ['File Upload', <FileUpload label="Label" />],
+      ['File Upload', <FileUpload size="s" label="Label" />],
       ['Pin Input', <PinInput size="s" defaultValue="123" label="Label" />],
     ],
   },
@@ -97,7 +95,16 @@ const groups: { title: string; items: [string, ReactNode][] }[] = [
           Label
         </Link>,
       ],
-      ['Tabs', <Tabs aria-label="Вкладки" items={options} />],
+      [
+        'Tabs',
+        <Tabs
+          aria-label="Вкладки"
+          items={[
+            { ...options[0], counter: 8 },
+            { ...options[1], counter: 'dot' },
+          ]}
+        />,
+      ],
       [
         'Breadcrumbs',
         <Breadcrumbs
@@ -129,7 +136,7 @@ const groups: { title: string; items: [string, ReactNode][] }[] = [
             appearance="ghost"
             size="xxs"
             aria-label="Подсказка"
-            icon={<Icon name="question-circle" size="3xs" iconStyle="linear" />}
+            icon={<Icon name="question-circle" size="3xs" iconStyle="bold" />}
           />
         </Tooltip>,
       ],
@@ -141,8 +148,8 @@ const groups: { title: string; items: [string, ReactNode][] }[] = [
       [
         'Avatar',
         <>
-          <Avatar alt="" initials="AB" />
-          <Avatar alt="" />
+          <Avatar alt="" initials="AB" counter="dot" />
+          <Avatar alt="" badge="VIP" />
         </>,
       ],
       [
@@ -150,12 +157,18 @@ const groups: { title: string; items: [string, ReactNode][] }[] = [
         <>
           <Badge status="positive">Label</Badge>
           <Badge status="information">Label</Badge>
-          <Badge status="negative" dot />
+        </>,
+      ],
+      [
+        'Counter',
+        <>
+          <Counter dot aria-label="Новые сообщения" />
+          <Counter value={8} />
+          <Counter value={120} />
         </>,
       ],
       ['Tag', <Tag label="Label" startIcon={<Icon name="default" />} />],
       ['Divider', <Divider />],
-      ['Card', <Card title="Title" description="Description" />],
     ],
   },
   {
@@ -229,7 +242,7 @@ export const Overview: StoryObj = {
   render: () => <Catalog />,
   play: async ({ canvasElement }) => {
     const buttons = Array.from(canvasElement.querySelectorAll('.sb-catalog__open'));
-    await expect(new Set(buttons.map((button) => button.textContent)).size).toBe(36);
+    await expect(new Set(buttons.map((button) => button.textContent)).size).toBe(35);
     const previews = canvasElement.querySelectorAll<HTMLElement>('.sb-catalog__preview[inert]');
     await expect(previews).toHaveLength(buttons.length);
     const overflow = Array.from(previews).filter((preview) => preview.scrollWidth > preview.clientWidth + 1);

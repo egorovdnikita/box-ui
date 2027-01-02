@@ -250,7 +250,7 @@ export function FieldFrame({
             onMouseDown={(e) => e.preventDefault()}
             onClick={clear}
           >
-            <Icon name="close-circle" size="3xs" />
+            <Icon name="close-circle" size="3xs" iconStyle="bold" />
           </button>
         )}
         {action}

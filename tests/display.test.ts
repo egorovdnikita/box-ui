@@ -1,7 +1,17 @@
 import { createElement as h } from 'react';
 import { renderToStaticMarkup as render } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { Alert, Avatar, Badge, Card, Divider, Progress, Skeleton, Spinner, Tag } from '../packages/react/src/display';
+import {
+  Alert,
+  Avatar,
+  Badge,
+  Counter,
+  Divider,
+  Progress,
+  Skeleton,
+  Spinner,
+  Tag,
+} from '../packages/react/src/display';
 
 describe('Avatar', () => {
   it('показывает не более двух инициалов, отдельно сообщает доступное имя', () => {
@@ -9,6 +19,18 @@ describe('Avatar', () => {
     expect(html).toContain('aria-label="Имя пользователя"');
     expect(html).toContain('>АБ</span>');
     expect(html).not.toContain('<svg');
+  });
+  it('оставляет счётчик и подпись за границами декоративного изображения', () => {
+    const html = render(
+      h(Avatar, { alt: '', counter: 103, badge: 'Label', counterStatus: 'warning', badgeStatus: 'positive' }),
+    );
+    expect(html).toContain('aria-label="103"');
+    expect(html).toContain('>99+</span>');
+    expect(html).toContain('box-avatar__badge');
+    expect(html).toContain('data-status="positive"');
+    expect(html).toContain('data-status="warning"');
+    expect(html.indexOf('</span>')).toBeLessThan(html.indexOf('box-avatar__counter'));
+    expect(render(h(Avatar, { alt: 'Фото', counter: 'dot', counterLabel: 'Новое' }))).toContain('aria-label="Новое"');
   });
   it('поддерживает фотографию и декоративный значок без дублирования имени', () => {
     expect(render(h(Avatar, { src: 'https://example.com/image.png', alt: 'Профиль' }))).toContain(
@@ -21,6 +43,26 @@ describe('Avatar', () => {
   });
 });
 
+describe('Counter', () => {
+  it.each([
+    [0, '0'],
+    [9, '9'],
+    [99, '99'],
+    [100, '99+'],
+    [1234, '99+'],
+    [1.9, '1'],
+    [-4, '0'],
+    [NaN, '0'],
+  ] as const)('отображает %s как %s', (value, text) => {
+    const html = render(h(Counter, { value }));
+    expect(html).toContain('>' + text + '</span>');
+    expect(html).toContain('aria-label="' + (Number.isFinite(value) ? Math.max(0, Math.trunc(value)) : 0) + '"');
+    expect(html).toContain('data-status="negative"');
+  });
+  it('сохраняет совместимость Badge dot с информационным статусом', () => {
+    expect(render(h(Badge, { dot: true }))).toEqual(render(h(Counter, { dot: true, status: 'information' })));
+  });
+});
 describe('Badge и Tag', () => {
   it('переключает цвет статуса независимо от оформления', () => {
     const html = render(h(Badge, { status: 'warning', appearance: 'outline', children: 'Label' }));
@@ -38,21 +80,32 @@ describe('Badge и Tag', () => {
     expect(html).toContain('type="button"');
     expect(html).toContain('aria-label="Удалить метку «Архив»"');
     expect(html).toContain('data-focus="true"');
+    expect(html).toContain('data-icon-style="bold"');
   });
 });
 
-describe('Divider, Card и Alert', () => {
+describe('Divider и Alert', () => {
   it.each(['horizontal', 'vertical'] as const)('передаёт ориентацию %s разделителя', (orientation) => {
     const html = render(h(Divider, { orientation }));
     expect(html).toContain('role="separator"');
     expect(html).toContain('aria-orientation="' + orientation + '"');
   });
-  it('карточка принимает произвольное содержимое и не вставляет пустое пояснение', () => {
-    const html = render(h(Card, { title: 'Заголовок', surface: 'outline' }, h('a', { href: '#details' }, 'Подробнее')));
-    expect(html).toContain('data-surface="outline"');
-    expect(html).toContain('href="#details"');
-    expect(html).not.toContain('box-card__description');
-  });
+  it.each(['neutral', 'information', 'warning', 'positive', 'negative'] as const)(
+    'статус %s доступен в каждом оформлении Alert',
+    (status) => {
+      for (const appearance of ['soft', 'solid', 'outline'] as const) {
+        const html = render(
+          h(Alert, { status, appearance, title: 'Title', description: 'Description', onDismiss: () => {} }),
+        );
+        expect(html).toContain('data-status="' + status + '"');
+        expect(html).toContain('data-appearance="' + appearance + '"');
+        expect(html).toContain('box-control--neutral');
+        expect(html.includes('data-theme="light"')).toBe(status !== 'neutral' && appearance === 'solid');
+        expect(html).toMatch(/<button[^>]+data-appearance="solid"/);
+        expect(html.match(/data-icon-style="bold"/g)).toHaveLength(2);
+      }
+    },
+  );
   it('важность объявления независима от статуса и возможности закрытия', () => {
     const passive = render(h(Alert, { status: 'negative', title: 'Ошибка' }));
     expect(passive).toContain('role="status"');

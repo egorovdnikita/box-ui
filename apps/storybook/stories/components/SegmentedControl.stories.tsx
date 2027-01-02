@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
-import { SegmentedControl } from '@box-ui/react';
+import { SegmentedControl, type SegmentTone } from '@box-ui/react';
 import { componentParameters } from './design';
 import { field, variant } from './controls';
 import { controlArgs, controlTypes, Form, tabTo, type ControlArgs } from './fieldStory';
 type Args = ControlArgs & {
   selected: 'First' | 'Second' | 'Third';
+  tone: SegmentTone;
   firstLabel: string;
   secondLabel: string;
   thirdLabel: string;
@@ -19,6 +20,7 @@ const meta: Meta<Args> = {
   args: {
     ...controlArgs,
     selected: 'First',
+    tone: 'neutral',
     firstLabel: 'Label',
     secondLabel: 'Label',
     thirdLabel: 'Label',
@@ -26,6 +28,7 @@ const meta: Meta<Args> = {
   },
   argTypes: {
     ...controlTypes,
+    tone: variant('Tone', { neutral: 'Neutral', white: 'White', accent: 'Accent' }),
     selected: variant('Selected', { First: 'First', Second: 'Second', Third: 'Third' }),
     firstLabel: field('First Label'),
     secondLabel: field('Second Label'),

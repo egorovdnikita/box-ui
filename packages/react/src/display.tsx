@@ -1,6 +1,8 @@
 import { useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Icon } from '@box-ui/icons';
 import type { ControlAppearance, StatusTone } from './components';
+import { CloseButton, FeedbackIcon, feedbackAttributes, type FeedbackProps } from './feedback';
+export type { FeedbackStatus, FeedbackAppearance } from './feedback';
 import './display.css';
 
 export type DisplaySize = 'l' | 'm' | 's';
@@ -20,6 +22,11 @@ export type AvatarProps = SpanProps &
     alt: string;
     src?: string;
     initials?: string;
+    counter?: number | 'dot';
+    counterStatus?: StatusTone;
+    counterLabel?: string;
+    badge?: string;
+    badgeStatus?: StatusTone;
   };
 
 function Portrait({ src, fallback }: { src: string; fallback: ReactNode }) {
@@ -27,20 +34,72 @@ function Portrait({ src, fallback }: { src: string; fallback: ReactNode }) {
   return failed ? fallback : <img src={src} alt="" onError={() => setFailed(true)} />;
 }
 
-export function Avatar({ size = 'm', alt, src, initials, className, ...rest }: AvatarProps) {
+export function Avatar({
+  size = 'm',
+  alt,
+  src,
+  initials,
+  counter,
+  counterStatus = 'negative',
+  counterLabel,
+  badge,
+  badgeStatus = 'information',
+  className,
+  ...rest
+}: AvatarProps) {
   const fallback = Array.from(initials?.trim() ?? '')
     .slice(0, 2)
     .join('') || <Icon name="user-rounded" size={size === 'l' ? 'xs' : size === 'm' ? '3xs' : 'min'} />;
+  const markerSize = size === 'l' ? 'm' : 's';
+  return (
+    <span {...rest} className={classes('box-avatar', className)} data-size={size}>
+      <span
+        className="box-avatar__portrait"
+        role={alt ? 'img' : undefined}
+        aria-label={alt || undefined}
+        aria-hidden={!alt || undefined}
+      >
+        {src ? <Portrait key={src} src={src} fallback={fallback} /> : fallback}
+      </span>
+      {counter != null && (
+        <Counter
+          className="box-avatar__counter"
+          size={markerSize}
+          status={counterStatus}
+          aria-label={counterLabel}
+          {...(counter === 'dot' ? { dot: true } : { value: counter })}
+        />
+      )}
+      {badge && (
+        <Badge className="box-avatar__badge" size={markerSize} status={badgeStatus}>
+          {badge}
+        </Badge>
+      )}
+    </span>
+  );
+}
+
+export type CounterProps = SpanProps &
+  Sized & { status?: StatusTone } & ({ dot?: false; value: number } | { dot: true; value?: never });
+
+/** На экране длинное число сокращается до 99+, доступное имя сохраняет точное значение. */
+export function Counter({ value, dot, status = 'negative', size = 'm', className, ...rest }: CounterProps) {
+  const count = value != null && Number.isFinite(value) ? Math.max(0, Math.trunc(value)) : 0;
+  const accessibleName = rest['aria-label'] || (!dot && !rest['aria-labelledby'] ? String(count) : undefined);
+  const decorative = dot && !accessibleName && !rest['aria-labelledby'];
   return (
     <span
       {...rest}
-      className={classes('box-avatar', className)}
+      className={classes('box-counter', className)}
       data-size={size}
-      role={alt ? 'img' : undefined}
-      aria-label={alt || undefined}
-      aria-hidden={!alt || undefined}
+      data-status={status}
+      data-dot={dot || undefined}
+      data-overflow={count > 99 || undefined}
+      role={decorative ? undefined : 'img'}
+      aria-hidden={decorative || rest['aria-hidden']}
+      aria-label={accessibleName}
     >
-      {src ? <Portrait key={src} src={src} fallback={fallback} /> : fallback}
+      {!dot && (count > 99 ? '99+' : count)}
     </span>
   );
 }
@@ -60,20 +119,17 @@ export function Badge({
   className,
   ...rest
 }: BadgeProps) {
-  const name = rest['aria-label'] || rest['aria-labelledby'];
+  if (dot) return <Counter {...rest} size={size} status={status} className={className} dot />;
   return (
     <span
       {...rest}
       className={classes('box-badge', className)}
       data-size={size}
       data-status={status}
-      data-appearance={!dot ? appearance : undefined}
-      data-state={!dot ? 'default' : undefined}
-      data-dot={dot || undefined}
-      role={dot && name ? 'img' : undefined}
-      aria-hidden={(dot && !name) || undefined}
+      data-appearance={appearance}
+      data-state="default"
     >
-      {!dot && <span>{children}</span>}
+      <span>{children}</span>
     </span>
   );
 }
@@ -97,7 +153,7 @@ function Dismiss({
       data-focus={focus || undefined}
       onClick={activate}
     >
-      <Icon name="close-circle" size={small ? 'min' : '3xs'} />
+      <Icon name="close-circle" iconStyle="bold" size={small ? 'min' : '3xs'} />
     </button>
   );
 }
@@ -153,17 +209,6 @@ export type DividerProps = SpanProps & { orientation?: 'horizontal' | 'vertical'
 export function Divider({ orientation = 'horizontal', className, ...rest }: DividerProps) {
   return (
     <span {...rest} className={classes('box-divider', className)} role="separator" aria-orientation={orientation} />
-  );
-}
-
-export type CardProps = PanelProps & { surface?: 'raised' | 'outline' };
-export function Card({ title, description, children, size = 'm', surface = 'raised', className, ...rest }: CardProps) {
-  return (
-    <div {...rest} className={classes('box-card', className)} data-size={size} data-surface={surface}>
-      {title != null && <div className="box-card__title">{title}</div>}
-      {description != null && <div className="box-card__description">{description}</div>}
-      {children}
-    </div>
   );
 }
 
@@ -240,18 +285,18 @@ export function Skeleton({ shape = 'line', animated = true, className, ...rest }
   );
 }
 
-export type AlertProps = PanelProps & {
-  status?: StatusTone;
-  showIcon?: boolean;
-  onDismiss?: () => void;
-  dismissLabel?: string;
-  focus?: boolean;
-};
+export type AlertProps = PanelProps &
+  FeedbackProps & {
+    onDismiss?: () => void;
+    dismissLabel?: string;
+    focus?: boolean;
+  };
 
 /** Для срочного сообщения, которое должно прервать чтение, передайте role="alert". */
 export function Alert({
   size = 'm',
   status = 'information',
+  appearance = 'soft',
   title,
   description,
   showIcon = true,
@@ -264,18 +309,27 @@ export function Alert({
   ...rest
 }: AlertProps) {
   return (
-    <div {...rest} className={classes('box-alert', className)} data-size={size} data-status={status} role={role}>
-      {showIcon && (
-        <span className="box-alert__icon">
-          <Icon name="info-circle" size="3xs" />
-        </span>
-      )}
+    <div
+      {...rest}
+      className={classes('box-alert box-feedback', className)}
+      data-size={size}
+      {...feedbackAttributes(status, appearance)}
+      role={role}
+    >
+      {showIcon && <FeedbackIcon status={status} />}
       <div className="box-alert__body">
         {title != null && <div className="box-alert__title">{title}</div>}
         {description != null && <div>{description}</div>}
         {children}
       </div>
-      {onDismiss && <Dismiss activate={onDismiss} label={dismissLabel} focus={focus} />}
+      {onDismiss && (
+        <CloseButton
+          onClick={onDismiss}
+          label={dismissLabel}
+          focus={focus}
+          onColor={status !== 'neutral' && appearance === 'solid'}
+        />
+      )}
     </div>
   );
 }

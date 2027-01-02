@@ -1,6 +1,6 @@
 # @box-ui/react
 
-[Каталог Box UI](https://egorovdnikita.github.io/box-ui/?path=/story/components-catalog--overview) объединяет 36 компонентов из Figma. В пакете 35 React-компонентов. Общая рамка Focus реализована в CSS и доступна в каталоге отдельно. Цвета, размеры, скругления и типографика следуют за токенами Box UI.
+[Каталог Box UI](https://egorovdnikita.github.io/box-ui/?path=/story/components-catalog--overview) объединяет 35 компонентов из Figma. В пакете 34 семейства React-компонентов. Общая рамка Focus реализована в CSS и доступна в каталоге отдельно. Цвета, размеры, скругления и типографика следуют за токенами Box UI.
 
 ```tsx
 import '@box-ui/react/styles.css';
@@ -208,12 +208,11 @@ const options = [
 <SegmentedControl label="Масштаб" options={options} defaultValue="week" />
 <NumberInput label="Количество" min={1} max={20} defaultValue={2} />
 <Slider label="Громкость" min={0} max={100} defaultValue={50} />
-<Rating label="Оценка" defaultValue={4} />
 <FileUpload label="Документ" name="attachment" accept=".pdf" />
 <PinInput label="Код подтверждения" length={6} masked />
 ```
 
-В Slider и NumberInput параметры диапазона задают допустимые границы и шаг. FileUpload выбирает локальный файл, за отправку отвечает приложение. PinInput использует одно нативное поле и поддерживает вставку кода целиком. Не записывайте коды в аналитику.
+В Slider и NumberInput параметры диапазона задают допустимые границы и шаг. FileUpload принимает файлы по клику и перетаскиванием. Для нескольких файлов включите `multiple`, для ограничений задайте `maxFiles` и `maxFileSize`. Отправку на сервер выполняет приложение. PinInput использует одно нативное поле и поддерживает вставку кода целиком. Не записывайте коды в аналитику.
 
 ## Навигация
 
@@ -233,16 +232,18 @@ Link ведёт по ссылке, Breadcrumbs показывает путь. В
 
 ## Данные и обратная связь
 
-Avatar показывает фотографию, инициалы или иконку. Badge обозначает статус, Tag — категорию, которую можно удалить через `onRemove`. Divider разделяет группы, Card объединяет связанные данные.
+Avatar показывает фотографию, инициалы или иконку. Badge обозначает статус, Tag — категорию, которую можно удалить через `onRemove`. Divider разделяет группы. Counter показывает число или точку. У Avatar оба индикатора можно включить независимо.
 
-При известной доле выполнения выберите Progress. При неизвестной длительности подойдёт Spinner. Когда известна форма будущего содержимого, используйте Skeleton. Alert остаётся на странице рядом с контекстом сообщения.
+При известной доле выполнения выберите Progress. При неизвестной длительности подойдёт Spinner. Когда известна форма будущего содержимого, используйте Skeleton. Alert остаётся на странице рядом с контекстом сообщения. Alert и Toast принимают `status` для смысла и `appearance` для оформления. Например, `status="positive" appearance="solid"` показывает подтверждение на сплошной заливке.
 
 ```tsx
 <Avatar alt="Анна Белова" initials="АБ" />
 <Badge status="positive">Готово</Badge>
 <Tag label="Архив" onRemove={removeFilter} />
 <Divider />
-<Card title="Отчёт" description="Данные за неделю" />
+<Counter value={8} />
+<Counter dot aria-label="Есть новые сообщения" />
+<Avatar alt="Профиль" initials="АБ" counter="dot" badge="VIP" />
 <Progress label="Загрузка" value={60} showLabel showValue />
 <Spinner label="Загрузка" />
 <Skeleton shape="line" />

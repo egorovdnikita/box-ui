@@ -37,6 +37,6 @@
 ## Роли в группах и окнах
 
 - В Select, Number Input и File Upload подпись поля — `Label`, выбранное значение или имя файла — `Value`. У Pin Input одно доступное имя на все цифры.
-- В Tabs, Menu и Segmented Control каждая подпись относится к своему пункту. Номер или порядок уточняет, какой именно `Label` редактируется. В Accordion подпись раскрывает `Description`.
-- В Card, Alert, Dialog, Drawer и Popover блок озаглавлен `Title`, пояснение — `Description`. У вложенных кнопок сохраняется `Label`. В Toast короткое сообщение занимает `Description`.
-- В Progress подпись `Label` называет операцию, `Value` показывает её выполнение. В Avatar текстовый запасной вариант — `Initials`.
+- В Tabs, Menu и Segmented Control каждая подпись относится к своему пункту. Номер или порядок уточняет, какой именно `Label` редактируется. В Accordion подпись раскрывает слот `Content`. По умолчанию в нём находится `Description`.
+- В Alert, Dialog, Drawer и Popover блок озаглавлен `Title`, пояснение — `Description`. У вложенных кнопок сохраняется `Label`. В Toast короткое сообщение занимает `Description`.
+- В Progress подпись `Label` называет операцию, `Value` показывает её выполнение. В Avatar текстовый запасной вариант — `Initials`. Badge содержит `Label`, Counter показывает `Value`. В режиме Dot текст скрыт, смысл точки передаётся доступным именем или подписью родителя.

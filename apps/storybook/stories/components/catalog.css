@@ -61,7 +61,7 @@
   max-width: 264px;
   gap: var(--spacing-3xs);
 }
-.sb-catalog__preview :is(.box-alert, .box-card, .box-progress, .box-accordion) {
+.sb-catalog__preview :is(.box-alert, .box-progress, .box-accordion) {
   width: 100%;
 }
 .sb-catalog__preview .sb-catalog__tooltip {

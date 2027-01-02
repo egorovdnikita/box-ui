@@ -8,8 +8,8 @@ import {
   type MouseEvent,
   type KeyboardEvent,
 } from 'react';
-import { Icon } from '@box-ui/icons';
-import { Button, IconButton } from './components';
+import { Button } from './components';
+import { CloseButton, FeedbackIcon, feedbackAttributes, type FeedbackProps } from './feedback';
 import './overlays.css';
 
 type OverlayText = { title: string; description?: string; children?: ReactNode };
@@ -22,19 +22,6 @@ type ModalProps = OverlayText & {
 };
 export type DialogProps = ModalProps & { size?: 'l' | 'm' | 's'; cancelLabel?: string };
 export type DrawerProps = ModalProps & { side?: 'left' | 'right' };
-
-function CloseButton({ onClick }: { onClick: () => void }) {
-  return (
-    <IconButton
-      aria-label="Закрыть"
-      size="xxs"
-      family="neutral"
-      appearance="ghost"
-      icon={<Icon name="close" iconStyle="linear" size="min" />}
-      onClick={onClick}
-    />
-  );
-}
 
 function Modal({
   title,
@@ -242,7 +229,7 @@ export function Popover({
   );
 }
 
-export interface ToastProps {
+export interface ToastProps extends FeedbackProps {
   description: string;
   actionLabel?: string;
   onAction?: () => void;
@@ -251,7 +238,17 @@ export interface ToastProps {
   /** Автозакрытие в миллисекундах. Ноль оставляет уведомление видимым. */
   duration?: number;
 }
-export function Toast({ description, actionLabel, onAction, dismissible = true, duration = 0, onDismiss }: ToastProps) {
+export function Toast({
+  status = 'neutral',
+  appearance = 'soft',
+  showIcon = true,
+  description,
+  actionLabel,
+  onAction,
+  dismissible = true,
+  duration = 0,
+  onDismiss,
+}: ToastProps) {
   const [visible, setVisible] = useState(true);
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
@@ -271,7 +268,8 @@ export function Toast({ description, actionLabel, onAction, dismissible = true, 
   if (!visible) return null;
   return (
     <div
-      className="box-overlay box-toast"
+      className="box-overlay box-toast box-feedback"
+      {...feedbackAttributes(status, appearance)}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onFocus={() => setFocus(true)}
@@ -279,12 +277,14 @@ export function Toast({ description, actionLabel, onAction, dismissible = true, 
         if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false);
       }}
     >
+      {showIcon && <FeedbackIcon status={status} />}
       <span role="status" className="box-toast__message">
         {description}
       </span>
       {actionLabel && (
         <Button
           size="xxs"
+          family="neutral"
           appearance="ghost"
           onClick={() => {
             onAction?.();
@@ -294,7 +294,7 @@ export function Toast({ description, actionLabel, onAction, dismissible = true, 
           {actionLabel}
         </Button>
       )}
-      {dismissible && <CloseButton onClick={dismiss} />}
+      {dismissible && <CloseButton onClick={dismiss} onColor={status !== 'neutral' && appearance === 'solid'} />}
     </div>
   );
 }

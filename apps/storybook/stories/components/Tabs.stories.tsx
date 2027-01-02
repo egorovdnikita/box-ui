@@ -1,39 +1,27 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
-
-import { Tabs, type TabsProps } from '@box-ui/react';
+import { Tabs } from '@box-ui/react';
 import { componentParameters } from './design';
-import { choiceSize, field, mode, variant } from './controls';
-const values = ['First', 'Second', 'Third'] as const;
-type Args = Pick<TabsProps, 'size' | 'focus' | 'state'> & {
-  label1: string;
-  label2: string;
-  label3: string;
-  selected: (typeof values)[number];
-  onAction: (value: string) => void;
-};
+import { choiceSize, field, mode } from './controls';
+import {
+  composition,
+  compositionTypes,
+  itemDetails,
+  selection,
+  selectionTypes,
+  type SelectionArgs,
+} from './navigationStory';
 
-const meta: Meta<Args> = {
+const meta: Meta<SelectionArgs> = {
   id: 'components-tabs',
   title: 'Components/Tabs',
   tags: ['component'],
   parameters: componentParameters('Tabs'),
-  args: {
-    size: 'm',
-    selected: 'First',
-    label1: 'Label',
-    label2: 'Label',
-    label3: 'Label',
-    focus: false,
-    state: 'default',
-    onAction: fn(),
-  },
+  args: { ...composition, selected: 1, item: 1, ...itemDetails, onAction: fn() },
   argTypes: {
     size: choiceSize,
-    selected: variant('Selected', { First: 'First', Second: 'Second', Third: 'Third' }),
-    label1: field('Label 1'),
-    label2: field('Label 2'),
-    label3: field('Label 3'),
+    ...compositionTypes,
+    ...selectionTypes,
     focus: field('Focus', true),
     state: mode('state'),
     onAction: { table: { disable: true } },
@@ -41,42 +29,48 @@ const meta: Meta<Args> = {
 };
 export default meta;
 
-export const Variants: StoryObj<Args> = {
+export const Variants: StoryObj<SelectionArgs> = {
   name: 'Tabs',
-  render: ({ label1, label2, label3, selected, onAction, ...rest }) => (
-    <Tabs
-      key={selected}
-      {...rest}
-      aria-label="Разделы"
-      defaultValue={selected}
-      onValueChange={onAction}
-      items={[label1, label2, label3].map((label, i) => ({ label: label.trim() || 'Label', value: values[i] }))}
-    />
-  ),
+  render: (args) => {
+    const { items, current } = selection(args);
+    return (
+      <Tabs
+        key={current}
+        size={args.size}
+        focus={args.focus}
+        items={items}
+        aria-label="Разделы"
+        defaultValue={items[current]?.value}
+        onValueChange={args.onAction}
+      />
+    );
+  },
   play: async ({ args, canvas, userEvent }) => {
-    const items = canvas.getAllByRole('tab');
-    const start = values.indexOf(args.selected);
-    const next = (start + 1) % items.length;
+    const buttons = canvas.getAllByRole('tab');
+    const { items, current, enabled } = selection(args);
     const checked = 'aria-selected';
-    await expect(items[start]).toHaveAttribute(checked, 'true');
-    if (args.state === 'disabled') {
-      for (const item of items) await expect(item).toBeDisabled();
-      return;
+    await expect(buttons).toHaveLength(items.length);
+    for (const [i, item] of items.entries()) {
+      await expect(buttons[i]).toHaveAttribute(checked, String(i === current));
+      if (item.disabled) await expect(buttons[i]).toBeDisabled();
     }
+    if (current < 0) return;
     await userEvent.tab();
-    await expect(items[start]).toHaveFocus();
-    await expect(getComputedStyle(items[start]).outlineStyle).toBe('solid');
+    await expect(buttons[current]).toHaveFocus();
+    await expect(getComputedStyle(buttons[current]).outlineStyle).toBe('solid');
+    const next = enabled[(enabled.indexOf(current) + 1) % enabled.length];
     await userEvent.keyboard('{ArrowRight}');
-    await expect(items[next]).toHaveFocus();
+    await expect(buttons[next]).toHaveFocus();
+    await expect(buttons[next]).toHaveAttribute('tabindex', '0');
 
-    await expect(items[next]).toHaveAttribute(checked, 'true');
-    await expect(args.onAction).toHaveBeenCalledWith(values[next]);
+    await expect(buttons[next]).toHaveAttribute(checked, 'true');
+    await expect(args.onAction).toHaveBeenCalledWith(items[next].value);
     await userEvent.keyboard('{Home}');
-    await expect(items[0]).toHaveFocus();
+    await expect(buttons[enabled[0]]).toHaveFocus();
     await userEvent.keyboard('{End}');
-    await expect(items[2]).toHaveFocus();
-    await userEvent.click(items[start]);
-    await expect(items[start]).toHaveAttribute(checked, 'true');
-    items[start].blur();
+    await expect(buttons[enabled[enabled.length - 1]]).toHaveFocus();
+    await userEvent.click(buttons[current]);
+    await expect(buttons[current]).toHaveAttribute(checked, 'true');
+    buttons[current].blur();
   },
 };

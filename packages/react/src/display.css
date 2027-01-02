@@ -1,5 +1,5 @@
 /* Текстовые роли из Body/M, Body/L, Caption/L и Caption/M. */
-:is(.box-avatar, .box-tag, .box-badge, .box-card, .box-progress, .box-alert) {
+:is(.box-avatar, .box-tag, .box-badge, .box-counter, .box-progress, .box-alert) {
   box-sizing: border-box;
   max-width: 100%;
   min-width: 0;
@@ -9,32 +9,33 @@
   line-height: var(--type-body-m-line-height);
   letter-spacing: var(--type-body-m-letter-spacing);
 }
-.box-avatar[data-size='l'],
-.box-card__title {
+.box-avatar[data-size='l'] {
   font-size: var(--type-body-l-font-size);
   line-height: var(--type-body-l-line-height);
   letter-spacing: var(--type-body-l-letter-spacing);
 }
 .box-avatar[data-size='s'],
 .box-badge,
+.box-counter,
 .box-tag[data-size='s'],
 .box-progress {
   font-size: var(--type-caption-l-font-size);
   line-height: var(--type-caption-l-line-height);
   letter-spacing: var(--type-caption-l-letter-spacing);
 }
-.box-badge[data-size='s'] {
+.box-badge[data-size='s'],
+.box-counter[data-size='s'] {
   font-size: var(--type-caption-m-font-size);
   line-height: var(--type-caption-m-line-height);
   letter-spacing: var(--type-caption-m-letter-spacing);
 }
 .box-avatar,
-.box-card__title,
 .box-alert__title {
   font-weight: var(--type-font-weight-semibold);
 }
 .box-avatar,
 .box-tag,
+.box-counter,
 .box-badge {
   display: inline-flex;
   align-items: center;
@@ -46,6 +47,13 @@
   flex: none;
   width: var(--box-avatar-size);
   height: var(--box-avatar-size);
+  position: relative;
+}
+.box-avatar__portrait {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
   border-radius: var(--rounding-full);
   overflow: hidden;
   color: var(--accent-content-on-soft-default);
@@ -62,27 +70,63 @@
   height: 100%;
   object-fit: cover;
 }
-.box-badge {
+.box-avatar .box-avatar__counter {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--spacing-4xs));
+  inset-inline-end: calc(-1 * var(--spacing-4xs));
+  max-width: none;
+}
+.box-avatar .box-avatar__counter[data-dot] {
+  inset-block-start: var(--spacing-4xs);
+  inset-inline-end: var(--spacing-min);
+}
+.box-avatar .box-avatar__badge {
+  position: absolute;
+  inset-block-end: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  width: max-content;
+  max-width: calc(100% + var(--spacing-xs));
+  background: linear-gradient(var(--control-status-fill), var(--control-status-fill)), var(--surface-base-fill-page);
+}
+.box-badge,
+.box-counter {
   --box-badge-size: var(--size-3xs);
   --box-badge-dot: var(--spacing-3xs);
   min-width: var(--box-badge-size);
   height: var(--box-badge-size);
-  padding-inline: var(--spacing-3xs);
   border-radius: var(--rounding-full);
+}
+.box-badge {
+  padding-inline: var(--spacing-3xs);
   color: var(--control-status-content);
   background: var(--control-status-fill);
   box-shadow: inset 0 0 0 1px var(--control-status-border);
 }
-.box-badge[data-size='l'] {
+.box-badge[data-size='l'],
+.box-counter[data-size='l'] {
   --box-badge-size: var(--size-2xs);
   --box-badge-dot: var(--spacing-2xs);
 }
-.box-badge[data-size='s'] {
+.box-badge[data-size='s'],
+.box-counter[data-size='s'] {
   --box-badge-size: var(--size-min);
   --box-badge-dot: var(--spacing-4xs);
+}
+.box-badge[data-size='s'] {
   padding-inline: var(--spacing-4xs);
 }
-.box-badge[data-dot] {
+.box-counter {
+  flex: none;
+  color: var(--surface-achromatic-light-content-strong);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--type-font-weight-semibold);
+  background: var(--status-fill-solid);
+}
+.box-counter[data-overflow] {
+  padding-inline: var(--spacing-4xs);
+}
+.box-counter[data-dot] {
   min-width: var(--box-badge-dot);
   height: var(--box-badge-dot);
   padding: 0;
@@ -162,7 +206,6 @@
   height: 100%;
   align-self: stretch;
 }
-.box-card,
 .box-alert,
 .box-alert__body,
 .box-progress {
@@ -172,24 +215,6 @@
   flex-direction: column;
   color: var(--surface-base-content-strong);
   overflow-wrap: anywhere;
-}
-.box-card {
-  padding: var(--spacing-s);
-  border-radius: var(--rounding-xl);
-  background: var(--surface-base-fill-raised);
-}
-.box-card[data-size='l'] {
-  padding: var(--spacing-m);
-}
-.box-card[data-size='s'] {
-  padding: var(--spacing-xs);
-}
-.box-card[data-surface='outline'] {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--surface-base-border-default);
-}
-.box-card__description {
-  opacity: 0.72;
 }
 .box-progress__line {
   display: flex;
@@ -272,7 +297,6 @@
   padding: var(--spacing-xs);
   gap: var(--spacing-2xs);
   border-radius: var(--rounding-l);
-  background: var(--status-fill-soft);
 }
 .box-alert[data-size='l'] {
   padding: var(--spacing-s);
@@ -280,17 +304,40 @@
 .box-alert[data-size='s'] {
   padding: var(--spacing-2xs);
 }
-.box-alert__icon {
-  color: var(--status-content-on-surface-default);
-}
 .box-alert__body {
   flex: 1;
+  color: inherit;
   gap: var(--spacing-4xs);
+}
+.box-alert .box-button--icon-only {
+  flex: none;
+}
+/* Уведомления используют нейтральную или статусную палитру независимо от оформления. */
+.box-alert.box-feedback,
+.box-toast.box-feedback {
+  background: var(--control-status-fill);
+  color: var(--surface-base-content-strong);
+  box-shadow: inset 0 0 0 1px var(--control-status-border);
+}
+.box-feedback .box-feedback__icon {
+  flex: none;
+  color: var(--status-content-on-surface-default);
+}
+.box-feedback[data-appearance='solid']:not([data-status='neutral']) {
+  color: var(--surface-achromatic-light-content-strong);
+}
+.box-feedback[data-status='neutral'] {
+  background: var(--control-neutral-fill);
+  color: var(--control-neutral-content);
+  box-shadow: inset 0 0 0 1px var(--control-neutral-border);
+}
+.box-feedback:is([data-status='neutral'], [data-appearance='solid']) .box-feedback__icon {
+  color: inherit;
 }
 @media (forced-colors: active) {
   .box-divider,
   .box-skeleton,
-  .box-badge[data-dot],
+  .box-counter[data-dot],
   .box-progress__track > div {
     forced-color-adjust: none;
     background: CanvasText;
@@ -302,7 +349,6 @@
   }
   .box-progress__track,
   .box-alert,
-  .box-card,
   .box-tag,
   .box-badge {
     outline: 1px solid CanvasText;

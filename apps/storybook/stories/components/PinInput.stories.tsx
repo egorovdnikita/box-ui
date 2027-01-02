@@ -54,6 +54,12 @@ export const Variants: StoryObj<Args> = {
       await expect(input.value).toBe('1');
       await userEvent.paste('098 765');
       await expect(input.value).toBe('098765'.slice(0, args.length));
+      const cells = canvasElement.querySelectorAll<HTMLElement>('.box-pin__cell');
+      await userEvent.click(cells[1]);
+      await expect(input).toHaveFocus();
+      await expect(cells[1]).toHaveAttribute('data-active');
+      await userEvent.keyboard('7');
+      await expect(input.value).toBe('078765'.slice(0, args.length));
       await userEvent.clear(input);
       if (initial) await userEvent.keyboard(initial);
     }

@@ -48,8 +48,6 @@
 .box-display-action:focus-visible,
 .box-display-action[data-focus],
 .box-segments[data-preview] .box-field-focus:has(:checked),
-.box-rating[data-preview] .box-field-focus:has(:checked),
-.box-rating[data-preview]:not(:has(:checked)) .box-field-focus:first-child,
 .box-field-focus:focus-visible,
 .box-field-focus[data-focus],
 .box-field-focus:has(> input:focus-visible),

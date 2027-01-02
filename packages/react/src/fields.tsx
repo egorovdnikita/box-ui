@@ -94,12 +94,13 @@ type PickerProps = Field & {
   uid: string;
   children: ReactNode;
   text?: string;
+  placeholder?: string;
   start?: ReactNode;
   end?: ReactNode;
   action?: ReactNode;
 };
 
-// Нативные select и file занимают всю область выбора. Кнопка удаления расположена поверх, отдельно от label.
+// Нативный select занимает всю область выбора. Кнопка очистки расположена поверх, отдельно от label.
 function Picker({
   uid,
   label,
@@ -116,6 +117,7 @@ function Picker({
   style,
   children,
   text,
+  placeholder,
   start,
   end,
   action,
@@ -142,9 +144,14 @@ function Picker({
               {label}
               {required && <span aria-hidden="true"> *</span>}
             </span>
-            {text && (
-              <span id={uid + '-value'} className="box-picker__value" aria-hidden="true">
-                {text}
+            {(text || placeholder) && (
+              <span
+                id={uid + '-value'}
+                className="box-picker__value"
+                data-placeholder={!text || undefined}
+                aria-hidden="true"
+              >
+                {text || placeholder}
               </span>
             )}
           </span>
@@ -160,7 +167,10 @@ function Picker({
 
 export type SelectProps = Field &
   Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'multiple' | 'children' | 'value' | 'defaultValue'> & {
-    options: readonly Option[];
+    options: readonly (Option & { group?: string })[];
+    placeholder?: string;
+    clearable?: boolean;
+    startIcon?: ReactNode;
     value?: string;
     defaultValue?: string;
   };
@@ -180,6 +190,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
     className,
     style,
     options,
+    placeholder,
+    clearable,
+    startIcon,
     value,
     defaultValue = '',
     onChange,
@@ -189,18 +202,50 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   ref,
 ) {
   const id = useId();
-  const node = useNode(ref);
+  const node = useRef<HTMLSelectElement>(null);
+  useImperativeHandle(ref, () => node.current!, []);
   const inactive = disabled || state === 'disabled';
   const [choice, setChoice] = useState(defaultValue);
   useFormReset(node, (el) => setChoice(el.value));
   const selected = options.find((option) => option.value === (value ?? choice));
+  const arrow = <Icon name="alt-arrow-down" size="3xs" />;
+  const canClear = clearable && !inactive && !!selected;
+  const groups = new Map<string, ReactNode[]>();
+  for (const option of options) {
+    const key = option.group ?? '';
+    const items = groups.get(key) ?? [];
+    items.push(
+      <option key={option.value} value={option.value} disabled={option.disabled}>
+        {option.label}
+      </option>,
+    );
+    groups.set(key, items);
+  }
+  const clear = () => {
+    const select = node.current!;
+    select.focus();
+    select.value = '';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  };
   return (
     <Picker
       uid={id}
       {...{ size, state, focus, label, description, error, required, appearance, position, className, style }}
       disabled={inactive}
       text={selected?.label}
-      end={<Icon name="alt-arrow-down" size="3xs" />}
+      start={startIcon}
+      placeholder={placeholder}
+      end={!canClear && arrow}
+      action={
+        canClear && (
+          <>
+            <button type="button" className="box-input__action" aria-label="Очистить выбор" onClick={clear}>
+              <Icon name="close-circle" iconStyle="bold" size="3xs" />
+            </button>
+            <span className="box-input__icon">{arrow}</span>
+          </>
+        )
+      }
     >
       <select
         {...native}
@@ -218,13 +263,17 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         }}
       >
         <option value="" disabled={required}>
-          {label}
+          {placeholder || label}
         </option>
-        {options.map((option) => (
-          <option key={option.value} value={option.value} disabled={option.disabled}>
-            {option.label}
-          </option>
-        ))}
+        {Array.from(groups, ([label, items]) =>
+          label ? (
+            <optgroup key={label} label={label}>
+              {items}
+            </optgroup>
+          ) : (
+            items
+          ),
+        )}
       </select>
     </Picker>
   );
@@ -265,7 +314,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => step(direction)}
       >
-        <Icon name={direction === 1 ? 'add-circle' : 'minus-circle'} size="3xs" />
+        <Icon name={direction === 1 ? 'add-circle' : 'minus-circle'} iconStyle="bold" size="3xs" />
       </button>
     );
   });
@@ -284,85 +333,216 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
 });
 
 export type FileUploadProps = Field &
-  Omit<Native, 'value' | 'defaultValue' | 'multiple' | 'readOnly' | 'onClear'> & {
-    /** Файл, уже сохранённый на сервере. Его имя не подменяет содержимое FormData. */
+  Omit<Native, 'value' | 'defaultValue' | 'readOnly' | 'onClear'> & {
+    /** Файл на сервере. Его имя не подменяет содержимое FormData. */
     fileName?: string;
+    maxFiles?: number;
+    /** Максимальный размер одного файла в байтах. */
+    maxFileSize?: number;
+    onFilesChange?: (files: readonly File[]) => void;
     onClear?: () => void;
   };
+
+function accepts(file: File, accept: string) {
+  const rules = accept
+    .toLowerCase()
+    .split(',')
+    .map((rule) => rule.trim())
+    .filter(Boolean);
+  return (
+    !rules.length ||
+    rules.some((rule) => {
+      if (rule === '*/*') return true;
+      if (rule.startsWith('.')) return file.name.toLowerCase().endsWith(rule);
+      if (rule.endsWith('/*')) return file.type.toLowerCase().startsWith(rule.slice(0, -1));
+      return file.type.toLowerCase() === rule;
+    })
+  );
+}
+
+// Обновляем и встроенный FileList, чтобы FormData всегда совпадала со списком на экране.
+function setFiles(input: HTMLInputElement, files: readonly File[]) {
+  input.value = '';
+  if (!files.length) return;
+  const transfer = new DataTransfer();
+  files.forEach((file) => transfer.items.add(file));
+  input.files = transfer.files;
+}
+
 export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUpload(
   {
-    size,
+    size = 'm',
     state,
     disabled,
     focus,
     label,
-    description,
+    description = 'Перетащите файлы сюда или нажмите для выбора',
     error,
     required,
-    appearance,
-    position,
+    appearance = 'outline',
+    position = 'single',
     className,
     style,
     fileName,
     onClear,
     onChange,
+    onFilesChange,
+    accept = '',
+    multiple = false,
+    maxFiles,
+    maxFileSize,
     'aria-describedby': external,
     ...native
   },
   ref,
 ) {
   const id = useId();
-  const node = useRef<HTMLInputElement>(null);
-  useImperativeHandle(ref, () => node.current!, []);
+  const node = useNode(ref);
   const inactive = disabled || state === 'disabled';
-  const [picked, setPicked] = useState<string>();
-  useFormReset(node, () => setPicked(undefined));
-  const text = picked ?? fileName;
-  const clear = () => {
-    const input = node.current!;
-    input.value = '';
-    setPicked('');
-    onClear?.();
-    input.focus();
+  const [files, setLocal] = useState<File[]>([]);
+  const [removed, setRemoved] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [rejection, setRejection] = useState('');
+  const previous = removed ? undefined : fileName;
+  const invalid = inactive ? undefined : error || rejection;
+  const count = files.length + Number(!!previous);
+  const limit = multiple ? Math.max(1, Math.floor(maxFiles ?? Infinity)) : 1;
+  useFormReset(node, () => {
+    setLocal([]);
+    setRejection('');
+    setRemoved(false);
+    setDragging(false);
+  });
+  const remove = (index?: number) => {
+    const clear = index == null;
+    const removePrevious = clear || index === -1;
+    const next = clear ? [] : files.filter((_, i) => i !== index);
+    const el = node.current!;
+    setFiles(el, next);
+    setLocal(next);
+    setRejection('');
+    if (removePrevious) setRemoved(true);
+    if (!next.length && (!previous || removePrevious)) onClear?.();
+    onFilesChange?.(next);
+    el.focus();
   };
+  const item = (name: string, index: number) => (
+    <li key={index} className="box-upload__item">
+      <Icon name="file" iconStyle="bold" size="3xs" />
+      <span title={name}>{name}</span>
+      {!inactive && (
+        <button
+          type="button"
+          className="box-input__action"
+          aria-label={count === 1 ? 'Удалить файл' : 'Удалить файл ' + name}
+          onClick={() => remove(index)}
+        >
+          <Icon name="close-circle" iconStyle="bold" size="3xs" />
+        </button>
+      )}
+    </li>
+  );
   return (
-    <Picker
-      uid={id}
-      {...{ size, state, focus, label, description, error, required, appearance, position, className, style }}
-      disabled={inactive}
-      text={text}
-      start={<Icon name={text ? 'file' : 'upload'} size="3xs" />}
-      action={
-        !!text &&
-        !inactive && (
-          <button className="box-input__action" type="button" aria-label="Удалить файл" onClick={clear}>
-            <Icon name="close-circle" size="3xs" />
-          </button>
-        )
-      }
+    <div
+      className={['box-input', 'box-upload', className].filter(Boolean).join(' ')}
+      {...modes(state, inactive, 'outline')}
+      data-status="negative"
+      data-position={position}
+      data-size={size}
+      style={style}
     >
-      <input
-        {...native}
-        type="file"
-        ref={node}
-        disabled={inactive}
-        required={required && !(picked == null && fileName)}
-        aria-labelledby={native['aria-labelledby'] ?? id + '-label'}
-        aria-invalid={(!inactive && !!error) || native['aria-invalid']}
-        aria-describedby={
-          [
-            messages(id, description, inactive ? undefined : error, external),
-            picked == null && fileName && id + '-value',
-          ]
-            .filter(Boolean)
-            .join(' ') || undefined
-        }
-        onChange={(event) => {
-          setPicked(event.currentTarget.files?.[0]?.name ?? '');
-          onChange?.(event);
+      <label
+        className="box-upload__drop box-field-focus"
+        {...modes(state, inactive, appearance)}
+        data-focus={(focus && !inactive) || undefined}
+        data-dragging={(dragging && !inactive) || undefined}
+        data-invalid={!!invalid || undefined}
+        onDragOver={(event) => {
+          event.preventDefault();
+          if (inactive) return;
+          event.dataTransfer.dropEffect = 'copy';
+          setDragging(true);
         }}
-      />
-    </Picker>
+        onDragLeave={() => setDragging(false)}
+        onDrop={(event) => {
+          event.preventDefault();
+          setDragging(false);
+          if (inactive || !event.dataTransfer.files.length) return;
+          const input = node.current!;
+          setFiles(input, Array.from(event.dataTransfer.files));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }}
+      >
+        <Icon name="upload" iconStyle="bold" size={size === 'l' ? 's' : size === 'm' ? 'xs' : '2xs'} />
+        <span className="box-upload__label" id={id + '-label'}>
+          {label}
+          {required && <span aria-hidden="true"> *</span>}
+        </span>
+        {description && (
+          <span id={id + '-description'} className="box-input__description">
+            {description}
+          </span>
+        )}
+        <input
+          {...native}
+          ref={node}
+          type="file"
+          multiple={multiple}
+          accept={accept}
+          disabled={inactive}
+          required={required && !previous}
+          aria-labelledby={native['aria-labelledby'] ?? id + '-label'}
+          aria-invalid={!!invalid || native['aria-invalid']}
+          aria-describedby={
+            [messages(id, description, invalid, external), count > 0 && id + '-files'].filter(Boolean).join(' ') ||
+            undefined
+          }
+          onChange={(event) => {
+            const el = event.currentTarget;
+            const incoming = Array.from(el.files ?? []);
+            if (!incoming.length) {
+              setFiles(el, files);
+              return;
+            }
+            const next = multiple ? [...files, ...incoming] : incoming;
+            const reason =
+              next.length + Number(multiple && !!previous) > limit
+                ? 'Максимум файлов — ' + limit
+                : incoming.some((file) => !accepts(file, accept))
+                  ? 'Допустимые форматы — ' + accept
+                  : maxFileSize != null && incoming.some((file) => file.size > maxFileSize)
+                    ? 'Максимальный размер файла — ' + maxFileSize.toLocaleString('ru-RU') + ' байт'
+                    : '';
+            setRejection(reason);
+            if (reason) {
+              setFiles(el, files);
+              return;
+            }
+            if (!multiple) setRemoved(true);
+            if (files.length && multiple) setFiles(el, next);
+            setLocal(next);
+            onFilesChange?.(next);
+            onChange?.(event);
+          }}
+        />
+      </label>
+      {invalid && (
+        <span className="box-input__error" id={id + '-error'} role="alert">
+          {invalid}
+        </span>
+      )}
+      {!!count && (
+        <ul id={id + '-files'} className="box-upload__list" aria-label="Выбранные файлы">
+          {previous && item(previous, -1)}
+          {files.map((file, index) => item(file.name, index))}
+        </ul>
+      )}
+      {count > 1 && !inactive && (
+        <button type="button" className="box-upload__clear box-field-focus" onClick={() => remove()}>
+          Очистить все
+        </button>
+      )}
+    </div>
   );
 });
 
@@ -437,15 +617,79 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
 });
 
 type GroupProps = Control & { label: string; name?: string; required?: boolean; form?: string };
+export type SegmentTone = 'neutral' | 'white' | 'accent';
 export type SegmentedControlProps = GroupProps & {
-  options: readonly Option[];
+  options: readonly (Option & { tone?: SegmentTone })[];
+  tone?: SegmentTone;
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
 };
 
+export type SegmentedControlItemProps = Control & {
+  label: string;
+  name: string;
+  value: string;
+  tone?: SegmentTone;
+  form?: string;
+  required?: boolean;
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onChange?: (value: string) => void;
+};
+
+export const SegmentedControlItem = forwardRef<HTMLInputElement, SegmentedControlItemProps>(
+  function SegmentedControlItem(
+    {
+      label,
+      name,
+      value,
+      tone = 'neutral',
+      form,
+      required,
+      checked,
+      defaultChecked,
+      onChange,
+      size = 'm',
+      state,
+      focus,
+      disabled,
+      className,
+      style,
+    },
+    ref,
+  ) {
+    const inactive = disabled || state === 'disabled';
+    return (
+      <label
+        data-size={size}
+        data-tone={tone}
+        data-focus={(focus && !inactive) || undefined}
+        className={['box-segments__item', 'box-field-focus', className].filter(Boolean).join(' ')}
+        style={style}
+        {...modes(state, inactive, tone === 'accent' ? 'soft' : 'solid')}
+      >
+        <input
+          ref={ref}
+          type="radio"
+          name={name}
+          form={form}
+          required={required}
+          disabled={inactive}
+          value={value}
+          checked={checked}
+          defaultChecked={defaultChecked}
+          onChange={() => onChange?.(value)}
+        />
+        <span>{label}</span>
+      </label>
+    );
+  },
+);
+
 export function SegmentedControl({
   label,
+  tone,
   name,
   required,
   form,
@@ -475,74 +719,21 @@ export function SegmentedControl({
       style={style}
     >
       {options.map((option) => (
-        <label
+        <SegmentedControlItem
           key={option.value}
-          className="box-segments__item box-field-focus"
-          {...modes(state, inactive || option.disabled, 'soft')}
-        >
-          <input
-            type="radio"
-            name={name ?? uid}
-            form={form}
-            required={required}
-            disabled={inactive || option.disabled}
-            value={option.value}
-            checked={value == null ? undefined : value === option.value}
-            defaultChecked={value == null ? initial === option.value : undefined}
-            onChange={() => onChange?.(option.value)}
-          />
-          <span>{option.label}</span>
-        </label>
-      ))}
-    </div>
-  );
-}
-
-export type RatingProps = GroupProps & { value?: number; defaultValue?: number; onChange?: (value: number) => void };
-export function Rating({
-  label,
-  name,
-  required,
-  form,
-  value,
-  defaultValue = 0,
-  onChange,
-  size = 'm',
-  state,
-  focus,
-  disabled,
-  className,
-  style,
-}: RatingProps) {
-  const uid = useId();
-  const inactive = disabled || state === 'disabled';
-  return (
-    <div
-      role="radiogroup"
-      aria-label={label}
-      aria-required={required}
-      className={['box-rating', className].filter(Boolean).join(' ')}
-      data-size={size}
-      {...modes(state, inactive)}
-      data-preview={(focus && !inactive) || undefined}
-      style={style}
-    >
-      {[1, 2, 3, 4, 5].map((star) => (
-        <label key={star} className="box-rating__star box-field-focus">
-          <input
-            type="radio"
-            aria-label={star + ' из 5'}
-            name={name ?? uid}
-            form={form}
-            required={required}
-            disabled={inactive}
-            value={star}
-            checked={value == null ? undefined : value === star}
-            defaultChecked={value == null ? defaultValue === star : undefined}
-            onChange={() => onChange?.(star)}
-          />
-          <Icon name="star" size={{ l: 'xs', m: '2xs', s: '3xs' }[size] as 'xs' | '2xs' | '3xs'} />
-        </label>
+          label={option.label}
+          name={name ?? uid}
+          form={form}
+          required={required}
+          disabled={inactive || option.disabled}
+          value={option.value}
+          size={size}
+          state={state}
+          tone={option.tone ?? tone}
+          checked={value == null ? undefined : value === option.value}
+          defaultChecked={value == null ? initial === option.value : undefined}
+          onChange={onChange}
+        />
       ))}
     </div>
   );
@@ -609,7 +800,7 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
       {...modes(state, inactive, 'outline')}
       data-status="negative"
     >
-      <div className="box-pin__cells" {...modes(state, inactive, appearance)} data-invalid={!!invalid || undefined}>
+      <label className="box-pin__cells" data-invalid={!!invalid || undefined}>
         {Array.from({ length }, (_, index) => {
           const active = index === Math.min(cursor, length - 1);
           return (
@@ -617,6 +808,20 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
               key={index}
               aria-hidden="true"
               className="box-pin__cell box-field-focus"
+              {...modes(
+                inactive ? 'disabled' : index === Math.min(text.length, length - 1) ? state : 'default',
+                inactive,
+                appearance,
+              )}
+              onClick={(event) => {
+                if (inactive) return;
+                event.preventDefault();
+                const el = node.current!;
+                const pos = Math.min(index, text.length);
+                el.focus();
+                el.setSelectionRange(pos, pos + 1);
+                setCursor(pos);
+              }}
               data-active={active || undefined}
               data-focus={(focus && !focused && !inactive && index === Math.min(text.length, length - 1)) || undefined}
             >
@@ -667,20 +872,8 @@ export const PinInput = forwardRef<HTMLInputElement, PinInputProps>(function Pin
             update(text.slice(0, start) + digits + text.slice(end), start + digits.length);
             queueMicrotask(() => el.setSelectionRange(start + digits.length, start + digits.length));
           }}
-          onClick={(event) => {
-            native.onClick?.(event);
-            if (event.defaultPrevented || !event.detail) return;
-            const el = event.currentTarget;
-            const rect = el.getBoundingClientRect();
-            const index = Math.max(
-              0,
-              Math.min(text.length, Math.floor(((event.clientX - rect.left) / rect.width) * length)),
-            );
-            el.setSelectionRange(index, index + 1);
-            setCursor(index);
-          }}
         />
-      </div>
+      </label>
       <Details id={uid} description={description} error={invalid} />
     </div>
   );

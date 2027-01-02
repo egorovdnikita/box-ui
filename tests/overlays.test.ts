@@ -21,6 +21,8 @@ describe('Модальные окна', () => {
     expect(html).toContain('<p id="' + description + '"');
     expect(html.match(/type="button"/g)).toHaveLength(3);
     expect(html).toContain('aria-label="Закрыть"');
+    expect(html).toMatch(/<button[^>]+box-control--neutral[^>]+data-appearance="solid"[^>]+aria-label="Закрыть"/);
+    expect(html).toContain('data-icon-style="bold"');
     expect(html).toContain('>Отмена</span>');
   });
   it('не создаёт ссылку на отсутствующее описание и поддерживает произвольный контент', () => {
@@ -58,10 +60,35 @@ describe('Toast', () => {
     expect(html.match(/type="button"/g)).toHaveLength(2);
     expect(html).toContain('>Отменить</span>');
     expect(html).toContain('aria-label="Закрыть"');
+    expect(html).toMatch(/<button[^>]+box-control--neutral[^>]+data-appearance="solid"[^>]+aria-label="Закрыть"/);
+    expect(html).toContain('data-icon-style="bold"');
   });
+  it.each(['neutral', 'information', 'positive', 'negative', 'warning'] as const)(
+    'передаёт все оформления и иконку для %s',
+    (status) => {
+      for (const appearance of ['soft', 'solid', 'outline'] as const) {
+        const html = render(h(Toast, { description: 'Описание', status, appearance, dismissible: false }));
+        expect(html).toContain('data-status="' + status + '"');
+        expect(html).toContain('data-appearance="' + appearance + '"');
+        expect(html).toContain('data-icon-style="bold"');
+        expect(html).toContain(
+          'data-icon="' +
+            {
+              neutral: 'info-circle',
+              information: 'info-circle',
+              positive: 'check-circle',
+              negative: 'danger-circle',
+              warning: 'danger-triangle',
+            }[status] +
+            '"',
+        );
+      }
+    },
+  );
   it('позволяет убрать кнопки', () => {
-    const html = render(h(Toast, { description: 'Сохранено', dismissible: false }));
+    const html = render(h(Toast, { description: 'Сохранено', dismissible: false, showIcon: false }));
     expect(html).toContain('Сохранено');
     expect(html).not.toContain('<button');
+    expect(html).not.toContain('<svg');
   });
 });

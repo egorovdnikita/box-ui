@@ -2,7 +2,25 @@ import { useState } from 'react';
 import { Button, Dialog, Drawer, type DialogProps, type DrawerProps } from '@box-ui/react';
 import { expect, fn, waitFor } from 'storybook/test';
 import type { StoryObj } from '@storybook/react-vite';
-import { field } from './controls';
+import { field, variant } from './controls';
+
+export const feedbackTypes = {
+  tone: {
+    ...variant('Status', {
+      neutral: 'Neutral',
+      positive: 'Positive',
+      warning: 'Warning',
+      negative: 'Negative',
+      information: 'Information',
+    }),
+    table: { category: 'Variants' },
+  },
+  surface: {
+    ...variant('Appearance', { soft: 'Soft', solid: 'Solid', outline: 'Outline' }),
+    table: { category: 'Variants' },
+  },
+  showIcon: field('Show Icon', true),
+};
 
 export type ModalArgs = {
   title: string;
@@ -62,7 +80,14 @@ export const checkModal: NonNullable<StoryObj<ModalArgs>['play']> = async ({ arg
   await expect(trigger).toHaveFocus();
   await userEvent.keyboard('{Enter}');
   await expect(getModal()).toHaveAccessibleName(args.title.trim() || 'Title');
-  await expect(canvas.getByRole('button', { name: 'Закрыть' })).toHaveFocus();
+  const close = canvas.getByRole('button', { name: 'Закрыть' });
+  await expect(close).toHaveFocus();
+  await expect(close).toHaveAttribute('data-appearance', 'solid');
+  await expect(close.querySelector('svg')).toHaveAttribute('data-icon-style', 'bold');
+  await expect(getComputedStyle(getModal()).boxShadow).toBe('none');
+  await expect(parseFloat(getComputedStyle(getModal().querySelector('h2')!).fontSize)).toBeGreaterThan(
+    parseFloat(getComputedStyle(getModal()).fontSize),
+  );
   await userEvent.keyboard('{Escape}');
   await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull());
   await expect(trigger).toHaveFocus();

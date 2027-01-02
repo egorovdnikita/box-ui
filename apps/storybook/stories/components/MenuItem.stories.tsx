@@ -1,30 +1,39 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
-import { Icon } from '@box-ui/icons';
+import { details, itemDetails, itemTypes, type ItemDetails } from './navigationStory';
 import { useState } from 'react';
 import { MenuItem, type MenuItemProps } from '@box-ui/react';
 import { componentParameters } from './design';
 import { choiceSize, field, mode, variant } from './controls';
 import { checkKeyboardFocus } from './checkKeyboardFocus';
 
-type Args = Pick<MenuItemProps, 'size' | 'focus' | 'state'> & {
-  label: string;
-  iconLeft: boolean;
-  selected: 'On' | 'Off';
-  onAction: (selected: boolean) => void;
-};
+type Args = Pick<MenuItemProps, 'size' | 'focus' | 'state'> &
+  ItemDetails & {
+    label: string;
+    selected: 'On' | 'Off';
+    onAction: (selected: boolean) => void;
+  };
 
 const meta: Meta<Args> = {
   id: 'components-menu-item',
   title: 'Components/Menu Item',
   tags: ['component'],
   parameters: componentParameters('Menu Item'),
-  args: { size: 'm', selected: 'Off', label: 'Label', iconLeft: true, focus: false, state: 'default', onAction: fn() },
+  args: {
+    size: 'm',
+    selected: 'Off',
+    label: 'Label',
+    ...itemDetails,
+    iconLeft: true,
+    focus: false,
+    state: 'default',
+    onAction: fn(),
+  },
   argTypes: {
     size: choiceSize,
     selected: variant('Selected', { Off: 'Off', On: 'On' }),
     label: field('Label'),
-    iconLeft: field('Icon Left', true),
+    ...itemTypes,
     focus: field('Focus', true),
     state: mode('state'),
     onAction: { table: { disable: true } },
@@ -32,13 +41,15 @@ const meta: Meta<Args> = {
 };
 export default meta;
 
-function Example({ label, iconLeft, selected, onAction, ...rest }: Args) {
+function Example({ label, selected, onAction, size, focus, state, ...item }: Args) {
   const [checked, setChecked] = useState(selected === 'On');
   return (
     <MenuItem
-      {...rest}
+      size={size}
+      state={state}
+      focus={focus}
+      {...details(item)}
       selected={checked}
-      startIcon={iconLeft ? <Icon name="default" size="3xs" /> : undefined}
       onClick={() => {
         setChecked(!checked);
         onAction(!checked);

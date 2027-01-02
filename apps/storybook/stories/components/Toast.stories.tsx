@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
-import { Button, Toast } from '@box-ui/react';
+import { Button, Toast, type ToastProps } from '@box-ui/react';
 import { componentParameters } from './design';
 import { field, variant } from './controls';
 
-type Args = {
+import { feedbackTypes } from './overlayStory';
+
+type Args = Pick<ToastProps, 'showIcon'> & {
+  tone: ToastProps['status'];
+  surface: ToastProps['appearance'];
   content: 'Message' | 'Action';
   description: string;
   actionLabel: string;
@@ -22,6 +26,9 @@ const meta: Meta<Args> = {
   parameters: componentParameters('Toast'),
   args: {
     content: 'Message',
+    tone: 'neutral',
+    surface: 'soft',
+    showIcon: true,
     description: 'Description',
     actionLabel: 'Label',
     dismissible: true,
@@ -32,6 +39,7 @@ const meta: Meta<Args> = {
   },
   argTypes: {
     content: variant('Content', { Message: 'Message', Action: 'Action' }),
+    ...feedbackTypes,
     description: field('Description'),
     actionLabel: { ...field('Action Label'), if: { arg: 'content', eq: 'Action' } },
     dismissible: field('Dismissible', true),
@@ -48,10 +56,25 @@ const meta: Meta<Args> = {
   },
 };
 export default meta;
-function Example({ content, description, actionLabel, dismissible, autoDismiss, duration, onAction, onDismiss }: Args) {
+function Example({
+  content,
+  description,
+  actionLabel,
+  dismissible,
+  autoDismiss,
+  duration,
+  onAction,
+  onDismiss,
+  tone,
+  surface,
+  ...feedback
+}: Args) {
   const [visible, setVisible] = useState(true);
   return visible ? (
     <Toast
+      {...feedback}
+      status={tone}
+      appearance={surface}
       description={description.trim() || 'Description'}
       actionLabel={content === 'Action' ? actionLabel.trim() || 'Label' : undefined}
       dismissible={dismissible}
@@ -73,6 +96,12 @@ export const Variants: StoryObj<Args> = {
   render: (args) => <Example {...args} />,
   play: async ({ args, canvas, userEvent }) => {
     await expect(canvas.getByRole('status')).toHaveTextContent(args.description.trim() || 'Description');
+    const notification = canvas.getByRole('status').closest('.box-toast')!;
+    await expect(notification).toHaveAttribute('data-status', args.tone);
+    await expect(notification).toHaveAttribute('data-appearance', args.surface);
+    await expect(notification.querySelectorAll('.box-feedback__icon')).toHaveLength(args.showIcon ? 1 : 0);
+    if (args.dismissible)
+      await expect(canvas.getByRole('button', { name: 'Закрыть' })).toHaveAttribute('data-appearance', 'solid');
     if (!args.dismissible && args.content === 'Message') return;
     const button = canvas.getAllByRole('button')[0];
     await userEvent.tab();

@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { Icon } from '@box-ui/icons';
 import type { ControlAppearance, ControlState } from './components';
+import { Badge, Counter } from './display';
 import './navigation.css';
 
 export type NavigationSize = 'l' | 'm' | 's';
@@ -100,7 +101,10 @@ export function Breadcrumbs({
   );
 }
 
-type NavigationOption = { value: string; label: string; disabled?: boolean };
+type NavigationOption = { value: string; label: string; disabled?: boolean; state?: ControlState; focus?: boolean };
+function enabledOption(item: NavigationOption) {
+  return !item.disabled && item.state !== 'disabled';
+}
 type SingleSelection = NavigationProps & {
   'aria-label': string;
   value?: string;
@@ -109,12 +113,12 @@ type SingleSelection = NavigationProps & {
 };
 function useSelection(items: readonly NavigationOption[], { value, defaultValue, onValueChange }: SingleSelection) {
   const [current, setCurrent] = useState(defaultValue);
-  const enabled = items.filter((i) => !i.disabled);
+  const enabled = items.filter(enabledOption);
   const selected = enabled.find((i) => i.value === (value ?? current)) ?? enabled[0];
   return {
     selected,
     choose: (item: NavigationOption) => {
-      if (item.disabled) return;
+      if (!enabledOption(item)) return;
       if (value === undefined) setCurrent(item.value);
       onValueChange?.(item.value);
     },
@@ -155,7 +159,69 @@ function move(event: KeyboardEvent<HTMLButtonElement>, orientation: 'horizontal'
   if (!vertical) nodes[target]?.click();
 }
 
-export type TabsProps = SingleSelection & { items: readonly (NavigationOption & { panel?: ReactNode })[] };
+type NavigationIndicator = { badge?: string; counter?: never } | { badge?: never; counter?: number | 'dot' };
+type NavigationContent = NavigationIndicator & { startIcon?: ReactNode; sublabel?: string };
+function Indicator({ badge, counter }: NavigationIndicator) {
+  if (badge) return <Badge size="s">{badge}</Badge>;
+  if (counter === 'dot') return <Counter dot aria-label="Новое" size="m" />;
+  if (counter != null) return <Counter value={counter} size="s" />;
+  return null;
+}
+export type TabItemProps = NavigationProps &
+  NavigationContent &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type'> & {
+    label: string;
+    selected?: boolean;
+  };
+/** В группе роль tab и порядок Tab задаёт Tabs. Отдельно это кнопка с состоянием выбора. */
+export const TabItem = forwardRef<HTMLButtonElement, TabItemProps>(function TabItem(
+  {
+    size = 'm',
+    className,
+    label,
+    selected = false,
+    state,
+    focus,
+    disabled,
+    startIcon,
+    sublabel,
+    badge,
+    counter,
+    role,
+    ...rest
+  },
+  ref,
+) {
+  const tab = role === 'tab';
+  return (
+    <button
+      type="button"
+      ref={ref}
+      role={role}
+      aria-selected={tab ? selected : undefined}
+      aria-pressed={tab ? undefined : selected}
+      className={cx('box-nav-action box-tabs__tab', className)}
+      data-size={size}
+      {...rest}
+      disabled={disabled || state === 'disabled'}
+      {...actionProps({ state, focus, disabled })}
+    >
+      {startIcon && (
+        <span className="box-nav-icon" aria-hidden="true">
+          {startIcon}
+        </span>
+      )}
+      <span className="box-nav-text">
+        {label}
+        {sublabel && <span className="box-nav-sublabel">{sublabel}</span>}
+      </span>
+      {counter != null ? <Indicator counter={counter} /> : <Indicator badge={badge} />}
+    </button>
+  );
+});
+export type TabsProps = SingleSelection & {
+  items: readonly (NavigationOption & NavigationContent & { panel?: ReactNode })[];
+};
 export function Tabs(props: TabsProps) {
   const { className, items, size = 'm', state, focus, disabled } = props;
   const { selected, choose } = useSelection(items, props);
@@ -164,26 +230,24 @@ export function Tabs(props: TabsProps) {
   return (
     <div className={cx('box-tabs', className)} data-size={size}>
       <div role="tablist" aria-label={props['aria-label']}>
-        {items.map((item, i) => {
-          const active = item === selected;
-          const inactive = disabled || item.disabled || state === 'disabled';
+        {items.map(({ panel, value, ...item }, i) => {
+          const active = items[i] === selected;
           return (
-            <button
-              type="button"
-              key={item.value}
+            <TabItem
+              {...item}
+              key={value}
               id={id + '-tab-' + i}
               role="tab"
-              aria-selected={active}
-              className="box-nav-action box-tabs__tab"
+              selected={active}
+              size={size}
               tabIndex={active ? 0 : -1}
-              disabled={inactive}
-              aria-controls={item.panel != null ? id + '-panel-' + i : undefined}
-              {...actionProps({ state, disabled: inactive, focus: active && focus })}
+              aria-controls={panel != null ? id + '-panel-' + i : undefined}
+              disabled={disabled || item.disabled || state === 'disabled'}
+              state={item.state ?? state}
+              focus={item.focus ?? (active && focus)}
               onKeyDown={(e) => move(e, 'horizontal')}
-              onClick={() => choose(item)}
-            >
-              {item.label}
-            </button>
+              onClick={() => choose(items[i])}
+            />
           );
         })}
       </div>
@@ -204,6 +268,59 @@ export function Tabs(props: TabsProps) {
       )}
     </div>
   );
+}
+
+export type PaginationItemProps = NavigationProps &
+  (
+    | { type: 'ellipsis' }
+    | ((
+        | { type: 'previous' | 'next'; page?: never; selected?: never }
+        | { type: 'page'; page: number; selected?: boolean }
+      ) &
+        Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type' | 'aria-current'>)
+  );
+export function PaginationItem(props: PaginationItemProps) {
+  const { size = 'm', className } = props;
+  if (props.type === 'ellipsis')
+    return (
+      <span
+        className={cx('box-pagination-item box-pagination__ellipsis', className)}
+        data-size={size}
+        aria-hidden="true"
+      >
+        …
+      </span>
+    );
+  const { type, page, selected = false, state, disabled, focus, 'aria-label': name, ...rest } = props;
+  const previous = type === 'previous';
+  return (
+    <button
+      {...rest}
+      type="button"
+      className={cx('box-nav-action box-pagination-item', className)}
+      data-size={size}
+      {...actionProps({ state, disabled, focus }, selected ? 'solid' : 'ghost')}
+      disabled={disabled || state === 'disabled'}
+      aria-label={
+        name ?? (type === 'page' ? 'Страница ' + page : previous ? 'Предыдущая страница' : 'Следующая страница')
+      }
+      aria-current={selected ? 'page' : undefined}
+    >
+      {type === 'page' ? (
+        page
+      ) : (
+        <Icon name={previous ? 'alt-arrow-left' : 'alt-arrow-right'} iconStyle="linear" size="min" />
+      )}
+    </button>
+  );
+}
+
+// Не больше семи позиций независимо от pageCount. Пропуск одной страницы заменяем её номером.
+function pageRange(total: number, current: number): (number | 'start' | 'end')[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  if (current <= 4) return [1, 2, 3, 4, 5, 'end', total];
+  if (current >= total - 3) return [1, 'start', total - 4, total - 3, total - 2, total - 1, total];
+  return [1, 'start', current - 1, current, current + 1, 'end', total];
 }
 
 export interface PaginationProps extends NavigationProps {
@@ -230,51 +347,46 @@ export function Pagination({
   if (!Number.isSafeInteger(total) || total < 1) return null;
   const requested = page ?? internal;
   const current = Math.max(1, Math.min(total, Number.isFinite(requested) ? Math.trunc(requested) : 1));
-  // При большом количестве страниц оставляем постоянное число кнопок.
-  const start = Math.max(1, Math.min(total - 2, current - 1));
-  const pages = Array.from({ length: Math.min(3, total) }, (_, i) => start + i);
+  const pages = pageRange(total, current);
   const inactive = disabled || state === 'disabled';
   function choose(n: number) {
     if (n === current || n < 1 || n > total) return;
     if (page === undefined) setInternal(n);
     onPageChange?.(n);
   }
-  function arrow(previous: boolean) {
-    const blocked = inactive || (previous ? current === 1 : current === total);
-    return (
-      <button
-        type="button"
-        {...actionProps({ state, disabled: blocked })}
-        disabled={blocked}
-        className="box-nav-action"
-        aria-label={previous ? 'Предыдущая страница' : 'Следующая страница'}
-        onClick={() => choose(current + (previous ? -1 : 1))}
-      >
-        <Icon name={previous ? 'alt-arrow-left' : 'alt-arrow-right'} iconStyle="linear" size="min" />
-      </button>
-    );
-  }
   return (
     <nav className={cx('box-pagination', className)} aria-label={name} data-size={size}>
-      {arrow(true)}
-      {pages.map((n) => (
-        <button
-          type="button"
-          key={n}
-          className="box-nav-action"
-          aria-label={'Страница ' + n}
-          aria-current={n === current ? 'page' : undefined}
-          {...actionProps(
-            { state, disabled: inactive, focus: n === current && focus },
-            n === current ? 'solid' : 'ghost',
-          )}
-          disabled={inactive}
-          onClick={() => choose(n)}
-        >
-          {n}
-        </button>
-      ))}
-      {arrow(false)}
+      <PaginationItem
+        type="previous"
+        size={size}
+        state={state}
+        disabled={inactive || current === 1}
+        onClick={() => choose(current - 1)}
+      />
+      {pages.map((n) =>
+        typeof n === 'number' ? (
+          <PaginationItem
+            key={n}
+            type="page"
+            page={n}
+            size={size}
+            selected={n === current}
+            state={state}
+            focus={n === current && focus}
+            disabled={inactive}
+            onClick={() => choose(n)}
+          />
+        ) : (
+          <PaginationItem key={n} type="ellipsis" size={size} />
+        ),
+      )}
+      <PaginationItem
+        type="next"
+        size={size}
+        state={state}
+        disabled={inactive || current === total}
+        onClick={() => choose(current + 1)}
+      />
     </nav>
   );
 }
@@ -329,12 +441,26 @@ export function Accordion({
 }
 
 export type MenuItemProps = NavigationProps &
+  NavigationContent &
   ButtonHTMLAttributes<HTMLButtonElement> & {
     selected?: boolean;
-    startIcon?: ReactNode;
   };
 export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(function MenuItem(
-  { size = 'm', state, disabled, focus, selected, startIcon, children, className, role, ...rest },
+  {
+    size = 'm',
+    state,
+    disabled,
+    focus,
+    selected,
+    startIcon,
+    sublabel,
+    counter,
+    badge,
+    children,
+    className,
+    role,
+    ...rest
+  },
   ref,
 ) {
   const radio = role === 'menuitemradio';
@@ -351,15 +477,23 @@ export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(function Me
       aria-checked={radio ? !!selected : undefined}
       disabled={disabled || state === 'disabled'}
     >
-      {startIcon}
-      <span>{children}</span>
+      {startIcon && (
+        <span className="box-nav-icon" aria-hidden="true">
+          {startIcon}
+        </span>
+      )}
+      <span className="box-nav-text">
+        {children}
+        {sublabel && <span className="box-nav-sublabel">{sublabel}</span>}
+      </span>
+      {counter != null ? <Indicator counter={counter} /> : <Indicator badge={badge} />}
       {selected && <Icon name="check" iconStyle="linear" size="3xs" />}
     </button>
   );
 });
 
 export type MenuProps = SingleSelection & {
-  items: readonly (NavigationOption & { startIcon?: ReactNode })[];
+  items: readonly (NavigationOption & NavigationContent)[];
   onDismiss?: () => void;
 };
 export function Menu(props: MenuProps) {
@@ -367,7 +501,7 @@ export function Menu(props: MenuProps) {
   const { selected, choose } = useSelection(items, props);
   // Стрелки перемещают точку входа Tab, не меняя выбор до подтверждения.
   const [focused, setFocused] = useState<string>();
-  const tabStop = items.find((item) => item.value === focused && !item.disabled) ?? selected;
+  const tabStop = items.find((item) => item.value === focused && enabledOption(item)) ?? selected;
   if (!items.length) return null;
   return (
     <div
@@ -383,13 +517,15 @@ export function Menu(props: MenuProps) {
           key={item.value}
           role="menuitemradio"
           size={size}
-          state={state}
+          state={item.state ?? state}
           selected={item === selected}
-          disabled={disabled || item.disabled}
+          disabled={disabled || item.disabled || state === 'disabled'}
           tabIndex={item === tabStop ? 0 : -1}
           onFocus={() => setFocused(item.value)}
-          focus={focus && item === selected}
+          focus={item.focus ?? (focus && item === selected)}
           startIcon={item.startIcon}
+          sublabel={item.sublabel}
+          {...(item.counter != null ? { counter: item.counter } : { badge: item.badge })}
           onClick={() => choose(item)}
           onKeyDown={(event) => {
             if (event.key === 'Escape' && onDismiss) {

@@ -34,12 +34,13 @@ export const Variants: StoryObj<Args> = {
         aria-label="Подсказка"
         data-focus-visible={focus || undefined}
         onClick={onAction}
-        icon={<Icon name="question-circle" size="3xs" iconStyle="linear" />}
+        icon={<Icon name="question-circle" size="3xs" iconStyle="bold" />}
       />
     </Tooltip>
   ),
   play: async ({ args, canvas, userEvent }) => {
     const trigger = canvas.getByRole('button');
+    await expect(trigger.querySelector('[data-icon=question-circle]')).toHaveAttribute('data-icon-style', 'bold');
     await expect(canvas.getByRole('tooltip')).toBeVisible();
     await userEvent.tab();
     await expect(trigger).toHaveFocus();
