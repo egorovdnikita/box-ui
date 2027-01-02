@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useArgs } from 'storybook/preview-api';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, waitFor } from 'storybook/test';
+import { expect, fn } from 'storybook/test';
 import { Checkbox, type CheckboxProps, type RadiusMode } from '@box-ui/react';
 
 type Args = Pick<
@@ -158,23 +158,26 @@ function Example({
   );
 }
 
+// Два шага play образуют одну проверку. Промежуточное значение не должно
+// менять URL и перемонтировать поле между кликом и нажатием пробела.
+const playing = new WeakSet<HTMLElement>();
+
 export const Variants: StoryObj<Args> = {
   name: 'Checkbox',
-  render: function Render(args) {
+  render: function Render(args, { canvasElement }) {
     const [, updateArgs] = useArgs<Args>();
     return (
       <Example
         {...args}
         onChange={(checked) => {
           args.onChange(checked);
-          updateArgs({ value: checked ? 'On' : 'Off' });
+          if (!playing.has(canvasElement)) updateArgs({ value: checked ? 'On' : 'Off' });
         }}
       />
     );
   },
-  play: async ({ args, canvas, userEvent }) => {
-    const field = () => canvas.getByRole('checkbox', { name: args.label.trim() || 'Уведомления' });
-    const box = field();
+  play: async ({ args, canvas, canvasElement, userEvent }) => {
+    const box = canvas.getByRole('checkbox', { name: args.label.trim() || 'Уведомления' }) as HTMLInputElement;
     if (args.state === 'disabled') {
       await expect(box).toBeDisabled();
       return;
@@ -184,11 +187,15 @@ export const Variants: StoryObj<Args> = {
       return;
     }
     const before = args.value === 'On';
-    await userEvent.click(box);
-    await waitFor(() => expect((field() as HTMLInputElement).checked).toBe(!before));
-    field().focus();
-    await userEvent.keyboard(' ');
-    await waitFor(() => expect((field() as HTMLInputElement).checked).toBe(before));
-    field().blur();
+    playing.add(canvasElement);
+    try {
+      await userEvent.click(box);
+      await expect(box.checked).toBe(!before);
+      await userEvent.keyboard(' ');
+      await expect(box.checked).toBe(before);
+    } finally {
+      playing.delete(canvasElement);
+      box.blur();
+    }
   },
 };
