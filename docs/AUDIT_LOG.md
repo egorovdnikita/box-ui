@@ -24,9 +24,15 @@
 - Иконки тяжелее 50 КБ на открытой поставке и UI-иконки на геометрии Solar — ждут правок в Figma и `FIGMA_TOKEN`.
 - Чанки Storybook режет своя настройка `viteFinal`, а не штатный `features.experimentalChunkedPreviewRuntime`: с ним первая загрузка страницы компонента — 3,7 МБ JS вместо 2,3 МБ (замер 10.12.2026).
 - В разработке, в аудитах не поднимать: Overview, Button, Cover, Changelog, описание репозитория на GitHub, LICENSE.
-- В `@box-ui/react` только компоненты из Figma (Button, Icon Button, Checkbox, Radio Button, Switch, Input); компонентов без макета не добавлять.
+- В `@box-ui/react` только компоненты из Figma (Button, Icon Button, Checkbox, Radio Button, Switch, Input, Textarea); компонентов без макета не добавлять.
 - Общие моды бренда остаются в тулбаре Storybook. Для локального исключения достаточно существующей моды ★ Rounding на экземпляре или контейнере.
 - По решению владельца Focus сохраняет приглушённый `accent/border/default`. На фоне `surface/base/fill/page` при Contrast = Default в 8 из 12 сочетаний темы и акцента контраст ниже 3∶1.
+
+## 2027-01-03 — Textarea
+
+В Foundation – Core добавлен набор `15843:1394`. В матрице 18 мастеров с осями Size, Validation и Content. Подпись находится у первой строки, фокус и ошибка охватывают поле целиком. Проверены 288 сочетаний Appearance и State и цели 30 переходов. Существующие токены и набор Input сохранены.
+
+В React у Input и Textarea общие подпись, оформление, сообщения, очистка и счётчик. По умолчанию Textarea растёт с трёх до восьми строк. В Storybook высоту задают Rows, Auto Grow и Max Rows. В Figma высота заполненного поля зависит от текста Value, счётчик задаётся вручную.
 
 ## 2027-01-03 — Input с плавающей подписью
 

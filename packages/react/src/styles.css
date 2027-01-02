@@ -1,4 +1,4 @@
-/* box-ui React components — Button, Icon Button, Checkbox, Radio Button, Switch and Input from Figma.
+/* box-ui React components — Button, Icon Button, Checkbox, Radio Button, Switch, Input and Textarea from Figma.
  * Every declaration below resolves through a Figma variable — there are no
  * literal colours, radii, sizes or font sizes in this file. Change a mode on
  * the element (or on <html>) and everything re-resolves.
@@ -43,7 +43,7 @@
 
 /* Focus в Figma. На кнопке обводим сам элемент, у полей — индикатор рядом с input.
  * Принудительный показ нужен для документации и не переносит фокус клавиатуры. */
-.box-input__field:has(input:focus-visible),
+.box-input__field:has(:is(input, textarea):focus-visible),
 .box-input__action:focus-visible,
 .box-input__field[data-focus],
 .box-button:focus-visible,
@@ -626,7 +626,7 @@
   line-height: var(--box-input-caption);
   letter-spacing: var(--type-caption-l-letter-spacing);
 }
-.box-input__stack > input {
+.box-input__stack > :is(input, textarea) {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -643,23 +643,27 @@
 .box-input__label + input {
   align-self: flex-end;
 }
-.box-input__stack > input:focus {
+.box-input__stack > :is(input, textarea):focus {
   outline: none;
   text-overflow: clip;
 }
-.box-input__stack > input::placeholder {
+.box-input__stack > :is(input, textarea)::placeholder {
   color: inherit;
   opacity: 0.72;
 }
 /* Нативный :placeholder-shown учитывает и value, и defaultValue, и reset формы. */
-.box-input__field:not([data-focus]) .box-input__stack:has(input:placeholder-shown:not(:focus)) .box-input__label {
+.box-input__field:not([data-focus])
+  .box-input__stack:has(:is(input, textarea):placeholder-shown:not(:focus))
+  .box-input__label {
   top: 50%;
   transform: translateY(-50%);
   font-size: inherit;
   line-height: inherit;
   letter-spacing: inherit;
 }
-.box-input__field:not([data-focus]) .box-input__label + input:placeholder-shown:not(:focus)::placeholder {
+.box-input__field:not([data-focus])
+  .box-input__label
+  + :is(input, textarea):placeholder-shown:not(:focus)::placeholder {
   visibility: hidden;
   opacity: 0;
 }
@@ -672,7 +676,7 @@
       line-height 160ms ease-out,
       letter-spacing 160ms ease-out;
   }
-  .box-input__stack > input:focus::placeholder {
+  .box-input__stack > :is(input, textarea):focus::placeholder {
     transition: opacity 100ms 80ms ease-out;
   }
 }
@@ -713,7 +717,7 @@
 .box-input__action:hover > svg {
   opacity: 1;
 }
-.box-input__field:has(input:placeholder-shown) .box-input__clear,
+.box-input__field:has(:is(input, textarea):placeholder-shown) .box-input__clear,
 .box-input__field:has(.box-input__clear) input::-webkit-search-cancel-button {
   display: none;
 }
@@ -740,11 +744,69 @@
 .box-input__error {
   color: var(--control-status-content);
 }
-.box-input[aria-disabled='true'] :is(.box-input__field, .box-input__body, input, button) {
+.box-input[aria-disabled='true'] :is(.box-input__field, .box-input__body, input, textarea, button) {
   cursor: not-allowed;
 }
 @media (forced-colors: active) {
   .box-input__field {
     border: 1px solid ButtonText;
   }
+}
+
+/* Textarea сохраняет высоту первой строки при переходе в Editing. */
+.box-textarea.box-input--l {
+  --box-textarea-padding: var(--spacing-xs);
+}
+.box-textarea.box-input--m {
+  --box-textarea-padding: var(--spacing-2xs);
+}
+.box-textarea.box-input--s {
+  --box-textarea-padding: var(--spacing-3xs);
+}
+.box-textarea .box-input__field {
+  height: auto;
+  align-items: flex-start;
+  padding-block: var(--box-textarea-padding);
+}
+.box-textarea .box-input__body,
+.box-textarea .box-input__stack {
+  height: auto;
+  align-items: flex-start;
+}
+.box-textarea .box-input__label {
+  display: flex;
+  gap: var(--spacing-4xs);
+}
+.box-textarea__caption {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.box-textarea .box-input__stack {
+  padding-top: var(--box-input-caption);
+}
+.box-textarea .box-input__stack:not(:has(.box-input__label)) {
+  padding-top: 0;
+  padding-bottom: var(--box-input-caption);
+}
+.box-textarea
+  .box-input__field:not([data-focus])
+  .box-input__stack:has(textarea:placeholder-shown:not(:focus))
+  .box-input__label {
+  top: var(--spacing-3xs);
+  transform: none;
+}
+.box-textarea .box-input__stack > textarea {
+  display: block;
+  height: auto;
+  field-sizing: content;
+  min-height: calc(var(--box-rows) * var(--box-input-line));
+  max-height: calc(var(--box-max-rows) * var(--box-input-line));
+  resize: none;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+.box-textarea .box-input__stack > textarea:placeholder-shown {
+  max-height: calc(var(--box-rows) * var(--box-input-line));
 }

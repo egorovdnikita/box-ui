@@ -31,3 +31,4 @@ export { Checkbox, type CheckboxProps, type CheckboxSize, type CheckboxValue } f
 export { RadioButton, type RadioButtonProps, type RadioButtonSize } from './RadioButton';
 export { Switch, type SwitchProps, type SwitchSize } from './Switch';
 export { Input, type InputProps, type InputSize } from './Input';
+export { Textarea, type TextareaProps, type TextareaSize } from './Textarea';

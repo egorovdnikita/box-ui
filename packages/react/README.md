@@ -1,6 +1,6 @@
 # @box-ui/react
 
-Компоненты из Figma — Button, Icon Button, Checkbox, Radio Button, Switch и Input — на токенах box-ui: в
+Компоненты из Figma — Button, Icon Button, Checkbox, Radio Button, Switch, Input и Textarea — на токенах box-ui: в
 [`src/styles.css`](src/styles.css) нет ни одного литерального цвета, радиуса, размера или
 кегля. Компонентов, которых нет в Figma, в пакете нет.
 
@@ -35,12 +35,13 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 | `RadioButton` | `rounding/base/full`, `size/base/*`, `spacing/base/*`, нейтральная обводка и акцентная заливка из State                                                                                                                                        |
 | `Switch`      | `rounding/base/full`, `size/base/*`, `spacing/base/min`, цвета дорожки из State и `surface/achromatic/light/fill/solid` для бегунка                                                                                                            |
 | `Input`       | Высоты `size/base/3xl`, `2xl`, `xl`, углы `rounding/l` из Position, нейтральная заливка и обводка ошибки из State                                                                                                                              |
+| `Textarea`    | Те же цвета и углы, что у Input. Высоту задают строки Body/M, подпись Caption/L и отступы `spacing/base/xs`, `2xs`, `3xs`                                                                                                                      |
 
 ## Focus
 
 Клавиша Tab переводит фокус на элемент. У Button и Icon Button рамка повторяет
 контур кнопки, у Checkbox, Radio Button и Switch охватывает только индикатор.
-У Input рамка охватывает поле вместе с иконками.
+У Input и Textarea рамка охватывает поле вместе с иконками.
 Обводка и зазор по 2 px не меняют размеры элемента. Цвет рамки задаёт
 `accent/border/default`. На части фонов контраст рамки ниже 3∶1.
 
@@ -170,3 +171,26 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 В `readOnly` текст можно выделить и скопировать. В `disabled` поле пропускается
 при переходе с клавиатуры, введённое значение сохраняется, ошибка и рамка Focus скрыты.
 При подготовке такого макета в Figma выберите Validation = Default и выключите Focus.
+
+## Textarea
+
+[Textarea в Storybook](https://egorovdnikita.github.io/box-ui/?path=/story/components-textarea--variants)
+
+Многострочное поле для комментариев и других развёрнутых ответов. В пустом поле
+подпись стоит у первой строки, при фокусе поднимается на 8 px и уменьшается с 14 до 12 px.
+Подпись остаётся видимой при прокрутке. Enter добавляет перенос строки.
+
+```tsx
+<Textarea label="Комментарий" name="comment" rows={3} maxRows={8} maxLength={500} showCounter clearable />
+<Textarea label="Заметка" rows={5} autoGrow={false} />
+```
+
+По умолчанию видно три строки. Поле растёт до восьми, затем прокручивается внутри.
+Перенос по ширине тоже занимает строку. При `autoGrow={false}` высоту задаёт `rows`.
+Минимум — одна строка. Если `maxRows` меньше `rows`, приоритет у `rows`.
+
+Размеры L, M, S задают вертикальные отступы 16, 12 и 8 px. Высота поля с подписью
+и тремя строками составляет 102, 94 и 86 px. Оформление, доступное имя, пояснение,
+ошибка, очистка, счётчик и декоративные иконки работают как у Input.
+В Figma задайте текст в Value. В прототипе Enter показывает заготовленный пример,
+а в Storybook можно вводить свой текст и менять число строк.
