@@ -13,7 +13,7 @@ const config: StorybookConfig = {
         'Icons',
         ['System', 'Flags', 'Payments', 'Brands'],
         'Components',
-        ['Button', 'Icon Button', 'Checkbox', 'Radio Button', 'Switch', 'Focus'],
+        ['Button', 'Icon Button', 'Checkbox', 'Radio Button', 'Switch', 'Focus', 'Input'],
       ],
     },
   ],

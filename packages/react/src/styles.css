@@ -1,4 +1,4 @@
-/* box-ui React components — Button, Icon Button, Checkbox, Radio Button and Switch from Figma.
+/* box-ui React components — Button, Icon Button, Checkbox, Radio Button, Switch and Input from Figma.
  * Every declaration below resolves through a Figma variable — there are no
  * literal colours, radii, sizes or font sizes in this file. Change a mode on
  * the element (or on <html>) and everything re-resolves.
@@ -43,6 +43,8 @@
 
 /* Focus в Figma. На кнопке обводим сам элемент, у полей — индикатор рядом с input.
  * Принудительный показ нужен для документации и не переносит фокус клавиатуры. */
+.box-input__field:has(> input:focus-visible),
+.box-input__field[data-focus],
 .box-button:focus-visible,
 .box-button:enabled[data-focus-visible]:not([data-focus-visible='false']),
 .box-checkbox > input:focus-visible + .box-checkbox__indicator,
@@ -532,5 +534,102 @@
   .box-radio__indicator,
   .box-switch__indicator {
     visibility: hidden;
+  }
+}
+
+/* Input. Высота, отступы и углы совпадают с Button без иконок. */
+.box-input {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  gap: var(--spacing-3xs);
+  font-family: var(--font-family-body);
+  font-size: var(--type-body-m-font-size);
+  line-height: var(--type-body-m-line-height);
+  letter-spacing: var(--type-body-m-letter-spacing);
+  font-weight: var(--type-font-weight-medium);
+  color: var(--control-neutral-content);
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+.box-input--l {
+  --box-input-height: var(--size-2xl);
+}
+.box-input--m {
+  --box-input-height: var(--size-xl);
+}
+.box-input--s {
+  --box-input-height: var(--size-l);
+}
+
+.box-input__field {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3xs);
+  box-sizing: border-box;
+  height: var(--box-input-height);
+  padding-inline: var(--spacing-xs);
+  color: var(--control-neutral-content);
+  background: var(--control-neutral-fill);
+  border-radius: var(--position-rounding-l-top-left) var(--position-rounding-l-top-right)
+    var(--position-rounding-l-bottom-right) var(--position-rounding-l-bottom-left);
+  border: 1px solid var(--control-neutral-border);
+}
+.box-input__field[data-invalid] {
+  border-color: var(--control-status-border);
+}
+.box-input__field > input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-overflow: ellipsis;
+}
+.box-input__field > input:focus {
+  outline: none;
+  text-overflow: clip;
+}
+/* У пары Placeholder и Description в Figma один цвет текста с непрозрачностью 64%. */
+.box-input__field > input::placeholder,
+.box-input__description {
+  color: var(--control-neutral-content);
+  opacity: 0.64;
+}
+.box-input__icon {
+  display: flex;
+  flex: none;
+  width: var(--size-3xs);
+  height: var(--size-3xs);
+  color: var(--control-neutral-content-muted);
+  pointer-events: none;
+}
+.box-input__icon > svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+.box-input__description,
+.box-input__error {
+  font-size: var(--type-caption-l-font-size);
+  line-height: var(--type-caption-l-line-height);
+  letter-spacing: var(--type-caption-l-letter-spacing);
+}
+.box-input__error {
+  color: var(--control-status-content);
+}
+.box-input[aria-disabled='true'],
+.box-input__field > input:disabled {
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .box-input__field {
+    border-color: ButtonText;
   }
 }

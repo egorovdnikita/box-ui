@@ -12,8 +12,8 @@
   Figma и применимые моды Status, Appearance, State, Position), Actions, Interactions,
   Accessibility, Design (компонент в Figma) и Code. Подписи в Controls совпадают с Figma
   по регистру и пробелам, например S, Solid и Row First. Размеры идут от большего
-  к меньшему. У кнопок это XXL, XL, L, M, S, XS, XXS. У Checkbox, Radio Button
-  и Switch — L, M, S. Исходный размер выбирается отдельно от порядка вариантов.
+  к меньшему. У кнопок это XXL, XL, L, M, S, XS, XXS. У Checkbox, Radio Button,
+  Switch и Input — L, M, S. Исходный размер выбирается отдельно от порядка вариантов.
 - **Скругление.** Все компоненты наследуют настройку тулбара. Чтобы закрепить Full
   при общем Low, выберите Full в ★ Rounding на экземпляре или родительском фрейме
   в Figma. Auto вернёт наследование. В коде такую же роль выполняет

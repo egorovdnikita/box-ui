@@ -1,6 +1,6 @@
 # @box-ui/react
 
-Компоненты из Figma — Button, Icon Button, Checkbox, Radio Button и Switch — на токенах box-ui: в
+Компоненты из Figma — Button, Icon Button, Checkbox, Radio Button, Switch и Input — на токенах box-ui: в
 [`src/styles.css`](src/styles.css) нет ни одного литерального цвета, радиуса, размера или
 кегля. Компонентов, которых нет в Figma, в пакете нет.
 
@@ -34,11 +34,13 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 | `Checkbox`    | `rounding/compact/*` из Position, `size/base/*`, `spacing/base/*`, цвета из State и Theme                                                                                                                                                      |
 | `RadioButton` | `rounding/base/full`, `size/base/*`, `spacing/base/*`, нейтральная обводка и акцентная заливка из State                                                                                                                                        |
 | `Switch`      | `rounding/base/full`, `size/base/*`, `spacing/base/min`, цвета дорожки из State и `surface/achromatic/light/fill/solid` для бегунка                                                                                                            |
+| `Input`       | Высоты `size/base/2xl`, `xl`, `l`, углы `rounding/l` из Position, цвета neutral и status из State при Outline                                                                                                                                  |
 
 ## Focus
 
 Клавиша Tab переводит фокус на элемент. У Button и Icon Button рамка повторяет
 контур кнопки, у Checkbox, Radio Button и Switch охватывает только индикатор.
+У Input рамка охватывает поле вместе с иконками.
 Обводка и зазор по 2 px не меняют размеры элемента. Цвет рамки задаёт
 `accent/border/default`. На части фонов контраст рамки ниже 3∶1.
 
@@ -123,3 +125,29 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 Белый бегунок имеет пропорции 5:4 и отступ 2 px от края. Для M это 20 × 16 px.
 При смене темы и скругления форма дорожки и бегунка сохраняется. В режиме
 сокращённого движения положение меняется без анимации.
+
+## Input
+
+[Input в Storybook](https://egorovdnikita.github.io/box-ui/?path=/story/components-input--variants)
+принимает одну строку. По умолчанию размер M, ширина задаётся контейнером.
+Типы поля — `text`, `email`, `tel`, `url`, `password` и `search`. Для управления значением
+используйте `value` и `onChange`, для начального заполнения — `defaultValue`.
+
+```tsx
+<Input
+  type="email"
+  name="email"
+  autoComplete="email"
+  label="Электронная почта"
+  placeholder="name@example.com"
+  description="Пришлём код для входа"
+  startIcon={<Icon name="letter" />}
+/>
+```
+
+Без видимой подписи задайте `aria-label` или `aria-labelledby`. Пояснение и сообщение
+`error` прикрепляются к полю вместе с внешним `aria-describedby`.
+`startIcon` и `endIcon` предназначены для декоративных иконок.
+В `readOnly` текст можно выделить и скопировать. В `disabled` поле пропускается
+при переходе с клавиатуры, введённое значение сохраняется, ошибка и рамка Focus скрыты.
+При подготовке такого макета в Figma выберите Validation = Default и выключите Focus.

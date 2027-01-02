@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { Icon } from '@box-ui/icons';
-import { Button, Checkbox, IconButton, RadioButton, Switch } from '@box-ui/react';
+import { Button, Checkbox, IconButton, Input, RadioButton, Switch } from '@box-ui/react';
 import { field, variant } from './controls';
-import { checkKeyboardFocus } from './checkKeyboardFocus';
+import { checkKeyboardFocus, focusTarget } from './checkKeyboardFocus';
 
 const examples = {
   button: 'Button',
@@ -11,6 +11,7 @@ const examples = {
   checkbox: 'Checkbox',
   radio: 'Radio Button',
   switch: 'Switch',
+  input: 'Input',
 };
 
 type Args = {
@@ -67,13 +68,19 @@ export const Variants: StoryObj<Args> = {
         return <Checkbox {...input} />;
       case 'radio':
         return <RadioButton {...input} name="option" value="first" />;
+      case 'input':
+        return (
+          <div style={{ width: 'min(320px, 100vw - 4rem)' }}>
+            <Input {...input} placeholder="Placeholder" />
+          </div>
+        );
       case 'switch':
         return <Switch {...input} />;
     }
   },
   play: async ({ args, canvasElement, userEvent }) => {
     const control = canvasElement.querySelector<HTMLElement>('button, input')!;
-    const target = control.matches('button') ? control : control.nextElementSibling!;
+    const target = focusTarget(control);
     await expect(getComputedStyle(target).outlineStyle).toBe(args.focus && !args.disabled ? 'solid' : 'none');
     await checkKeyboardFocus(control, userEvent, args.focus);
   },

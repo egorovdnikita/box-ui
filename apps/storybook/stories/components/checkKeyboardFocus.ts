@@ -1,12 +1,17 @@
 import { expect } from 'storybook/test';
 
+export function focusTarget(control: HTMLElement) {
+  if (control.matches('button')) return control;
+  return control.closest('.box-input__field') ?? control.nextElementSibling!;
+}
+
 // У каждой истории ровно один интерактивный элемент. Проверяем переход Tab без принудительного Focus.
 export async function checkKeyboardFocus(
   control: HTMLElement,
   userEvent: { tab(): Promise<unknown> },
   preview = false,
 ) {
-  const target = control.matches('button') ? control : control.nextElementSibling!;
+  const target = focusTarget(control);
   const style = getComputedStyle(target);
   if (control.matches(':disabled')) {
     await expect(style.outlineStyle).toBe('none');
