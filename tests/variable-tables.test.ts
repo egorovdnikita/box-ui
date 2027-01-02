@@ -281,3 +281,50 @@ it('при повторной вставке обновляет готовые �
   await task;
   expect(writes).toEqual(['updated', { empty: false }]);
 });
+
+it('объединяет Description шкал скругления Box UI при добавлении ступеней, сохраняя описания Variables', () => {
+  const source = readFileSync(new URL('../plugins/variable-tables/code.js', import.meta.url), 'utf8');
+  const meta = JSON.parse(readFileSync(new URL('../tokens/figma/meta.json', import.meta.url), 'utf8'));
+  const figma = {
+    widget: { register() {}, h: (_: unknown, props: unknown, ...children: unknown[]) => ({ props, children }) },
+  };
+  for (const [key, id, path] of [
+    ['brand-rounding', '6564:2', 'rounding'],
+    ['sys-responsive', '6566:2', 'rounding/base'],
+    ['sys-position', '11776:1373', 'rounding/compact'],
+  ]) {
+    const data = meta[key];
+    const rows = data.v
+      .filter(([name]: [string]) => name.startsWith(path + '/'))
+      .map(([name, , index]: [string, string, number]) => ({
+        name,
+        description: data.d[index],
+        type: 'FLOAT',
+        values: [],
+        syntax: ['var(--test)'],
+      }));
+    const table = {
+      id: 'VariableCollectionId:' + id,
+      name: key,
+      blocks: 1,
+      modes: [],
+      nameWidth: 400,
+      theme: { inset: 12, body: {}, caption: {} },
+    };
+    const original = JSON.stringify(rows);
+    const render = () =>
+      runInNewContext(source + '\nrenderTable(table, blocks).children[1].children[1].children.at(-1)', {
+        figma,
+        table,
+        blocks: new Map([['0', rows]]),
+      });
+    const column = render();
+    expect(column.props.height).toBe(rows.length * 45 - 1);
+    expect(column.children).toHaveLength(1);
+    expect(JSON.stringify(rows)).toEqual(original);
+    rows.push({ ...rows[0], name: path + '/next', description: 'Новая ступень.' });
+    expect(render().props.height).toBe(rows.length * 45 - 1);
+    table.id = 'VariableCollectionId:other';
+    expect(render().children).toHaveLength(rows.length);
+  }
+});

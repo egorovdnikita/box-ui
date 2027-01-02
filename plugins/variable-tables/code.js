@@ -351,7 +351,13 @@ function groupRows(rows, fallback) {
   return groups;
 }
 
-function sharedDescription(rows) {
+// В Box UI у шкалы радиусов единое описание, даже когда меняется состав ступеней.
+// В самих Variables и в данных виджета остаются исходные описания каждой строки.
+function sharedDescription(rows, collectionId, path) {
+  if (collectionId === 'VariableCollectionId:6564:2' && path === 'rounding') return groupDescriptions.b82c42f7;
+  if (collectionId === 'VariableCollectionId:6566:2' && path === 'rounding/base') return groupDescriptions['9f56b0c3'];
+  if (collectionId === 'VariableCollectionId:11776:1373' && path === 'rounding/compact')
+    return 'Внешние углы компактного элемента следуют шкале скругления. На стыках углы прямые, а в режиме Full элемент остаётся круглым.';
   const descriptions = [...new Set(rows.map((row) => row.description || ''))].sort();
   if (descriptions.length === 1) return descriptions[0] || '—';
   let hash = 2166136261;
@@ -418,7 +424,7 @@ function encodeTable(table) {
   let hash = 2166136261;
   const serialized = JSON.stringify(table);
   for (let i = 0; i < serialized.length; i++) hash = Math.imul(hash ^ serialized.charCodeAt(i), 16777619);
-  const state = { table: Object.assign(metadata, { blocks: Object.keys(blocks).length, signature: '6/' + hash }) };
+  const state = { table: Object.assign(metadata, { blocks: Object.keys(blocks).length, signature: '7/' + hash }) };
   const maps = { blocks, pages: {}, positions: {} };
   return { state, maps, blocks };
 }
@@ -694,8 +700,8 @@ function renderTable(table, blocks, onClick) {
     }
     return column(...cells);
   }
-  function descriptionColumn(rows) {
-    const description = sharedDescription(rows);
+  function descriptionColumn(rows, path) {
+    const description = sharedDescription(rows, table.id, path);
     const descriptionCell = (description, count) =>
       cell([text(description, Object.assign({}, t.caption, { width: 400 - 2 * t.inset }))], {
         width: 400,
@@ -717,7 +723,7 @@ function renderTable(table, blocks, onClick) {
       column(...rows.map((row) => cell([icon(row.type), text(row.name.split('/').pop())], { width: table.nameWidth }))),
       ...table.modes.map((_, i) => column(...rows.map((row) => valueCell(row, row.values[i], i, table.modeWidths[i])))),
       syntaxColumn(rows),
-      descriptionColumn(rows),
+      descriptionColumn(rows, path),
     ];
     return h(
       AutoLayout,
