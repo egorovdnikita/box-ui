@@ -2,7 +2,7 @@ import componentGroups from '../apps/storybook/stories/components/groups.json';
 import { describe, expect, it } from 'vitest';
 import { MODE_CONTROLS } from '../apps/storybook/.storybook/modes';
 
-type Design = { type: string; url: string };
+type Design = { type: string; url: string; name?: string };
 interface ComponentStory {
   id: string;
   tags: string[];
@@ -39,6 +39,10 @@ it('у каждого компонента своя история и собст
     ids.add(id);
     const designs = [parameters.design].flat();
     expect(designs.length).toBeGreaterThan(0);
+    if (designs.length === 1) expect(designs[0].name, title).toBeUndefined();
+    if (id === 'components-alert' || id === 'components-toast') {
+      expect(designs.map((design) => design.name)).toEqual(['Neutral', 'Status']);
+    }
     for (const { type, url } of designs) {
       expect(type).toBe('figma');
       const node = new URL(url).searchParams.get('node-id')!;

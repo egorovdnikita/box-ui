@@ -27,9 +27,9 @@ const nodes = {
   Popover: '15871:969',
   Toast: '15871:1169',
 };
-function design(id: string, name: string) {
+function design(id: string, name?: string) {
   return {
-    name,
+    ...(name ? { name } : {}),
     type: 'figma',
     url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=' + id.replace(':', '-'),
   };
@@ -47,6 +47,6 @@ export function componentParameters(name: keyof typeof nodes) {
         ? [design('15950:1772', 'Neutral'), design(nodes.Alert, 'Status')]
         : name === 'Toast'
           ? [design(nodes.Toast, 'Neutral'), design('15950:1016', 'Status')]
-          : design(nodes[name], name),
+          : design(nodes[name]),
   };
 }
