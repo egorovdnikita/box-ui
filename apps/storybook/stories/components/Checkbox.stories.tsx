@@ -6,7 +6,7 @@ import { Checkbox, type CheckboxProps, type RadiusMode } from '@box-ui/react';
 
 type Args = Pick<
   CheckboxProps,
-  'family' | 'size' | 'labelPosition' | 'fullWidth' | 'focus' | 'appearance' | 'status' | 'state' | 'position'
+  'size' | 'labelPosition' | 'fullWidth' | 'focus' | 'appearance' | 'state' | 'position'
 > & {
   value: 'Off' | 'On' | 'Mixed';
   radius: RadiusMode | 'auto';
@@ -42,31 +42,12 @@ const meta: Meta<Args> = {
     actions: { disable: false },
     interactions: { disable: false },
     docs: { codePanel: true },
-    design: [
-      {
-        type: 'figma',
-        name: 'Priority',
-        url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=15568-267',
-      },
-      {
-        type: 'figma',
-        name: 'Status',
-        url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=15568-376',
-      },
-      {
-        type: 'figma',
-        name: 'Static',
-        url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=15568-485',
-      },
-      {
-        type: 'figma',
-        name: 'Neutral',
-        url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=15568-594',
-      },
-    ],
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/gbgGmuUBQ7sIfL256KaDXX/Foundation---Core?node-id=15568-267',
+    },
   },
   args: {
-    family: 'accent',
     size: 'm',
     value: 'Off',
     showLabel: true,
@@ -80,19 +61,11 @@ const meta: Meta<Args> = {
     focus: false,
     radius: 'auto',
     appearance: 'solid',
-    status: 'positive',
     state: 'default',
     position: 'single',
     onChange: fn(),
   },
   argTypes: {
-    family: {
-      ...radio('Type', ['accent', 'status', 'static', 'neutral']),
-      control: {
-        type: 'inline-radio',
-        labels: { accent: 'Priority', status: 'Status', static: 'Static', neutral: 'Neutral' },
-      },
-    },
     size: radio('Size', ['s', 'm', 'l']),
     value: radio('Value', ['Off', 'On', 'Mixed']),
     showLabel: field('Show Label', true),
@@ -106,10 +79,6 @@ const meta: Meta<Args> = {
     focus: field('Focus', true),
     radius: mode('Rounding', ['auto', 'low', 'medium', 'high', 'full']),
     appearance: mode('Appearance', ['solid', 'soft', 'outline', 'ghost']),
-    status: {
-      ...mode('Status', ['positive', 'warning', 'negative', 'information']),
-      if: { arg: 'family', eq: 'status' },
-    },
     state: mode('State', ['default', 'hover', 'active', 'disabled']),
     position: mode('Position', ['single', 'row-first', 'row-last', 'column-first', 'column-last', 'middle']),
     onChange: { table: { disable: true } },
@@ -138,7 +107,7 @@ function Example({
     <div
       style={{
         padding: 'var(--spacing-l)',
-        background: args.family === 'static' ? 'var(--accent-fill-solid)' : 'var(--surface-base-fill-page)',
+        background: 'var(--surface-base-fill-page)',
       }}
     >
       <Checkbox

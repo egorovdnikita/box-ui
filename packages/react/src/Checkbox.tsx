@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState, type InputHTMLAttributes } from 'react';
 import { Icon } from '@box-ui/icons';
 import type { RadiusMode } from './BoxUIProvider';
-import type { ControlAppearance, ControlFamily, ControlPosition, ControlState, StatusTone } from './components';
+import type { ControlAppearance, ControlPosition, ControlState } from './components';
 
 export type CheckboxSize = 's' | 'm' | 'l';
 export type CheckboxValue = boolean | 'mixed';
@@ -16,10 +16,8 @@ export type CheckboxProps = Omit<
   AccessibleName & {
     checked?: CheckboxValue;
     size?: CheckboxSize;
-    family?: ControlFamily;
     appearance?: ControlAppearance;
     state?: ControlState;
-    status?: StatusTone;
     position?: ControlPosition;
     /** Без значения наследует ★ Rounding. */
     radius?: RadiusMode;
@@ -46,10 +44,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
     size = 'm',
     radius,
     position = 'single',
-    family = 'accent',
     appearance = 'solid',
     state = 'default',
-    status = 'positive',
     className,
     style,
     'aria-describedby': describedBy,
@@ -65,7 +61,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
   const current = checked ?? local;
   const inactive = disabled || state === 'disabled';
   const invalid = !inactive && !!error;
-  const tone = current || family === 'static' ? family : 'neutral';
+  const tone = current ? 'accent' : 'neutral';
   const details = [describedBy, description && id + '-description', invalid && id + '-error'].filter(Boolean).join(' ');
 
   useEffect(() => {
@@ -93,7 +89,6 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
       style={style}
       data-box-control=""
       data-appearance={current ? appearance : 'outline'}
-      data-status={family === 'status' ? status : undefined}
       data-state={inactive ? 'disabled' : state}
       data-position={position}
       data-radius={radius}

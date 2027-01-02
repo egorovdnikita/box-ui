@@ -18,8 +18,6 @@ describe('Checkbox', () => {
     const html = render({
       label: 'Все',
       checked: 'mixed',
-      family: 'status',
-      status: 'positive',
       radius: 'full',
       position: 'middle',
       description: 'Три из пяти',
@@ -31,7 +29,7 @@ describe('Checkbox', () => {
       'data-icon="minus"',
       'data-radius="full"',
       'data-position="middle"',
-      'data-status="positive"',
+      'box-control--accent',
       'data-status="negative"',
       'aria-invalid="true"',
       'data-label-position="left"',
@@ -55,7 +53,13 @@ describe('Checkbox', () => {
     expect(html).toContain('aria-label="Выбрать строку"');
     expect(html).not.toMatch(/data-focus|Ошибка|box-checkbox__text/);
   });
-  it('сохраняет Static для пустого индикатора на акцентной поверхности', () => {
-    expect(render({ label: 'Письма', family: 'static' })).toContain('box-control--static');
+  it('у выбранного пункта нет типа или статуса, ошибка принадлежит сообщению', () => {
+    const selected = render({ label: 'Письма', defaultChecked: true });
+    expect(selected).toContain('box-control--accent');
+    expect(selected).not.toContain('data-status=');
+    const invalid = render({ label: 'Письма', error: 'Выберите пункт' });
+    expect(invalid).toContain('box-control--neutral');
+    expect(invalid.match(/data-status=/g)).toHaveLength(1);
+    expect(invalid).toMatch(/<span[^>]+data-status="negative"[^>]*>Выберите пункт/);
   });
 });
