@@ -10,6 +10,7 @@ import {
   type ControlState,
   type StatusTone,
 } from '@box-ui/react';
+import { buttonSize, buttonType, mode, variant } from './controls';
 
 /**
  * One button, switched the way the Figma component is: its set (Type — a separate
@@ -39,7 +40,6 @@ interface ButtonArgs {
 }
 
 const VARIANTS = 'Variants';
-const MODES = 'Modes';
 
 const meta: Meta<ButtonArgs> = {
   id: 'components-button',
@@ -106,32 +106,12 @@ const meta: Meta<ButtonArgs> = {
   },
   argTypes: {
     type: {
-      name: 'Type',
+      ...buttonType,
       description: 'В Figma — отдельный набор Button/Priority, Status, Static или Neutral, меняется через Swap.',
-      control: {
-        type: 'inline-radio',
-        labels: { accent: 'Priority', status: 'Status', static: 'Static', neutral: 'Neutral' },
-      },
-      options: ['accent', 'status', 'static', 'neutral'],
-      table: { category: VARIANTS },
     },
     size: {
-      name: 'Size',
+      ...buttonSize,
       description: 'Свойство варианта в Figma.',
-      control: {
-        type: 'inline-radio',
-        labels: {
-          xxs: 'XXS',
-          xs: 'XS',
-          s: 'S',
-          m: 'M',
-          l: 'L',
-          xl: 'XL',
-          xxl: 'XXL',
-        },
-      },
-      options: ['xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl'],
-      table: { category: VARIANTS },
     },
     iconLeft: {
       name: 'Icon Left',
@@ -154,11 +134,8 @@ const meta: Meta<ButtonArgs> = {
       table: { category: VARIANTS },
     },
     textJustify: {
-      name: 'Text Justify',
+      ...variant('Text Justify', { left: 'Left', center: 'Center', right: 'Right' }),
       description: 'Свойство варианта в Figma: выравнивание Label и Sublabel.',
-      control: { type: 'inline-radio', labels: { left: 'Left', center: 'Center', right: 'Right' } },
-      options: ['left', 'center', 'right'],
-      table: { category: VARIANTS },
     },
     textWrap: {
       name: 'Text Wrap',
@@ -199,51 +176,23 @@ const meta: Meta<ButtonArgs> = {
       table: { category: VARIANTS },
     },
     status: {
-      name: 'Status',
+      ...mode('status'),
       description: 'Мода коллекции ❖ Status, для Type = Status.',
-      control: {
-        type: 'inline-radio',
-        labels: { positive: 'Positive', warning: 'Warning', negative: 'Negative', information: 'Information' },
-      },
-      options: ['positive', 'warning', 'negative', 'information'],
       if: { arg: 'type', eq: 'status' },
-      table: { category: MODES },
     },
     appearance: {
-      name: 'Appearance',
+      ...mode('appearance'),
       description: 'Мода коллекции ❖ Appearance.',
-      control: { type: 'inline-radio', labels: { solid: 'Solid', soft: 'Soft', outline: 'Outline', ghost: 'Ghost' } },
-      options: ['solid', 'soft', 'outline', 'ghost'],
-      table: { category: MODES },
     },
     // Not a control: the click is shown in the Actions tab.
     onClick: { table: { disable: true } },
     state: {
-      name: 'State',
+      ...mode('state'),
       description: 'Мода коллекции ❖ State.',
-      control: {
-        type: 'inline-radio',
-        labels: { default: 'Default', hover: 'Hover', active: 'Active', disabled: 'Disabled' },
-      },
-      options: ['default', 'hover', 'active', 'disabled'],
-      table: { category: MODES },
     },
     position: {
-      name: 'Position',
+      ...mode('position'),
       description: 'Мода коллекции ❖ Position: место в группе кнопок — скругление углов у края группы и внутри.',
-      control: {
-        type: 'inline-radio',
-        labels: {
-          single: 'Single',
-          'row-first': 'Row First',
-          'row-last': 'Row Last',
-          'column-first': 'Column First',
-          'column-last': 'Column Last',
-          middle: 'Middle',
-        },
-      },
-      options: ['single', 'row-first', 'row-last', 'column-first', 'column-last', 'middle'],
-      table: { category: MODES },
     },
   },
 };

@@ -25,6 +25,11 @@
 - Чанки Storybook режет своя настройка `viteFinal`, а не штатный `features.experimentalChunkedPreviewRuntime`: с ним первая загрузка страницы компонента — 3,7 МБ JS вместо 2,3 МБ (замер 10.12.2026).
 - В разработке, в аудитах не поднимать: Overview, Button, Focus, Cover, Changelog, описание репозитория на GitHub, LICENSE.
 - В `@box-ui/react` только компоненты из Figma (Button, Icon Button); компонентов без макета не добавлять.
+- Общие моды бренда остаются в тулбаре Storybook. Для локального исключения достаточно существующей моды ★ Rounding на экземпляре или контейнере.
+
+## 2027-01-03 — Подписи и наследование в Controls
+
+В Checkbox значения Size, Label Position, Appearance, State и Position отображались как ключи кода. Rounding дублировал настройку страницы. Button, Icon Button и Checkbox теперь используют общие подписи переключателей, а Checkbox наследует скругление из тулбара. Проверка всех историй компонентов в `tests/storybook-controls.test.ts` воспроизводила обе ошибки на предыдущей версии. API React и токены сохранены.
 
 ## 2027-01-03 — Checkbox на общем фоне Canvas
 

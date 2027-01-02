@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { useArgs } from 'storybook/preview-api';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
-import { Checkbox, type CheckboxProps, type RadiusMode } from '@box-ui/react';
+import { Checkbox, type CheckboxProps } from '@box-ui/react';
+import { mode, size, variant } from './controls';
 
 type Args = Pick<
   CheckboxProps,
   'size' | 'labelPosition' | 'fullWidth' | 'focus' | 'appearance' | 'state' | 'position'
 > & {
   value: 'Off' | 'On' | 'Mixed';
-  radius: RadiusMode | 'auto';
   showLabel: boolean;
   label: string;
   description: boolean;
@@ -19,13 +19,6 @@ type Args = Pick<
   onChange: (checked: boolean) => void;
 };
 
-const radio = (name: string, options: string[], category = 'Variants') => ({
-  name,
-  options,
-  control: { type: 'inline-radio' as const },
-  table: { category },
-});
-const mode = (name: string, options: string[]) => radio(name, options, 'Modes');
 const field = (name: string, toggle = false) => ({
   name,
   control: toggle ? ('boolean' as const) : ('text' as const),
@@ -60,45 +53,32 @@ const meta: Meta<Args> = {
     error: false,
     errorText: 'Error',
     focus: false,
-    radius: 'auto',
     appearance: 'solid',
     state: 'default',
     position: 'single',
     onChange: fn(),
   },
   argTypes: {
-    size: radio('Size', ['s', 'm', 'l']),
-    value: radio('Value', ['Off', 'On', 'Mixed']),
+    size: size('s', 'm', 'l'),
+    value: variant('Value', { Off: 'Off', On: 'On', Mixed: 'Mixed' }),
     showLabel: field('Show Label', true),
     label: field('Label'),
-    labelPosition: radio('Label Position', ['left', 'right']),
+    labelPosition: variant('Label Position', { left: 'Left', right: 'Right' }),
     fullWidth: field('Full Width', true),
     description: field('Description', true),
     descriptionText: { ...field('Description Text'), if: { arg: 'description' } },
     error: field('Error', true),
     errorText: { ...field('Error Text'), if: { arg: 'error' } },
     focus: field('Focus', true),
-    radius: mode('Rounding', ['auto', 'low', 'medium', 'high', 'full']),
-    appearance: mode('Appearance', ['solid', 'soft', 'outline', 'ghost']),
-    state: mode('State', ['default', 'hover', 'active', 'disabled']),
-    position: mode('Position', ['single', 'row-first', 'row-last', 'column-first', 'column-last', 'middle']),
+    appearance: mode('appearance'),
+    state: mode('state'),
+    position: mode('position'),
     onChange: { table: { disable: true } },
   },
 };
 export default meta;
 
-function Example({
-  value,
-  showLabel,
-  label,
-  description,
-  descriptionText,
-  error,
-  errorText,
-  radius,
-  onChange,
-  ...args
-}: Args) {
+function Example({ value, showLabel, label, description, descriptionText, error, errorText, onChange, ...args }: Args) {
   // В автономном тесте Storybook нет панели Controls, поэтому отклик хранится и в примере.
   const [local, setLocal] = useState({ initial: value, selection: value });
   if (local.initial !== value) setLocal({ initial: value, selection: value });
@@ -108,7 +88,6 @@ function Example({
     <Checkbox
       {...args}
       {...(showLabel ? { label: name } : { 'aria-label': name })}
-      radius={radius === 'auto' ? undefined : radius}
       checked={selection === 'Mixed' ? 'mixed' : selection === 'On'}
       description={showLabel && description ? descriptionText : undefined}
       error={showLabel && error ? errorText : undefined}

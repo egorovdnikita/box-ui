@@ -9,7 +9,7 @@ import '@box-ui/react/styles.css';
 import { BoxUIProvider, Button, Checkbox } from '@box-ui/react';
 
 <BoxUIProvider theme="dark" accent="teal" radius="high" device="xs" iconStyle="bold">
-  <Checkbox label="Уведомления" description="О новых сообщениях" radius="full" />
+  <Checkbox label="Уведомления" description="О новых сообщениях" />
   <Button>Обновить</Button>
   <Button family="status" status="negative" appearance="soft">
     Удалить
@@ -53,6 +53,7 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 В Disabled выбор сохраняется, фокус и сообщение об ошибке скрыты.
 
 Радиус по умолчанию наследуется. В Figma задайте ★ Rounding на экземпляре
-или контейнере, для возврата выберите Auto. В React передайте `radius` на Checkbox
-или `data-radius` на группу. Low, Medium и High дают 4, 6 и 8 px. В Full все углы
+или контейнере, для возврата выберите Auto. В коде для такого исключения задайте
+`data-radius` на контейнере. Свойство `radius` у Checkbox задаёт тот же атрибут
+на корневом элементе экземпляра. Low, Medium и High дают 4, 6 и 8 px. В Full все углы
 получают 9999 px даже внутри группы. Остальные компоненты сохраняют свои шкалы.
