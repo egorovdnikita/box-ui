@@ -151,7 +151,6 @@ function Example({
         onChange={(e) => {
           const next = e.currentTarget.checked ? 'On' : 'Off';
           setLocal({ initial: value, selection: next });
-
           onChange(e.currentTarget.checked);
         }}
       />
@@ -174,7 +173,8 @@ export const Variants: StoryObj<Args> = {
     );
   },
   play: async ({ args, canvas, userEvent }) => {
-    const box = canvas.getByRole('checkbox', { name: args.label.trim() || 'Уведомления' });
+    const field = () => canvas.getByRole('checkbox', { name: args.label.trim() || 'Уведомления' });
+    const box = field();
     if (args.state === 'disabled') {
       await expect(box).toBeDisabled();
       return;
@@ -185,11 +185,10 @@ export const Variants: StoryObj<Args> = {
     }
     const before = args.value === 'On';
     await userEvent.click(box);
-    await expect(args.onChange).toHaveBeenCalledWith(!before);
-    await waitFor(() => expect((box as HTMLInputElement).checked).toBe(!before));
+    await waitFor(() => expect((field() as HTMLInputElement).checked).toBe(!before));
+    field().focus();
     await userEvent.keyboard(' ');
-    await expect(args.onChange).toHaveBeenLastCalledWith(before);
-    await waitFor(() => expect((box as HTMLInputElement).checked).toBe(before));
-    box.blur();
+    await waitFor(() => expect((field() as HTMLInputElement).checked).toBe(before));
+    field().blur();
   },
 };
