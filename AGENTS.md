@@ -52,7 +52,7 @@
 
 Граф алиасов: Primitives → System · Color → Brand · Contrast → Brand · Color → Theme → Appearance → State; Status ← System · Color, Theme ← Status; Responsive ← Primitives, Brand · Rounding / Typography; Position ← Responsive (`rounding/base/*`). System · Color по факту — фундамент _под_ Brand (именованные шкалы и ахроматика для Monochrome). Brand · Contrast ссылается только на Primitives и System · Color, Brand · Color — только на Brand · Contrast, остальной Brand — на Primitives.
 
-Страницы Figma: `⌘ Overview` · `◉ TOKENS` (Primitives, Brand, System) · `★ ICONS` (Master, System, Flags, Payments, Brands) · `❖ COMPONENTS` (Button, Icon Button) · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
+Страницы Figma: `⌘ Overview` · `◉ TOKENS` (Primitives, Brand, System) · `★ ICONS` (Master, System, Flags, Payments, Brands) · `❖ COMPONENTS` (Button, Icon Button, Checkbox) · `Cover`. Имена страниц разделов начинаются с пробелов — искать по `name.trim()` или id.
 
 Спецификации переменных — страницы `◉ TOKENS › Primitives`, `Brand`, `System`: карточка на коллекцию (фрейм верхнего уровня страницы), строка на группу. Они собраны из обычных фреймов без компонентов, все отступы, скругления, размеры и цвета привязаны к токенам. DocTable удалён полностью.
 
@@ -89,6 +89,10 @@
 - **Состав** — `packages/icons/src/figma-families.json`, сверять с Figma по FNV имён страницы.
 - **Графика** — `npm run icons:figma` (нужен `FIGMA_TOKEN` со scope `file_content:read` в окружении, не в чате) пишет в `packages/icons/figma/<family>/` через SVGO с префиксами id. Иконку тяжелее 50 КБ экспорт не берёт и пишет в `overBudget` манифеста; сборка берёт для неё открытую поставку того же знака. UI-иконки: состав и имена — `packages/icons/src/figma-ui-icons.json` со страницы `System`; геометрия — из Solar (`@iconify-json/solar`) по имени или по полю `solar`, а иконки без пары в Solar — из `packages/icons/figma/ui-icons/`. Новая или переименованная UI-иконка = правка `figma-ui-icons.json` (имя уникально, пара в Solar сверена по геометрии), `npm run build:icons`.
 - Переименование, удаление или перерисовка иконки в Figma = правка `figma-families.json`, перевыгрузка, `npm run build:icons`.
+
+## Тексты компонентов
+
+Для всех новых и изменяемых компонентов применяй [словарь текстовых ролей](docs/component-text.md). Имя текстового слоя, его значение по умолчанию в мастере Figma и исходный текст в Storybook должны совпадать. Выбирай роль по смыслу. Для действия или выбора используй `Label`, для краткого дополнения действия — `Sublabel`, для пояснения — `Description`, для ошибки — `Error`. Пара `Title` и `Subtitle` относится к заголовку самостоятельного блока. Проверяй также скрытые слои. Предметный текст допустим в экземплярах документации и продуктовых макетах.
 
 ## Storybook
 

@@ -51,13 +51,13 @@ const meta: Meta<Args> = {
     size: 'm',
     value: 'Off',
     showLabel: true,
-    label: 'Уведомления',
+    label: 'Label',
     labelPosition: 'right',
     fullWidth: false,
     description: false,
-    descriptionText: 'О новых сообщениях',
+    descriptionText: 'Description',
     error: false,
-    errorText: 'Подтвердите согласие',
+    errorText: 'Error',
     focus: false,
     radius: 'auto',
     appearance: 'solid',
@@ -102,7 +102,7 @@ function Example({
   const [local, setLocal] = useState({ initial: value, selection: value });
   if (local.initial !== value) setLocal({ initial: value, selection: value });
   const { selection } = local;
-  const name = label.trim() || 'Уведомления';
+  const name = label.trim() || 'Label';
   return (
     <div
       style={{
@@ -146,7 +146,7 @@ export const Variants: StoryObj<Args> = {
     );
   },
   play: async ({ args, canvas, canvasElement, userEvent }) => {
-    const box = canvas.getByRole('checkbox', { name: args.label.trim() || 'Уведомления' }) as HTMLInputElement;
+    const box = canvas.getByRole('checkbox', { name: args.label.trim() || 'Label' }) as HTMLInputElement;
     if (args.state === 'disabled') {
       await expect(box).toBeDisabled();
       return;

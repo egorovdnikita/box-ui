@@ -59,6 +59,7 @@ import { Icon } from '@box-ui/icons';
 
 - [Паспорт проекта и правила для агентов](AGENTS.md)
 - [Граф переменных и переключатели мод](docs/variable-graph.md)
+- [Тексты компонентов и названия слоёв](docs/component-text.md)
 - [Пакеты](docs/packages.md)
 - [Иконки](docs/icons.md)
 - [Storybook и его публикация](docs/storybook.md)
