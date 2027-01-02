@@ -19,7 +19,7 @@ type Args = Pick<AccordionProps, 'focus' | 'state' | 'label'> & {
 
 const meta: Meta<Args> = {
   id: 'components-accordion',
-  title: 'Components/Навигация/Accordion',
+  title: 'Components/Navigation/Accordion',
   tags: ['component'],
   parameters: componentParameters('Accordion'),
   args: {

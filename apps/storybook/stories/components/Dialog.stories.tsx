@@ -5,7 +5,7 @@ import { ModalExample, checkModal, modalArgs, modalTypes, type DialogArgs } from
 
 const meta: Meta<DialogArgs> = {
   id: 'components-dialog',
-  title: 'Components/Окна и подсказки/Dialog',
+  title: 'Components/Overlays/Dialog',
   tags: ['component'],
   parameters: componentParameters('Dialog'),
   args: { size: 'm', ...modalArgs(), showCancel: true, cancelLabel: 'Label' },

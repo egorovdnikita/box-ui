@@ -17,7 +17,7 @@ type Args = Pick<AlertProps, 'size' | 'focus'> &
   };
 const meta: Meta<Args> = {
   id: 'components-alert',
-  title: 'Components/Обратная связь/Alert',
+  title: 'Components/Feedback/Alert',
   tags: ['component'],
   parameters: componentParameters('Alert'),
   args: {

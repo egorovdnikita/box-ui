@@ -3,7 +3,7 @@ import { expect, fn } from 'storybook/test';
 import { NumberInput } from '@box-ui/react';
 import { componentParameters } from './design';
 import { field } from './controls';
-import { fieldArgs, fieldTypes, frame, Form, type FieldArgs } from './fieldStory';
+import { fieldArgs, fieldTypes, frame, type FieldArgs } from './fieldStory';
 import { checkKeyboardFocus } from './checkKeyboardFocus';
 
 type Args = FieldArgs & {
@@ -17,7 +17,7 @@ type Args = FieldArgs & {
 const numeric = (name: string) => ({ ...field(name), control: { type: 'number' as const } });
 const meta: Meta<Args> = {
   id: 'components-number-input',
-  title: 'Components/Ввод данных/Number Input',
+  title: 'Components/Inputs/Number Input',
   tags: ['component'],
   parameters: componentParameters('Number Input'),
   args: { ...fieldArgs, content: 'Filled', value: 1, min: 0, max: 100, step: 1, readOnly: false, onChange: fn() },
@@ -35,7 +35,7 @@ export default meta;
 export const Variants: StoryObj<Args> = {
   name: 'Number Input',
   render: (args) => (
-    <Form>
+    <form onSubmit={(event) => event.preventDefault()}>
       <NumberInput
         {...frame(args)}
         key={[args.content, args.value].join('-')}
@@ -47,7 +47,7 @@ export const Variants: StoryObj<Args> = {
         defaultValue={args.content === 'Filled' ? args.value : ''}
         onChange={(event) => args.onChange(event.currentTarget.value)}
       />
-    </Form>
+    </form>
   ),
   play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByRole('spinbutton') as HTMLInputElement;
@@ -59,6 +59,7 @@ export const Variants: StoryObj<Args> = {
     const right = up.getBoundingClientRect();
     await expect(left).toMatchObject({ height: bounds.height, width: bounds.height, top: bounds.top });
     await expect(right).toMatchObject({ height: bounds.height, width: bounds.height, top: bounds.top });
+    await expect(bounds.width).toBe(88);
     await expect(bounds.left - left.right).toBe(2);
     await expect(right.left - bounds.right).toBe(2);
     await expect(getComputedStyle(input).textAlign).toBe('center');
@@ -85,6 +86,13 @@ export const Variants: StoryObj<Args> = {
       await userEvent.click(button);
       await expect(input.value).toBe(reference.value);
     }
+    await userEvent.clear(input);
+    await expect(input.value).toBe('');
+    await expect(field.getBoundingClientRect().width).toBe(88);
+    await userEvent.type(input, '12345678');
+    await expect(input).toHaveValue(12345678);
+    await expect(input.scrollWidth).toBeLessThanOrEqual(input.clientWidth);
+    await expect(field.getBoundingClientRect().width).toBe(88);
     await userEvent.clear(input);
     await userEvent.type(input, String(args.min));
     await expect(down).toBeDisabled();

@@ -7,7 +7,7 @@ import { componentParameters } from './design';
 type Args = Pick<CounterProps, 'size' | 'status'> & { content: 'number' | 'dot'; value: number; label: string };
 const meta: Meta<Args> = {
   id: 'components-counter',
-  title: 'Components/Отображение данных/Counter',
+  title: 'Components/Data Display/Counter',
   tags: ['component'],
   parameters: componentParameters('Counter'),
   args: { size: 'm', content: 'number', value: 8, status: 'negative', label: 'Новое' },

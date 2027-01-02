@@ -93,6 +93,21 @@ describe('Поля выбора и ввода', () => {
       expect(up?.includes('disabled=""')).toBe(value === 0.3);
     }
   });
+  it('Number Input принимает явную ширину всей группы, сохраняя подпись и описание ошибки', () => {
+    const html = render(
+      createElement(NumberInput, {
+        label: 'Кол-во',
+        style: { width: 280 },
+        defaultValue: '',
+        error: 'Укажите количество',
+      }),
+    );
+    expect(html).toMatch(/<div role="group"[^>]*style="width:280px"/);
+    expect(html).toContain('>Кол-во</span>');
+    expect(html).toMatch(/<input[^>]*value=""/);
+    expect(html).toContain('>Укажите количество</span>');
+    expect(html).toMatch(/aria-describedby="\S+-error"/);
+  });
   it('Number Input в режиме чтения можно выделить, обе кнопки недоступны', () => {
     const html = render(createElement(NumberInput, { label: 'Количество', value: 2, readOnly: true }));
     expect(html).toContain('readOnly=""');

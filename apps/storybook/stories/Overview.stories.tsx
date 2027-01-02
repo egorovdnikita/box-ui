@@ -1,12 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { C, CodeBlock, iconCount, InfoCard, layerCount, ModeTable, NextSteps, Stats, Step } from './_docs';
+import { expect } from 'storybook/test';
+import { C, CodeBlock, InfoCard, ModeTable, Stats, Step } from './_docs';
+import { OverviewCatalog } from './OverviewCatalog';
+import nodes from './overview-nodes.json';
+import { previews } from './components/ComponentPreviews';
+import componentGroups from './components/groups.json';
 import { Page, Section } from './_ui';
-
-/*
- * The one page that is about Storybook rather than about a Figma page: what Box
- * UI is, what is in here, and how to start. Laid out in cards so it reads at a
- * glance; everything else lives on the page it is about.
- */
 
 // `id` and the export name keep the old address, introduction--docs.
 const meta: Meta = { id: 'introduction', title: 'Обзор' };
@@ -16,50 +15,13 @@ export const Docs: StoryObj = {
   name: 'Обзор',
   render: () => (
     <Page
-      title="Дизайн-система из файла Figma «Foundation – Core»"
-      lead="Общая основа для интерфейсов: цвета, шрифты, отступы, скругления и иконки, подобранные друг к другу. Дизайнеры берут их в Figma, разработчики получают то же самое в коде — ничего не нужно переносить вручную. Светлая и тёмная тема, акцентный цвет, степень скругления, шрифт и стиль иконок меняются одной настройкой, и весь интерфейс перестраивается под неё."
+      title="Box UI"
+      lead="Токены, иконки и компоненты Foundation – Core. В Storybook можно настроить свойства и проверить состояния, в Figma — открыть исходный макет. Настройки верхней панели применяются ко всем превью."
     >
-      <Stats />
-
+      <Stats componentCount={Object.keys(previews).length} />
+      <OverviewCatalog />
       <Section
-        title="Что здесь"
-        description="Страницы повторяют страницы документации в Figma: те же группы, значения в каждой моде, Code syntax и описания."
-      >
-        <NextSteps
-          items={[
-            {
-              story: 'tokens-primitives--color',
-              icon: 'palette-round',
-              title: 'Токены ・ Primitives',
-              text: 'Сырые значения: палитра и шкалы. Напрямую в компонентах не применяются.',
-              meta: layerCount('prim-'),
-            },
-            {
-              story: 'tokens-brand--color',
-              icon: 'magic-stick-3',
-              title: 'Токены ・ Brand',
-              text: 'Характер бренда: акцентный цвет, скругление, гарнитура, стиль иконок.',
-              meta: layerCount('brand-'),
-            },
-            {
-              story: 'tokens-system--themes',
-              icon: 'layers',
-              title: 'Токены ・ System',
-              text: 'Семантика для компонентов: темы, адаптив, статусы, состояния контролов.',
-              meta: layerCount('sys-'),
-            },
-            {
-              story: 'icons-system--system',
-              icon: 'widget-2',
-              title: 'Иконки',
-              text: 'Полная библиотека иконок системы: интерфейсные, брендовые, платёжные и флаги в едином стиле.',
-              meta: iconCount(),
-            },
-          ]}
-        />
-      </Section>
-
-      <Section
+        id="overview-начало-работы"
         title="Начало работы"
         description={
           <>
@@ -136,4 +98,31 @@ npm install`}
       </Section>
     </Page>
   ),
+
+  play: async ({ canvasElement }) => {
+    const tiles = Array.from(canvasElement.querySelectorAll<HTMLElement>('.sb-catalog__tile'));
+    await expect(tiles.map((t) => t.dataset.story)).toEqual(Object.keys(nodes));
+    await expect(new Set(Object.values(nodes)).size).toBe(tiles.length);
+    await expect(Object.keys(previews).sort()).toEqual(Object.values(componentGroups).flat().sort());
+    const jumps = Array.from(canvasElement.querySelectorAll<HTMLAnchorElement>('.sb-catalog-nav a'));
+    await expect(
+      jumps.every(
+        (link) =>
+          link.target === '_self' && canvasElement.ownerDocument.getElementById(decodeURIComponent(link.hash.slice(1))),
+      ),
+    ).toBe(true);
+    const broken = tiles.filter((tile) => {
+      const id = tile.dataset.story as keyof typeof nodes;
+      const preview = tile.querySelector<HTMLElement>('.sb-catalog__preview[inert]')!;
+      const [story, figma] = tile.querySelectorAll<HTMLAnchorElement>('.sb-catalog__links > a');
+      return (
+        !preview?.firstElementChild?.childElementCount ||
+        getComputedStyle(story).color === getComputedStyle(figma).color ||
+        preview.scrollWidth > preview.clientWidth + 1 ||
+        new URL(story.href).searchParams.get('path') !== '/story/' + id ||
+        new URL(figma.href).searchParams.get('node-id') !== nodes[id].replace(':', '-')
+      );
+    });
+    await expect(broken.map((tile) => tile.dataset.story)).toEqual([]);
+  },
 };

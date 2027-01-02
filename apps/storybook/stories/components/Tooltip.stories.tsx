@@ -10,7 +10,7 @@ type Args = Pick<TooltipProps, 'placement' | 'description'> & { focus: boolean; 
 
 const meta: Meta<Args> = {
   id: 'components-tooltip',
-  title: 'Components/Окна и подсказки/Tooltip',
+  title: 'Components/Overlays/Tooltip',
   tags: ['component'],
   parameters: componentParameters('Tooltip'),
   args: { placement: 'top', description: 'Description', focus: false, onAction: fn() },

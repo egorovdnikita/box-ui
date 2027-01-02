@@ -7,7 +7,7 @@ import { componentParameters } from './design';
 type Args = Pick<ProgressProps, 'size' | 'value' | 'showLabel' | 'showValue' | 'label'>;
 const meta: Meta<Args> = {
   id: 'components-progress',
-  title: 'Components/Обратная связь/Progress',
+  title: 'Components/Feedback/Progress',
   tags: ['component'],
   parameters: componentParameters('Progress'),
   args: { size: 'm', value: 60, showLabel: false, label: 'Label', showValue: false },

@@ -14,7 +14,7 @@ import {
 
 const meta: Meta<SelectionArgs> = {
   id: 'components-tabs',
-  title: 'Components/Навигация/Tabs',
+  title: 'Components/Navigation/Tabs',
   tags: ['component'],
   parameters: componentParameters('Tabs'),
   args: { ...composition, selected: 1, item: 1, ...itemDetails, onAction: fn() },

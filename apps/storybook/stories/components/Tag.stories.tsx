@@ -14,7 +14,7 @@ type Args = Pick<TagProps, 'size' | 'label' | 'appearance' | 'position' | 'focus
 };
 const meta: Meta<Args> = {
   id: 'components-tag',
-  title: 'Components/Отображение данных/Tag',
+  title: 'Components/Data Display/Tag',
   tags: ['component'],
   parameters: componentParameters('Tag'),
   args: {

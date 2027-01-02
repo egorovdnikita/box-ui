@@ -11,7 +11,7 @@ type Args = Pick<PaginationProps, 'size' | 'focus' | 'state' | 'pageCount'> & {
 const numberControl = { type: 'number' as const, min: 1, step: 1 };
 const meta: Meta<Args> = {
   id: 'components-pagination',
-  title: 'Components/Навигация/Pagination',
+  title: 'Components/Navigation/Pagination',
   tags: ['component'],
   parameters: componentParameters('Pagination'),
   args: { size: 'm', pageCount: 10, page: 5, focus: false, state: 'default', onAction: fn() },

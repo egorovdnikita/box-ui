@@ -16,7 +16,7 @@ type Args = Pick<MenuItemProps, 'size' | 'focus' | 'state'> &
 
 const meta: Meta<Args> = {
   id: 'components-menu-item',
-  title: 'Components/Навигация/Menu Item',
+  title: 'Components/Navigation/Menu Item',
   tags: ['component'],
   parameters: componentParameters('Menu Item'),
   args: {

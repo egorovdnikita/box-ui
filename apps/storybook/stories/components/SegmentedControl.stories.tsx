@@ -14,7 +14,7 @@ type Args = ControlArgs & {
 };
 const meta: Meta<Args> = {
   id: 'components-segmented-control',
-  title: 'Components/Управление/Segmented Control',
+  title: 'Components/Controls/Segmented Control',
   tags: ['component'],
   parameters: componentParameters('Segmented Control'),
   args: {
@@ -58,9 +58,12 @@ export const Variants: StoryObj<Args> = {
   play: async ({ canvas, userEvent }) => {
     const inputs = canvas.getAllByRole('radio') as HTMLInputElement[];
     const current = inputs.find((input) => input.checked)!;
+    const weights = () => inputs.map((input) => getComputedStyle(input.nextElementSibling!).fontWeight);
+    await expect(weights()).toEqual(['500', '500', '500']);
     if (!(await tabTo(current, userEvent))) return;
     await userEvent.keyboard('{ArrowRight}');
     await expect(inputs[(inputs.indexOf(current) + 1) % 3]).toBeChecked();
+    await expect(weights()).toEqual(['500', '500', '500']);
     await userEvent.keyboard('{ArrowLeft}');
     await expect(current).toBeChecked();
     current.blur();

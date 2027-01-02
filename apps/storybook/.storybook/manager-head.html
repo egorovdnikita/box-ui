@@ -1,6 +1,12 @@
 <!-- The sidebar and toolbar speak Russian too; screen readers need to know. -->
 <script>
   document.documentElement.lang = 'ru';
+  // Сохраняем закладки прежнего каталога и выбранные моды.
+  if (new URLSearchParams(location.search).get('path') === '/story/components-catalog--overview') {
+    const target = new URL(location.href);
+    target.searchParams.set('path', '/story/introduction--docs');
+    history.replaceState(history.state, '', target);
+  }
 </script>
 <!--
   The sidebar and panels scroll with the same thin, trackless thumb as the

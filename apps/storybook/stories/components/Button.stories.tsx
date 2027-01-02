@@ -44,7 +44,7 @@ const VARIANTS = 'Variants';
 
 const meta: Meta<ButtonArgs> = {
   id: 'components-button',
-  title: 'Components/Управление/Button',
+  title: 'Components/Controls/Button',
   // Opens the addon panel (manager.tsx); token and icon pages keep it closed.
   tags: ['component'],
   parameters: {

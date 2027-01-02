@@ -5,7 +5,7 @@ import { ModalExample, checkModal, modalArgs, modalTypes, type DrawerArgs } from
 
 const meta: Meta<DrawerArgs> = {
   id: 'components-drawer',
-  title: 'Components/Окна и подсказки/Drawer',
+  title: 'Components/Overlays/Drawer',
   tags: ['component'],
   parameters: componentParameters('Drawer'),
   args: { side: 'right', ...modalArgs(), showBody: true },

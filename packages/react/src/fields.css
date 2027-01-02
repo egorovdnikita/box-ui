@@ -71,8 +71,9 @@
 }
 /* Внешние углы следуют Position всей группы. Подсказка занимает ширину всех трёх частей. */
 .box-number {
+  --box-number-button: var(--size-2xl);
   display: inline-grid;
-  width: 100%;
+  width: calc(var(--size-88) + 2 * (var(--box-number-button) + var(--spacing-min)));
   min-width: 0;
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: var(--spacing-3xs) var(--spacing-min);
@@ -80,8 +81,15 @@
     var(--position-rounding-l-bottom-right) var(--position-rounding-l-bottom-left);
 }
 .box-number[data-size='l'] {
+  --box-number-button: var(--size-3xl);
   border-radius: var(--position-rounding-xl-top-left) var(--position-rounding-xl-top-right)
     var(--position-rounding-xl-bottom-right) var(--position-rounding-xl-bottom-left);
+}
+.box-number[data-size='s'] {
+  --box-number-button: var(--size-xl);
+}
+.box-number .box-input__field {
+  padding-inline: var(--spacing-4xs);
 }
 .box-number > .box-button:first-child {
   border-top-left-radius: inherit;
@@ -250,7 +258,6 @@
 }
 .box-segments__item:has(:checked) {
   background: var(--control-neutral-fill);
-  font-weight: var(--type-font-weight-semibold);
 }
 .box-segments__item[data-tone='accent']:has(:checked) {
   background: var(--control-accent-fill);

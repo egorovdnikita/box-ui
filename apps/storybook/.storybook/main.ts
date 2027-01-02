@@ -14,7 +14,7 @@ const config: StorybookConfig = {
         'Icons',
         ['System', 'Flags', 'Payments', 'Brands'],
         'Components',
-        ['Каталог', ...Object.entries(componentGroups).flatMap(([title, items]) => [title, [...items]])],
+        Object.entries(componentGroups).flatMap(([title, items]) => [title, [...items]]),
       ],
     },
   ],

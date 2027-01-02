@@ -9,7 +9,7 @@ type Args = ControlArgs & { value: number; min: number; max: number; step: numbe
 const numeric = (name: string) => ({ ...field(name), control: { type: 'number' as const } });
 const meta: Meta<Args> = {
   id: 'components-slider',
-  title: 'Components/Управление/Slider',
+  title: 'Components/Controls/Slider',
   tags: ['component'],
   parameters: componentParameters('Slider'),
   args: { ...controlArgs, value: 50, min: 0, max: 100, step: 1, onChange: fn() },

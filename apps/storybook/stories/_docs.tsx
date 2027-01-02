@@ -1,45 +1,15 @@
 import type { ReactNode } from 'react';
-import { addons } from 'storybook/preview-api';
-import { SELECT_STORY } from 'storybook/internal/core-events';
 import { attributes, defaults } from '@box-ui/tokens';
 import { COLLECTION_ORDER, collections } from './_doctable';
 import { catalog, families } from '@box-ui/icons';
-import { ChromeIcon, counted, plural, useCopy } from './_ui';
+import { ChromeIcon, plural, useCopy } from './_ui';
 
 /*
  * Blocks for the Overview page and the token pages. Lists here are read from
  * the token model, so the overview cannot drift from what the packages ship.
  */
 
-const go = (storyId: string) => addons.getChannel().emit(SELECT_STORY, { storyId });
-
 const switchable = COLLECTION_ORDER.filter((id) => collections[id].modes.length > 1);
-
-/** A card that opens another page: icon, title, one line of text, a count. */
-export type LinkCard = { story: string; title: string; text: string; icon: string; meta?: string };
-
-/** Where to go next — a grid of cards, one per section of the sidebar. */
-export function NextSteps({ items }: { items: LinkCard[] }) {
-  return (
-    <div className="sb-cards">
-      {items.map((item) => (
-        <button key={item.story} type="button" className="sb-card sb-card--link" onClick={() => go(item.story)}>
-          <span className="sb-card__top">
-            <span className="sb-card__icon">
-              <ChromeIcon name={item.icon} size={18} />
-            </span>
-            <span className="sb-card__arrow" aria-hidden="true">
-              <ChromeIcon name="arrow-right" size={16} />
-            </span>
-          </span>
-          <span className="sb-card__title">{item.title}</span>
-          <span className="sb-caption">{item.text}</span>
-          {item.meta && <span className="sb-card__meta">{item.meta}</span>}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 /** A card of prose: icon, title, text. With `href` the whole card is a link to that file. */
 export function InfoCard({
@@ -93,7 +63,7 @@ export function Step({ n, title, text, children }: { n: number; title: string; t
 }
 
 /** Headline numbers of the packages, counted from the token model and the icon catalog. */
-export function Stats() {
+export function Stats({ componentCount }: { componentCount: number }) {
   const all = COLLECTION_ORDER.map((id) => collections[id]);
   const variables = all.reduce((sum, c) => sum + c.variables.length, 0);
   const familyIcons = Object.values(families.families).reduce((sum, f) => sum + f.items.length, 0);
@@ -105,6 +75,7 @@ export function Stats() {
       value: catalog.icons.length + familyIcons,
       label: plural(catalog.icons.length + familyIcons, ['иконка', 'иконки', 'иконок']),
     },
+    { value: componentCount, label: plural(componentCount, ['компонент', 'компонента', 'компонентов']) },
   ];
   return (
     <div className="sb-stats">
@@ -116,19 +87,6 @@ export function Stats() {
       ))}
     </div>
   );
-}
-
-/** Collections and variables in one layer (`prim-`, `brand-`, `sys-`), for a card's count. */
-export function layerCount(prefix: string) {
-  const ids = COLLECTION_ORDER.filter((id) => id.startsWith(prefix));
-  const vars = ids.reduce((sum, id) => sum + collections[id].variables.length, 0);
-  return `${counted(ids.length, ['коллекция', 'коллекции', 'коллекций'])} · ${counted(vars, ['переменная', 'переменные', 'переменных'])}`;
-}
-
-/** Icons in the UI set and in every family, for a card's count. */
-export function iconCount() {
-  const familyIcons = Object.values(families.families).reduce((sum, f) => sum + f.items.length, 0);
-  return `${catalog.icons.length.toLocaleString('ru-RU')} интерфейсных · ${familyIcons.toLocaleString('ru-RU')} в семействах`;
 }
 
 /** Every switchable collection with its attribute, modes and default — from the model. */

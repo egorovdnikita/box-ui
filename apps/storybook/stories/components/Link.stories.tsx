@@ -9,7 +9,7 @@ type Args = Pick<LinkProps, 'size' | 'focus' | 'state'> & { label: string; iconR
 
 const meta: Meta<Args> = {
   id: 'components-link',
-  title: 'Components/Навигация/Link',
+  title: 'Components/Navigation/Link',
   tags: ['component'],
   parameters: componentParameters('Link'),
   args: { size: 'm', label: 'Label', iconRight: false, focus: false, state: 'default', onAction: fn() },

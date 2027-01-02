@@ -1,6 +1,6 @@
 # @box-ui/react
 
-[Каталог Box UI](https://egorovdnikita.github.io/box-ui/?path=/story/components-catalog--overview) объединяет 35 компонентов из Figma. В пакете 34 семейства React-компонентов. Общая рамка Focus реализована в CSS и доступна в каталоге отдельно. Цвета, размеры, скругления и типографика следуют за токенами Box UI.
+[Обзор Box UI](https://egorovdnikita.github.io/box-ui/?path=/story/introduction--docs) объединяет 35 компонентов из Figma. В пакете 34 семейства React-компонентов. Общая рамка Focus реализована в CSS и доступна в каталоге отдельно. Цвета, размеры, скругления и типографика следуют за токенами Box UI.
 
 ```tsx
 import '@box-ui/react/styles.css';

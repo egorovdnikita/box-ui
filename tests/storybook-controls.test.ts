@@ -18,16 +18,10 @@ interface ComponentStory {
   >;
 }
 
-const stories = import.meta.glob<ComponentStory>(
-  [
-    '../apps/storybook/stories/components/**/*.stories.tsx',
-    '!../apps/storybook/stories/components/Catalog.stories.tsx',
-  ],
-  {
-    eager: true,
-    import: 'default',
-  },
-);
+const stories = import.meta.glob<ComponentStory>('../apps/storybook/stories/components/**/*.stories.tsx', {
+  eager: true,
+  import: 'default',
+});
 
 it('у каждого компонента своя история и собственный узел Design', () => {
   const links = new Set<string>();

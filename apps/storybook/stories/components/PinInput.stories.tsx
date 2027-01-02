@@ -10,7 +10,7 @@ const { position: _position, ...types } = fieldTypes;
 const { position: _defaultPosition, ...defaults } = fieldArgs;
 const meta: Meta<Args> = {
   id: 'components-pin-input',
-  title: 'Components/Ввод данных/Pin Input',
+  title: 'Components/Inputs/Pin Input',
   tags: ['component'],
   parameters: componentParameters('Pin Input'),
   args: { ...defaults, length: 4, masked: false, readOnly: false, onChange: fn() },

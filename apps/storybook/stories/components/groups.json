@@ -1,8 +1,8 @@
 {
-  "Управление": ["Button", "Checkbox", "Focus", "Icon Button", "Radio Button", "Segmented Control", "Slider", "Switch"],
-  "Ввод данных": ["File Upload", "Input", "Number Input", "Pin Input", "Select", "Textarea"],
-  "Навигация": ["Accordion", "Breadcrumbs", "Link", "Menu", "Menu Item", "Pagination", "Tabs"],
-  "Отображение данных": ["Avatar", "Badge", "Counter", "Divider", "Tag"],
-  "Обратная связь": ["Alert", "Progress", "Skeleton", "Spinner", "Toast"],
-  "Окна и подсказки": ["Dialog", "Drawer", "Popover", "Tooltip"]
+  "Controls": ["Button", "Checkbox", "Focus", "Icon Button", "Radio Button", "Segmented Control", "Slider", "Switch"],
+  "Inputs": ["File Upload", "Input", "Number Input", "Pin Input", "Select", "Textarea"],
+  "Navigation": ["Accordion", "Breadcrumbs", "Link", "Menu", "Menu Item", "Pagination", "Tabs"],
+  "Data Display": ["Avatar", "Badge", "Counter", "Divider", "Tag"],
+  "Feedback": ["Alert", "Progress", "Skeleton", "Spinner", "Toast"],
+  "Overlays": ["Dialog", "Drawer", "Popover", "Tooltip"]
 }

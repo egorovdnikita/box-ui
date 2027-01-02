@@ -16,7 +16,7 @@ type Args = Pick<AvatarProps, 'size' | 'alt' | 'initials' | 'counterStatus' | 'b
 };
 const meta: Meta<Args> = {
   id: 'components-avatar',
-  title: 'Components/Отображение данных/Avatar',
+  title: 'Components/Data Display/Avatar',
   tags: ['component'],
   parameters: componentParameters('Avatar'),
   args: {

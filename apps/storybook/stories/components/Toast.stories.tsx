@@ -18,7 +18,7 @@ type Args = FeedbackArgs & {
 };
 const meta: Meta<Args> = {
   id: 'components-toast',
-  title: 'Components/Обратная связь/Toast',
+  title: 'Components/Feedback/Toast',
   tags: ['component'],
   parameters: componentParameters('Toast'),
   args: {

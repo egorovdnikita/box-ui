@@ -7,7 +7,7 @@ import { field, variant } from './controls';
 type Args = Pick<PopoverProps, 'size' | 'placement' | 'title' | 'description' | 'triggerLabel' | 'onOpenChange'>;
 const meta: Meta<Args> = {
   id: 'components-popover',
-  title: 'Components/Окна и подсказки/Popover',
+  title: 'Components/Overlays/Popover',
   tags: ['component'],
   parameters: componentParameters('Popover'),
   args: {
