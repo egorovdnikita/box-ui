@@ -43,7 +43,8 @@
 
 /* Focus в Figma. На кнопке обводим сам элемент, у полей — индикатор рядом с input.
  * Принудительный показ нужен для документации и не переносит фокус клавиатуры. */
-.box-input__field:has(> input:focus-visible),
+.box-input__field:has(input:focus-visible),
+.box-input__action:focus-visible,
 .box-input__field[data-focus],
 .box-button:focus-visible,
 .box-button:enabled[data-focus-visible]:not([data-focus-visible='false']),
@@ -537,8 +538,11 @@
   }
 }
 
-/* Input. Высота, отступы и углы совпадают с Button без иконок. */
+/* Input. Обе строки располагаются внутри поля, его высота при вводе не меняется. */
 .box-input {
+  --box-input-error-border: var(--control-status-border);
+  --box-input-caption: var(--type-caption-l-line-height);
+  --box-input-line: var(--type-body-m-line-height);
   display: inline-flex;
   flex-direction: column;
   min-width: 0;
@@ -546,27 +550,32 @@
   gap: var(--spacing-3xs);
   font-family: var(--font-family-body);
   font-size: var(--type-body-m-font-size);
-  line-height: var(--type-body-m-line-height);
+  line-height: var(--box-input-line);
   letter-spacing: var(--type-body-m-letter-spacing);
   font-weight: var(--type-font-weight-medium);
   color: var(--control-neutral-content);
   overflow-wrap: anywhere;
-  cursor: text;
 }
 .box-input--l {
-  --box-input-height: var(--size-2xl);
+  --box-input-height: var(--size-3xl);
 }
 .box-input--m {
-  --box-input-height: var(--size-xl);
+  --box-input-height: var(--size-2xl);
 }
 .box-input--s {
-  --box-input-height: var(--size-l);
+  --box-input-height: var(--size-xl);
 }
 
-.box-input__field {
+.box-input__field,
+.box-input__body {
   display: flex;
   align-items: center;
   gap: var(--spacing-3xs);
+  min-width: 0;
+  cursor: text;
+}
+.box-input__field {
+  position: relative;
   box-sizing: border-box;
   height: var(--box-input-height);
   padding-inline: var(--spacing-xs);
@@ -574,16 +583,54 @@
   background: var(--control-neutral-fill);
   border-radius: var(--position-rounding-l-top-left) var(--position-rounding-l-top-right)
     var(--position-rounding-l-bottom-right) var(--position-rounding-l-bottom-left);
-  border: 1px solid var(--control-neutral-border);
+  box-shadow: inset 0 0 0 1px var(--control-neutral-border);
 }
 .box-input__field[data-invalid] {
-  border-color: var(--control-status-border);
+  box-shadow: inset 0 0 0 1px var(--box-input-error-border);
 }
-.box-input__field > input {
-  box-sizing: border-box;
+.box-input__body {
+  flex: 1;
+  height: 100%;
+}
+/* Клик по отступам также передаётся полю. Кнопки и сам input лежат выше. */
+.box-input__body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.box-input__stack {
+  position: relative;
   flex: 1;
   min-width: 0;
-  height: 100%;
+  display: flex;
+  align-items: center;
+  height: calc(var(--box-input-caption) + var(--box-input-line));
+}
+.box-input__label,
+.box-input__affix {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  opacity: 0.72;
+}
+.box-input__affix {
+  max-width: 25%;
+}
+.box-input__label {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  pointer-events: none;
+  font-size: var(--type-caption-l-font-size);
+  line-height: var(--box-input-caption);
+  letter-spacing: var(--type-caption-l-letter-spacing);
+}
+.box-input__stack > input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--box-input-line);
   padding: 0;
   margin: 0;
   border: 0;
@@ -593,15 +640,41 @@
   color: inherit;
   text-overflow: ellipsis;
 }
-.box-input__field > input:focus {
+.box-input__label + input {
+  align-self: flex-end;
+}
+.box-input__stack > input:focus {
   outline: none;
   text-overflow: clip;
 }
-/* У пары Placeholder и Description в Figma один цвет текста с непрозрачностью 64%. */
-.box-input__field > input::placeholder,
-.box-input__description {
-  color: var(--control-neutral-content);
-  opacity: 0.64;
+.box-input__stack > input::placeholder {
+  color: inherit;
+  opacity: 0.72;
+}
+/* Нативный :placeholder-shown учитывает и value, и defaultValue, и reset формы. */
+.box-input__field:not([data-focus]) .box-input__stack:has(input:placeholder-shown:not(:focus)) .box-input__label {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+.box-input__field:not([data-focus]) .box-input__label + input:placeholder-shown:not(:focus)::placeholder {
+  visibility: hidden;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .box-input__label {
+    transition:
+      top 160ms ease-out,
+      transform 160ms ease-out,
+      font-size 160ms ease-out,
+      line-height 160ms ease-out,
+      letter-spacing 160ms ease-out;
+  }
+  .box-input__stack > input:focus::placeholder {
+    transition: opacity 100ms 80ms ease-out;
+  }
 }
 .box-input__icon {
   display: flex;
@@ -615,21 +688,63 @@
   width: 100% !important;
   height: 100% !important;
 }
-.box-input__description,
-.box-input__error {
+.box-input__action {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: inherit;
+  padding: 0;
+  width: var(--size-3xs);
+  height: var(--size-3xs);
+  background: none;
+  border: 0;
+  border-radius: var(--rounding-full);
+  cursor: pointer;
+}
+.box-input__action::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--spacing-4xs));
+}
+.box-input__action > svg {
+  opacity: 0.72;
+}
+.box-input__action:hover > svg {
+  opacity: 1;
+}
+.box-input__field:has(input:placeholder-shown) .box-input__clear,
+.box-input__field:has(.box-input__clear) input::-webkit-search-cancel-button {
+  display: none;
+}
+.box-input__details,
+.box-input__messages {
+  display: flex;
+  gap: var(--spacing-3xs);
+  min-width: 0;
   font-size: var(--type-caption-l-font-size);
-  line-height: var(--type-caption-l-line-height);
+  line-height: var(--box-input-caption);
   letter-spacing: var(--type-caption-l-letter-spacing);
+}
+.box-input__messages {
+  flex: 1;
+  flex-direction: column;
+}
+.box-input__counter {
+  white-space: nowrap;
+}
+.box-input__counter,
+.box-input__description {
+  opacity: 0.72;
 }
 .box-input__error {
   color: var(--control-status-content);
 }
-.box-input[aria-disabled='true'],
-.box-input__field > input:disabled {
+.box-input[aria-disabled='true'] :is(.box-input__field, .box-input__body, input, button) {
   cursor: not-allowed;
 }
 @media (forced-colors: active) {
   .box-input__field {
-    border-color: ButtonText;
+    border: 1px solid ButtonText;
   }
 }

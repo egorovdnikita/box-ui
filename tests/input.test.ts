@@ -16,9 +16,10 @@ describe('Input', () => {
       required: true,
     });
     const id = html.match(/aria-labelledby="([^"]+)"/)?.[1];
-    expect(html).toContain('id="' + id + '">Почта</span>');
+    expect(html).toContain('id="' + id + '">Почта<span aria-hidden="true"> *</span>');
+    expect(html.indexOf('box-input__field')).toBeLessThan(html.indexOf('box-input__label'));
     expect(html).toContain('box-input--m');
-    expect(html).toContain('data-appearance="outline"');
+    expect(html).toMatch(/class="box-input__field"[^>]+data-appearance="solid"/);
     for (const attr of [
       'name="email"',
       'type="email"',
@@ -90,5 +91,52 @@ describe('Input', () => {
     expect(html).toContain('readOnly=""');
     expect(html).toContain('data-focus="true"');
     expect(html).not.toContain('disabled');
+  });
+
+  it.each(['solid', 'soft', 'outline', 'ghost'] as const)(
+    'оформление %s меняет поле независимо от ошибки',
+    (appearance) => {
+      const html = render({ label: 'Имя', appearance, error: 'Проверьте имя' });
+      const field = html.match(/class="box-input__field"[^>]+/)?.[0];
+      expect(field).toContain('data-appearance="' + appearance + '"');
+      expect(field).toContain('data-invalid="true"');
+    },
+  );
+  it('префикс, суффикс и счётчик не попадают в значение', () => {
+    const html = render({
+      label: 'Вес',
+      prefixText: '≈',
+      suffixText: 'кг',
+      defaultValue: '345',
+      maxLength: 6,
+      showCounter: true,
+      clearable: true,
+    });
+    expect(html).toContain('value="345"');
+    expect(html).toContain('>≈</span>');
+    expect(html).toContain('>кг</span>');
+    expect(html).toContain('>3 / 6</span>');
+    expect(html).toContain('aria-label="Очистить поле"');
+    expect(html).toMatch(/aria-describedby="[^"]+-counter"/);
+  });
+  it('пароль скрыт при открытии, кнопки не отправляют форму', () => {
+    const html = render({
+      type: 'password',
+      label: 'Пароль',
+      passwordToggle: true,
+      clearable: true,
+      defaultValue: '1234',
+    });
+    expect(html).toContain('type="password"');
+    expect(html).toContain('aria-label="Показать пароль"');
+    expect(html.match(/type="button"/g)).toHaveLength(2);
+    expect(render({ label: 'Имя', passwordToggle: true })).not.toContain('<button');
+    expect(render({ label: 'Адрес', readOnly: true, clearable: true })).not.toContain('<button');
+  });
+  it('сохраняет плавающую подпись без плейсхолдера и считает управляемое значение', () => {
+    const html = render({ label: 'Город', value: 'Омск', onChange: () => {}, showCounter: true });
+    expect(html).toContain('placeholder=" "');
+    expect(html).toContain('>4</span>');
+    expect(html).not.toContain(' / ');
   });
 });

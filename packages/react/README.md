@@ -34,7 +34,7 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 | `Checkbox`    | `rounding/compact/*` из Position, `size/base/*`, `spacing/base/*`, цвета из State и Theme                                                                                                                                                      |
 | `RadioButton` | `rounding/base/full`, `size/base/*`, `spacing/base/*`, нейтральная обводка и акцентная заливка из State                                                                                                                                        |
 | `Switch`      | `rounding/base/full`, `size/base/*`, `spacing/base/min`, цвета дорожки из State и `surface/achromatic/light/fill/solid` для бегунка                                                                                                            |
-| `Input`       | Высоты `size/base/2xl`, `xl`, `l`, углы `rounding/l` из Position, цвета neutral и status из State при Outline                                                                                                                                  |
+| `Input`       | Высоты `size/base/3xl`, `2xl`, `xl`, углы `rounding/l` из Position, нейтральная заливка и обводка ошибки из State                                                                                                                              |
 
 ## Focus
 
@@ -129,7 +129,15 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 ## Input
 
 [Input в Storybook](https://egorovdnikita.github.io/box-ui/?path=/story/components-input--variants)
-принимает одну строку. По умолчанию размер M, ширина задаётся контейнером.
+принимает одну строку. По умолчанию размер M и нейтральная заливка Solid.
+Ширину задаёт контейнер. На LG высоты L, M, S равны 56, 48 и 44 px.
+Через `appearance` доступны `solid`, `soft`, `outline` и `ghost`.
+
+В пустом поле подпись находится внутри по центру. При фокусе она поднимается
+и уменьшается с 14 до 12 px. Под ней появляется пример ввода. Если значение
+есть, подпись остаётся наверху даже после выхода из поля. При сокращённом
+движении положение меняется без анимации.
+
 Типы поля — `text`, `email`, `tel`, `url`, `password` и `search`. Для управления значением
 используйте `value` и `onChange`, для начального заполнения — `defaultValue`.
 
@@ -142,8 +150,19 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
   placeholder="name@example.com"
   description="Пришлём код для входа"
   startIcon={<Icon name="letter" />}
+  clearable
+  required
 />
+<Input label="Вес" inputMode="decimal" suffixText="кг" />
+<Input label="Пароль" type="password" passwordToggle autoComplete="current-password" />
+<Input label="Название" maxLength={100} showCounter />
 ```
+
+Префикс `prefixText` и суффикс `suffixText` не попадают в данные формы.
+Кнопка очистки возвращает фокус полю и вызывает `onChange`. Счётчик использует
+ту же длину строки, что и нативный `maxLength`. В Figma текст Counter задаётся вручную.
+В Storybook режим Content задаёт начальное заполнение. Для обычного ввода
+оставьте Empty и выключите принудительный Focus.
 
 Без видимой подписи задайте `aria-label` или `aria-labelledby`. Пояснение и сообщение
 `error` прикрепляются к полю вместе с внешним `aria-describedby`.
