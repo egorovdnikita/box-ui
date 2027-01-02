@@ -126,10 +126,11 @@ export const Variants: StoryObj<Args> = {
       </div>
     );
   },
-  play: async ({ args, canvas, canvasElement, userEvent }) => {
+  play: async ({ args, canvas, canvasElement, globals, userEvent }) => {
     const input = canvas.getByRole('textbox', { name: args.label.trim() || 'Label' }) as HTMLInputElement;
     const initial = args.content === 'Filled' ? args.value : '';
     await expect(input).toHaveValue(initial);
+    await expect(input.ownerDocument.documentElement.dataset.device).toBe(globals.device);
     const placeholder = getComputedStyle(input, '::placeholder');
     await expect(placeholder.color).toBe(getComputedStyle(input).color);
     await expect(placeholder.opacity).toBe('0.64');

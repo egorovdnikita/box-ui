@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import type { Decorator, Preview } from '@storybook/react-vite';
 import { themes, type ThemeVars } from 'storybook/theming';
 import { IconStyleProvider, type IconStyle } from '@box-ui/icons';
@@ -80,7 +80,8 @@ const withBoxUiModes: Decorator = (Story, context) => {
   const { theme, accent, contrast, radius, font, device, status, appearance, state, position, iconStyle } =
     context.globals as Record<string, string>;
 
-  useEffect(() => {
+  // При открытии прямой ссылки моды должны примениться до первого замера в play.
+  useLayoutEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
     applyChrome(theme);
