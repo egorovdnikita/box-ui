@@ -22,7 +22,7 @@ type Args = Pick<
 
 const meta: Meta<Args> = {
   id: 'components-checkbox',
-  title: 'Components/Checkbox',
+  title: 'Components/Управление/Checkbox',
   tags: ['component'],
   parameters: {
     layout: 'centered',

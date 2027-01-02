@@ -159,8 +159,25 @@
 .box-pagination {
   display: inline-flex;
   align-items: center;
+  max-inline-size: 100%;
+  gap: var(--spacing-4xs);
+}
+.box-pagination > .box-pagination-item {
+  flex: none;
+}
+.box-pagination__pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
   flex-wrap: wrap;
   gap: var(--spacing-4xs);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.box-pagination__pages > li {
+  display: flex;
 }
 .box-pagination-item {
   --box-pagination-size: var(--size-m);
@@ -250,6 +267,19 @@
   display: inline-flex;
   position: relative;
 }
+/* Привязываем подсказку к границе иконки, сохраняя зону нажатия Icon Button XXS. */
+.box-tooltip > .box-tooltip__trigger {
+  position: relative;
+  width: var(--size-3xs);
+  height: var(--size-3xs);
+  border: 0;
+  padding: 0;
+}
+.box-tooltip > .box-tooltip__trigger::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--size-3xs) - var(--size-s)) / 2);
+}
 .box-tooltip__anchor {
   position: absolute;
   z-index: 1;
@@ -260,11 +290,11 @@
 }
 .box-tooltip[data-placement='top'] .box-tooltip__anchor {
   bottom: 100%;
-  padding-bottom: var(--spacing-3xs);
+  padding-bottom: var(--spacing-4xs);
 }
 .box-tooltip[data-placement='bottom'] .box-tooltip__anchor {
   top: 100%;
-  padding-top: var(--spacing-3xs);
+  padding-top: var(--spacing-4xs);
 }
 .box-tooltip [role='tooltip'] {
   display: block;

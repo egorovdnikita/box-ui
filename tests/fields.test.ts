@@ -34,12 +34,63 @@ describe('Поля выбора и ввода', () => {
     for (const value of [0, 1]) {
       const html = render(createElement(NumberInput, { label: 'Вес', defaultValue: value, min: 0, max: 1, step: 0.1 }));
       expect(html).toContain('type="number"');
-      expect(html).toContain('data-icon="add-circle" data-icon-style="bold"');
-      expect(html).toContain('data-icon="minus-circle" data-icon-style="bold"');
+      expect(html).toContain('data-icon="add" data-icon-style="bold"');
+      expect(html).toContain('data-icon="minus" data-icon-style="bold"');
       expect(html).toContain('step="0.1"');
       expect(html.match(/type="button"/g)).toHaveLength(2);
       expect(html.match(/<button[^>]*disabled=""/g)).toHaveLength(1);
-      expect(html).toContain('disabled="" aria-label="' + (value ? 'Увеличить' : 'Уменьшить') + '"');
+      const disabled = html.match(/<button[^>]*disabled=""[^>]*>/)?.[0];
+      expect(disabled).toContain('aria-label="' + (value ? 'Увеличить' : 'Уменьшить') + '"');
+    }
+  });
+  it.each([
+    ['l', 'xl'],
+    ['m', 'l'],
+    ['s', 'm'],
+  ] as const)('Number Input %s собирается из двух Icon Button %s и поля посередине', (size, buttonSize) => {
+    const html = render(
+      createElement(NumberInput, {
+        label: 'Вес',
+        size,
+        error: 'Ошибка',
+        description: 'В кг',
+        focus: true,
+        appearance: 'outline',
+        position: 'column-first',
+      }),
+    );
+    const buttons = html.match(/<button[^>]*>/g)!;
+    expect(buttons).toHaveLength(2);
+    for (const button of buttons) {
+      expect(button).toContain('box-button--icon-only');
+      expect(button).toContain('box-control--neutral');
+      expect(button).toContain('box-button--' + buttonSize + ' ');
+      expect(button).toContain('data-appearance="solid"');
+    }
+    expect(html.match(/data-position="[^"]+"/g)).toEqual([
+      'data-position="column-first"',
+      'data-position="row-first"',
+      'data-position="middle"',
+      'data-position="row-last"',
+    ]);
+    expect(html).toMatch(/data-icon="minus".*type="number".*data-icon="add"/);
+    expect(html).toMatch(/aria-describedby="\S+-description \S+-error"/);
+    expect(html).toContain('aria-invalid="true"');
+    expect(html).toContain('data-focus="true"');
+  });
+  it('Number Input отключает всю группу и скрывает ошибку в Disabled', () => {
+    const html = render(createElement(NumberInput, { label: 'Вес', state: 'disabled', error: 'Ошибка', focus: true }));
+    expect(html.match(/(?:button|input)[^>]* disabled=""/g)).toHaveLength(3);
+    expect(html).not.toMatch(/Ошибка|data-focus="true"/);
+  });
+  it('Number Input отключает плюс на последнем допустимом дробном шаге', () => {
+    for (const value of [0.2, 0.3]) {
+      const html = render(
+        createElement(NumberInput, { label: 'Вес', min: 0, max: 0.35, step: 0.1, defaultValue: value }),
+      );
+      const up = html.match(/<button[^>]*aria-label="Увеличить"[^>]*>/)?.[0];
+      expect(up).toBeDefined();
+      expect(up?.includes('disabled=""')).toBe(value === 0.3);
     }
   });
   it('Number Input в режиме чтения можно выделить, обе кнопки недоступны', () => {

@@ -18,7 +18,7 @@ type Args = FieldArgs & {
 };
 const meta: Meta<Args> = {
   id: 'components-select',
-  title: 'Components/Select',
+  title: 'Components/Ввод данных/Select',
   tags: ['component'],
   parameters: componentParameters('Select'),
   args: {

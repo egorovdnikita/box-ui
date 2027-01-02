@@ -3,22 +3,21 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { Alert, Button, type AlertProps } from '@box-ui/react';
 import { choiceSize, field } from './controls';
-import { feedbackTypes } from './overlayStory';
+import { checkFeedback, feedbackStatus, feedbackTypes, type FeedbackArgs } from './overlayStory';
 import { componentParameters } from './design';
 import { checkKeyboardFocus } from './checkKeyboardFocus';
 
-type Args = Pick<AlertProps, 'size' | 'showIcon' | 'focus'> & {
-  tone: AlertProps['status'];
-  surface: AlertProps['appearance'];
-  title: string;
-  description: string;
-  showDescription: boolean;
-  dismissible: boolean;
-  onDismiss: () => void;
-};
+type Args = Pick<AlertProps, 'size' | 'focus'> &
+  FeedbackArgs & {
+    title: string;
+    description: string;
+    showDescription: boolean;
+    dismissible: boolean;
+    onDismiss: () => void;
+  };
 const meta: Meta<Args> = {
   id: 'components-alert',
-  title: 'Components/Alert',
+  title: 'Components/Обратная связь/Alert',
   tags: ['component'],
   parameters: componentParameters('Alert'),
   args: {
@@ -29,8 +28,9 @@ const meta: Meta<Args> = {
     showIcon: true,
     dismissible: false,
     focus: false,
-    tone: 'information',
-    surface: 'soft',
+    type: 'status',
+    status: 'information',
+    appearance: 'soft',
     onDismiss: fn(),
   },
   argTypes: {
@@ -46,7 +46,7 @@ const meta: Meta<Args> = {
 };
 export default meta;
 
-function Example({ dismissible, onDismiss, showDescription, description, tone, surface, ...args }: Args) {
+function Example({ dismissible, onDismiss, showDescription, description, type, status, ...args }: Args) {
   const [dismissed, setDismissed] = useState(false);
   if (dismissed && dismissible)
     return (
@@ -57,8 +57,7 @@ function Example({ dismissible, onDismiss, showDescription, description, tone, s
   return (
     <Alert
       {...args}
-      status={tone}
-      appearance={surface}
+      status={feedbackStatus({ type, status })}
       description={showDescription ? description : undefined}
       style={{ width: 'min(264px, 100vw - 4rem)' }}
       onDismiss={
@@ -78,12 +77,8 @@ export const Variants: StoryObj<Args> = {
   render: (args) => <Example {...args} />,
   play: async ({ args, canvas, userEvent }) => {
     const alert = canvas.getByRole('status');
-    await expect(alert).toHaveAttribute('data-status', args.tone);
+    await checkFeedback(alert, args);
     await expect(alert.querySelector('.box-alert__title')?.textContent).toBe(args.title);
-    await expect(alert).toHaveAttribute('data-appearance', args.surface);
-    await expect(alert.querySelectorAll('.box-feedback__icon')).toHaveLength(args.showIcon ? 1 : 0);
-    if (args.showIcon)
-      await expect(alert.querySelector('.box-feedback__icon svg')).toHaveAttribute('data-icon-style', 'bold');
     if (!args.dismissible) {
       await expect(canvas.queryByRole('button')).toBeNull();
       return;

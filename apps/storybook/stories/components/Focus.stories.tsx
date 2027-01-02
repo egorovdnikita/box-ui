@@ -24,7 +24,7 @@ type Args = {
 
 const meta: Meta<Args> = {
   id: 'components-focus',
-  title: 'Components/Focus',
+  title: 'Components/Управление/Focus',
   tags: ['component'],
   parameters: {
     layout: 'centered',

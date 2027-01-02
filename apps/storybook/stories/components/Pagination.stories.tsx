@@ -11,7 +11,7 @@ type Args = Pick<PaginationProps, 'size' | 'focus' | 'state' | 'pageCount'> & {
 const numberControl = { type: 'number' as const, min: 1, step: 1 };
 const meta: Meta<Args> = {
   id: 'components-pagination',
-  title: 'Components/Pagination',
+  title: 'Components/Навигация/Pagination',
   tags: ['component'],
   parameters: componentParameters('Pagination'),
   args: { size: 'm', pageCount: 10, page: 5, focus: false, state: 'default', onAction: fn() },
@@ -49,10 +49,17 @@ export const Variants: StoryObj<Args> = {
     const previous = canvas.getByRole('button', { name: 'Предыдущая страница' });
     const next = canvas.getByRole('button', { name: 'Следующая страница' });
     const selected = page(current);
+    const list = canvas.getByRole('list');
+    await expect(list.previousElementSibling).toBe(previous);
+    await expect(list.nextElementSibling).toBe(next);
+    await expect(list.children).toHaveLength(Math.min(total, 7));
+    await expect(list).toContainElement(selected);
+    await expect(list).toContainElement(page(1));
+    await expect(list).toContainElement(page(total));
     await expect(selected).toHaveAttribute('aria-current', 'page');
     await expect(selected).toHaveAttribute('data-appearance', 'solid');
     await expect(canvas.getByRole('navigation').querySelectorAll('[aria-current]')).toHaveLength(1);
-    if (total > 7) await expect(canvas.getByRole('navigation')).toHaveTextContent('…');
+    if (total > 7) await expect(list).toHaveTextContent('…');
     if (args.state === 'disabled') {
       for (const button of canvas.getAllByRole('button')) await expect(button).toBeDisabled();
       return;

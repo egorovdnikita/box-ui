@@ -1,3 +1,4 @@
+import componentGroups from '../apps/storybook/stories/components/groups.json';
 import { describe, expect, it } from 'vitest';
 import { MODE_CONTROLS } from '../apps/storybook/.storybook/modes';
 
@@ -33,7 +34,7 @@ it('у каждого компонента своя история и собст
   const ids = new Set<string>();
   for (const { id, title, tags, parameters } of Object.values(stories)) {
     expect(tags).toContain('component');
-    expect(id).toBe(title.toLowerCase().replaceAll(/[ /]/g, '-'));
+    expect(id).toBe('components-' + title.split('/').at(-1)!.toLowerCase().replaceAll(' ', '-'));
     expect(ids.has(id)).toBe(false);
     ids.add(id);
     const designs = [parameters.design].flat();
@@ -46,6 +47,18 @@ it('у каждого компонента своя история и собст
       links.add(node);
     }
   }
+});
+
+it('группы каталога совпадают с боковой панелью, а имена отсортированы внутри групп', () => {
+  const names = Object.entries(componentGroups).flatMap(([group, items]) => {
+    expect([...items]).toEqual([...items].sort((a, b) => a.localeCompare(b, 'en')));
+    return items.map((name) => 'Components/' + group + '/' + name);
+  });
+  expect(names.sort()).toEqual(
+    Object.values(stories)
+      .map((s) => s.title)
+      .sort(),
+  );
 });
 
 for (const { title, args, argTypes } of Object.values(stories)) {

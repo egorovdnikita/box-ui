@@ -4,14 +4,22 @@ import { Popover, type PopoverProps } from '@box-ui/react';
 import { componentParameters } from './design';
 import { field, variant } from './controls';
 
-type Args = Pick<PopoverProps, 'placement' | 'title' | 'description' | 'triggerLabel' | 'onOpenChange'>;
+type Args = Pick<PopoverProps, 'size' | 'placement' | 'title' | 'description' | 'triggerLabel' | 'onOpenChange'>;
 const meta: Meta<Args> = {
   id: 'components-popover',
-  title: 'Components/Popover',
+  title: 'Components/Окна и подсказки/Popover',
   tags: ['component'],
   parameters: componentParameters('Popover'),
-  args: { placement: 'top', title: 'Title', description: 'Description', triggerLabel: 'Label', onOpenChange: fn() },
+  args: {
+    size: 'm',
+    placement: 'top',
+    title: 'Title',
+    description: 'Description',
+    triggerLabel: 'Label',
+    onOpenChange: fn(),
+  },
   argTypes: {
+    size: variant('Size', { m: 'M', s: 'S' }),
     placement: variant('Placement', { top: 'Top', bottom: 'Bottom' }),
     title: field('Title'),
     description: field('Description'),
@@ -32,7 +40,17 @@ export const Variants: StoryObj<Args> = {
   ),
   play: async ({ args, canvas, userEvent }) => {
     const button = canvas.getByRole('button');
-    await expect(canvas.getByRole('group')).toHaveAccessibleName(args.title.trim() || 'Title');
+    const panel = canvas.getByRole('group');
+    await expect(panel).toHaveAccessibleName(args.title.trim() || 'Title');
+    await expect(panel).toHaveAttribute('data-size', args.size);
+    const style = getComputedStyle(panel);
+    const small = args.size === 's';
+    await expect(getComputedStyle(canvas.getByRole('heading')).fontSize).toBe(
+      style.getPropertyValue(small ? '--type-body-m-font-size' : '--type-body-l-font-size').trim(),
+    );
+    await expect(style.fontSize).toBe(
+      style.getPropertyValue(small ? '--type-caption-l-font-size' : '--type-body-m-font-size').trim(),
+    );
     await userEvent.click(button);
     await waitFor(() => expect(button).toHaveAttribute('aria-expanded', 'false'));
     await expect(canvas.queryByRole('group')).toBeNull();

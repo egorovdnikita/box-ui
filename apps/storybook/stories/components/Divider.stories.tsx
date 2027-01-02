@@ -7,7 +7,7 @@ import { componentParameters } from './design';
 type Args = Pick<DividerProps, 'orientation'>;
 const meta: Meta<Args> = {
   id: 'components-divider',
-  title: 'Components/Divider',
+  title: 'Components/Отображение данных/Divider',
   tags: ['component'],
   parameters: componentParameters('Divider'),
   args: { orientation: 'horizontal' },

@@ -9,7 +9,7 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { Button } from './components';
-import { CloseButton, FeedbackIcon, feedbackAttributes, type FeedbackProps } from './feedback';
+import { CloseButton, FeedbackIcon, feedbackAttributes, feedbackButton, type FeedbackProps } from './feedback';
 import './overlays.css';
 
 type OverlayText = { title: string; description?: string; children?: ReactNode };
@@ -99,13 +99,13 @@ function Modal({
         {(actionLabel || cancelLabel) && (
           <div className="box-overlay__actions">
             {cancelLabel && (
-              <Button size="s" family="neutral" appearance="soft" onClick={dismiss}>
+              <Button size="l" family="neutral" appearance="soft" onClick={dismiss}>
                 {cancelLabel}
               </Button>
             )}
             {actionLabel && (
               <Button
-                size="s"
+                size="l"
                 fullWidth={!!side}
                 onClick={(e) => {
                   onAction?.(e);
@@ -129,6 +129,7 @@ export function Drawer({ side = 'right', ...props }: DrawerProps) {
 }
 
 export type PopoverProps = OverlayText & {
+  size?: 'm' | 's';
   triggerLabel: string;
   placement?: 'top' | 'bottom';
   defaultOpen?: boolean;
@@ -138,6 +139,7 @@ export function Popover({
   title,
   description,
   triggerLabel,
+  size = 'm',
   children,
   placement = 'top',
   defaultOpen = false,
@@ -208,6 +210,7 @@ export function Popover({
       <div
         id={id}
         className="box-overlay box-popover"
+        data-size={size}
         role="group"
         aria-labelledby={id + '-title'}
         popover="auto"
@@ -253,6 +256,7 @@ export function Toast({
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
   const paused = hover || focus;
+  const onColor = status !== 'neutral' && appearance === 'solid';
   function dismiss() {
     setVisible(false);
     onDismiss?.();
@@ -284,8 +288,7 @@ export function Toast({
       {actionLabel && (
         <Button
           size="xxs"
-          family="neutral"
-          appearance="ghost"
+          {...feedbackButton(onColor, 'ghost')}
           onClick={() => {
             onAction?.();
             dismiss();
@@ -294,7 +297,7 @@ export function Toast({
           {actionLabel}
         </Button>
       )}
-      {dismissible && <CloseButton onClick={dismiss} onColor={status !== 'neutral' && appearance === 'solid'} />}
+      {dismissible && <CloseButton onClick={dismiss} onColor={onColor} />}
     </div>
   );
 }

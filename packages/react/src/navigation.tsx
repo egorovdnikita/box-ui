@@ -3,6 +3,7 @@ import {
   forwardRef,
   useEffect,
   useId,
+  useRef,
   useState,
   type AnchorHTMLAttributes,
   type ButtonHTMLAttributes,
@@ -363,23 +364,26 @@ export function Pagination({
         disabled={inactive || current === 1}
         onClick={() => choose(current - 1)}
       />
-      {pages.map((n) =>
-        typeof n === 'number' ? (
-          <PaginationItem
-            key={n}
-            type="page"
-            page={n}
-            size={size}
-            selected={n === current}
-            state={state}
-            focus={n === current && focus}
-            disabled={inactive}
-            onClick={() => choose(n)}
-          />
-        ) : (
-          <PaginationItem key={n} type="ellipsis" size={size} />
-        ),
-      )}
+      <ol className="box-pagination__pages">
+        {pages.map((n) => (
+          <li key={n} aria-hidden={typeof n !== 'number' || undefined}>
+            {typeof n === 'number' ? (
+              <PaginationItem
+                type="page"
+                page={n}
+                size={size}
+                selected={n === current}
+                state={state}
+                focus={n === current && focus}
+                disabled={inactive}
+                onClick={() => choose(n)}
+              />
+            ) : (
+              <PaginationItem type="ellipsis" size={size} />
+            )}
+          </li>
+        ))}
+      </ol>
       <PaginationItem
         type="next"
         size={size}
@@ -556,6 +560,8 @@ export function Tooltip({ children, description, placement = 'top', className, d
   const [focus, setFocus] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [initial, setInitial] = useState(defaultOpen);
+  const leaveTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(leaveTimer.current), []);
   const open = !!description && !dismissed && (initial || hover || focus);
   useEffect(() => {
     if (!open) return;
@@ -574,13 +580,18 @@ export function Tooltip({ children, description, placement = 'top', className, d
       className={cx('box-tooltip', className)}
       data-placement={placement}
       onMouseEnter={() => {
+        window.clearTimeout(leaveTimer.current);
         setInitial(false);
         setDismissed(false);
         setHover(true);
       }}
       onMouseLeave={() => {
-        setInitial(false);
-        setHover(false);
+        // Оставляем время провести указатель от кнопки к тексту подсказки.
+        window.clearTimeout(leaveTimer.current);
+        leaveTimer.current = window.setTimeout(() => {
+          setInitial(false);
+          setHover(false);
+        }, 120);
       }}
       onFocus={() => {
         setInitial(false);

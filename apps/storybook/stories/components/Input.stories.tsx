@@ -43,7 +43,7 @@ type Args = Pick<
 
 const meta: Meta<Args> = {
   id: 'components-input',
-  title: 'Components/Input',
+  title: 'Components/Ввод данных/Input',
   tags: ['component'],
   parameters: {
     layout: 'centered',

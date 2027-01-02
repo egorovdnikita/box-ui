@@ -2,7 +2,7 @@ import { Icon } from '@box-ui/icons';
 import { IconButton, type ControlAppearance, type StatusTone } from './components';
 
 export type FeedbackStatus = 'neutral' | StatusTone;
-export type FeedbackAppearance = Exclude<ControlAppearance, 'ghost'>;
+export type FeedbackAppearance = ControlAppearance;
 export type FeedbackProps = {
   status?: FeedbackStatus;
   appearance?: FeedbackAppearance;
@@ -29,6 +29,19 @@ export function FeedbackIcon({ status }: { status: FeedbackStatus }) {
   );
 }
 
+// Static Soft на цветной подложке сохраняет белый цвет во всех брендах и темах.
+export function feedbackButton(onColor: boolean, appearance: 'solid' | 'ghost') {
+  return onColor
+    ? ({
+        family: 'static',
+        appearance: 'soft',
+        'data-accent': 'indigo',
+        'data-contrast': 'default',
+        'data-theme': 'light',
+      } as const)
+    : ({ family: 'neutral', appearance } as const);
+}
+
 export function CloseButton({
   onClick,
   label = 'Закрыть',
@@ -44,10 +57,8 @@ export function CloseButton({
     <IconButton
       aria-label={label}
       size="xxs"
-      family="neutral"
-      appearance="solid"
+      {...feedbackButton(!!onColor, 'solid')}
       data-focus-visible={focus || undefined}
-      data-theme={onColor ? 'light' : undefined}
       icon={<Icon name="close" iconStyle="bold" size="min" />}
       onClick={onClick}
     />

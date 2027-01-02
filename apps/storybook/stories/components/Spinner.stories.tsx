@@ -7,7 +7,7 @@ import { componentParameters } from './design';
 type Args = Pick<SpinnerProps, 'size' | 'label'>;
 const meta: Meta<Args> = {
   id: 'components-spinner',
-  title: 'Components/Spinner',
+  title: 'Components/Обратная связь/Spinner',
   tags: ['component'],
   parameters: componentParameters('Spinner'),
   args: { size: 'm', label: 'Загрузка' },

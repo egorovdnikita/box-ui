@@ -124,6 +124,21 @@ dialog.box-drawer {
   max-height: calc(100dvh - 2 * var(--spacing-3xs));
   overflow: auto;
 }
+.box-popover[data-size='s'] {
+  padding: var(--spacing-2xs);
+  width: calc(2 * var(--spacing-max) + var(--spacing-l));
+  font-size: var(--type-caption-l-font-size);
+  line-height: var(--type-caption-l-line-height);
+  letter-spacing: var(--type-caption-l-letter-spacing);
+}
+.box-popover[data-size='s'] .box-overlay__title {
+  font-size: var(--type-body-m-font-size);
+  line-height: var(--type-body-m-line-height);
+  letter-spacing: var(--type-body-m-letter-spacing);
+}
+.box-popover[data-size='s'] .box-overlay__description {
+  margin-top: var(--spacing-4xs);
+}
 .box-toast {
   display: flex;
   align-items: center;
@@ -139,7 +154,6 @@ dialog.box-drawer {
 }
 .box-toast .box-button:not(.box-button--icon-only) {
   max-width: 45%;
-  color: inherit;
 }
 .box-overlay .box-button--icon-only {
   flex: none;

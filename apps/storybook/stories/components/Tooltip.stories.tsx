@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import { Icon } from '@box-ui/icons';
 import { IconButton } from '@box-ui/react';
 import { Tooltip, type TooltipProps } from '@box-ui/react';
@@ -10,7 +10,7 @@ type Args = Pick<TooltipProps, 'placement' | 'description'> & { focus: boolean; 
 
 const meta: Meta<Args> = {
   id: 'components-tooltip',
-  title: 'Components/Tooltip',
+  title: 'Components/Окна и подсказки/Tooltip',
   tags: ['component'],
   parameters: componentParameters('Tooltip'),
   args: { placement: 'top', description: 'Description', focus: false, onAction: fn() },
@@ -28,6 +28,7 @@ export const Variants: StoryObj<Args> = {
   render: ({ focus, placement, description, onAction }) => (
     <Tooltip key={placement} placement={placement} description={description.trim() || 'Description'} defaultOpen>
       <IconButton
+        className="box-tooltip__trigger"
         family="neutral"
         appearance="ghost"
         size="xxs"
@@ -40,8 +41,16 @@ export const Variants: StoryObj<Args> = {
   ),
   play: async ({ args, canvas, userEvent }) => {
     const trigger = canvas.getByRole('button');
-    await expect(trigger.querySelector('[data-icon=question-circle]')).toHaveAttribute('data-icon-style', 'bold');
-    await expect(canvas.getByRole('tooltip')).toBeVisible();
+    const icon = trigger.querySelector('[data-icon=question-circle]')!;
+    await expect(icon).toHaveAttribute('data-icon-style', 'bold');
+    const tooltip = canvas.getByRole('tooltip');
+    await expect(tooltip).toBeVisible();
+    const bubble = tooltip.getBoundingClientRect();
+    for (const target of [trigger, icon]) {
+      const rect = target.getBoundingClientRect();
+      const gap = args.placement === 'bottom' ? bubble.top - rect.bottom : rect.top - bubble.bottom;
+      await expect(gap).toBeCloseTo(4, 0);
+    }
     await userEvent.tab();
     await expect(trigger).toHaveFocus();
     await expect(getComputedStyle(trigger).outlineStyle).toBe('solid');
@@ -52,8 +61,11 @@ export const Variants: StoryObj<Args> = {
     trigger.blur();
     await userEvent.hover(trigger);
     await expect(canvas.getByRole('tooltip')).toBeVisible();
-    await userEvent.unhover(trigger);
-    await expect(canvas.queryByRole('tooltip')).toBeNull();
+    const content = canvas.getByRole('tooltip');
+    await userEvent.hover(content);
+    await expect(content).toBeVisible();
+    await userEvent.unhover(content);
+    await waitFor(() => expect(canvas.queryByRole('tooltip')).toBeNull());
     await userEvent.hover(trigger);
   },
 };

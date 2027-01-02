@@ -7,7 +7,7 @@ import { componentParameters } from './design';
 type Args = Pick<SkeletonProps, 'shape' | 'animated'>;
 const meta: Meta<Args> = {
   id: 'components-skeleton',
-  title: 'Components/Skeleton',
+  title: 'Components/Обратная связь/Skeleton',
   tags: ['component'],
   parameters: componentParameters('Skeleton'),
   args: { shape: 'line', animated: true },

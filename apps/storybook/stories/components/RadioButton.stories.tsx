@@ -16,7 +16,7 @@ type Args = Pick<RadioButtonProps, 'size' | 'labelPosition' | 'fullWidth' | 'foc
 
 const meta: Meta<Args> = {
   id: 'components-radio-button',
-  title: 'Components/Radio Button',
+  title: 'Components/Управление/Radio Button',
   tags: ['component'],
   parameters: {
     layout: 'centered',

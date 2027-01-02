@@ -69,6 +69,58 @@
   background: var(--surface-base-fill-raised);
   font: inherit;
 }
+/* Внешние углы следуют Position всей группы. Подсказка занимает ширину всех трёх частей. */
+.box-number {
+  display: inline-grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--spacing-3xs) var(--spacing-min);
+  border-radius: var(--position-rounding-l-top-left) var(--position-rounding-l-top-right)
+    var(--position-rounding-l-bottom-right) var(--position-rounding-l-bottom-left);
+}
+.box-number[data-size='l'] {
+  border-radius: var(--position-rounding-xl-top-left) var(--position-rounding-xl-top-right)
+    var(--position-rounding-xl-bottom-right) var(--position-rounding-xl-bottom-left);
+}
+.box-number > .box-button:first-child {
+  border-top-left-radius: inherit;
+  border-bottom-left-radius: inherit;
+}
+.box-number > .box-button:last-child {
+  border-top-right-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+.box-number > .box-input {
+  display: contents;
+}
+.box-number .box-input__details {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.box-number > .box-button:focus-visible,
+.box-number .box-input__field:focus-within,
+.box-number .box-input__field[data-focus] {
+  z-index: 1;
+}
+.box-number .box-input__label,
+.box-number input {
+  text-align: center;
+}
+.box-number
+  .box-input__field:not([data-focus])
+  .box-input__stack:has(input:placeholder-shown:not(:focus))
+  .box-input__label {
+  top: 0;
+  transform: none;
+  font-size: var(--type-caption-l-font-size);
+  line-height: var(--box-input-caption);
+  letter-spacing: var(--type-caption-l-letter-spacing);
+}
+.box-number .box-input__field:not([data-focus]) .box-input__label + input:placeholder-shown:not(:focus)::placeholder {
+  visibility: visible;
+  opacity: 0.72;
+}
 .box-input__stack > input[type='number'] {
   appearance: textfield;
 }
@@ -305,19 +357,20 @@
   cursor: not-allowed;
 }
 .box-pin.box-input--l .box-pin__cell {
-  font-size: var(--type-h3-font-size);
-  line-height: var(--type-h3-line-height);
-  letter-spacing: var(--type-h3-letter-spacing);
-}
-.box-pin.box-input--m .box-pin__cell {
   font-size: var(--type-h4-font-size);
   line-height: var(--type-h4-line-height);
   letter-spacing: var(--type-h4-letter-spacing);
 }
-.box-pin.box-input--s .box-pin__cell {
+.box-pin.box-input--m .box-pin__cell {
   font-size: var(--type-h5-font-size);
   line-height: var(--type-h5-line-height);
   letter-spacing: var(--type-h5-letter-spacing);
+}
+.box-pin.box-input--s .box-pin__cell {
+  font-family: var(--font-family-body);
+  font-size: var(--type-body-l-font-size);
+  line-height: var(--type-body-l-line-height);
+  letter-spacing: var(--type-body-l-letter-spacing);
 }
 .box-pin__cell {
   cursor: text;

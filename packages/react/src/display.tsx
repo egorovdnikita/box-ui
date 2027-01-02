@@ -1,6 +1,6 @@
 import { useState, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Icon } from '@box-ui/icons';
-import type { ControlAppearance, StatusTone } from './components';
+import type { ControlAppearance, ControlPosition, StatusTone } from './components';
 import { CloseButton, FeedbackIcon, feedbackAttributes, type FeedbackProps } from './feedback';
 export type { FeedbackStatus, FeedbackAppearance } from './feedback';
 import './display.css';
@@ -163,6 +163,7 @@ export type TagProps = SpanProps &
     label: string;
     startIcon?: ReactNode;
     appearance?: ControlAppearance;
+    position?: ControlPosition;
     onRemove?: () => void;
     removeLabel?: string;
     focus?: boolean;
@@ -172,6 +173,7 @@ export function Tag({
   label,
   size = 'm',
   appearance = 'solid',
+  position,
   startIcon,
   onRemove,
   removeLabel,
@@ -183,6 +185,7 @@ export function Tag({
     <span
       {...rest}
       className={classes('box-tag', className)}
+      data-position={position}
       data-size={size}
       data-appearance={appearance}
       data-state="default"

@@ -7,7 +7,7 @@ import { componentParameters } from './design';
 type Args = Pick<BadgeProps, 'size' | 'status' | 'appearance'> & { label: string };
 const meta: Meta<Args> = {
   id: 'components-badge',
-  title: 'Components/Badge',
+  title: 'Components/Отображение данных/Badge',
   tags: ['component'],
   parameters: componentParameters('Badge'),
   args: { size: 'm', label: 'Label', status: 'information', appearance: 'soft' },

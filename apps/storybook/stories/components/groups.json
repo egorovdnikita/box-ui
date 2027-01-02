@@ -1,0 +1,8 @@
+{
+  "Управление": ["Button", "Checkbox", "Focus", "Icon Button", "Radio Button", "Segmented Control", "Slider", "Switch"],
+  "Ввод данных": ["File Upload", "Input", "Number Input", "Pin Input", "Select", "Textarea"],
+  "Навигация": ["Accordion", "Breadcrumbs", "Link", "Menu", "Menu Item", "Pagination", "Tabs"],
+  "Отображение данных": ["Avatar", "Badge", "Counter", "Divider", "Tag"],
+  "Обратная связь": ["Alert", "Progress", "Skeleton", "Spinner", "Toast"],
+  "Окна и подсказки": ["Dialog", "Drawer", "Popover", "Tooltip"]
+}

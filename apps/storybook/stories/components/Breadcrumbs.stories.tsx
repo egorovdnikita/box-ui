@@ -8,7 +8,7 @@ import { composition, compositionTypes, labelsFor, type Composition } from './na
 type Args = Composition & { onAction: (href: string) => void };
 const meta: Meta<Args> = {
   id: 'components-breadcrumbs',
-  title: 'Components/Breadcrumbs',
+  title: 'Components/Навигация/Breadcrumbs',
   tags: ['component'],
   parameters: componentParameters('Breadcrumbs'),
   args: { ...composition, onAction: fn() },

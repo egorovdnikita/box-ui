@@ -66,6 +66,18 @@ describe('Навигация', () => {
     expect(html.match(/disabled=""/g)).toHaveLength(2);
     expect(html).toContain('aria-label="Страница 1" aria-current="page"');
   });
+  it('оставляет стрелки снаружи списка номеров, управляемая страница важнее начальной', () => {
+    const html = render(h(Pagination, { pageCount: 20, page: 10, defaultPage: 2 }));
+    const [before, list, after] = html.split(/<ol[^>]*>|<\/ol>/);
+    expect(before).toContain('aria-label="Предыдущая страница"');
+    expect(after).toContain('aria-label="Следующая страница"');
+    expect(list.match(/<li[ >]/g)).toHaveLength(7);
+    expect(list.match(/<li aria-hidden="true"/g)).toHaveLength(2);
+    expect(list.match(/<button /g)).toHaveLength(5);
+    expect(list).toContain('aria-label="Страница 10" aria-current="page"');
+    expect(list).not.toContain('aria-label="Страница 2"');
+    expect(list).not.toContain('data-icon=');
+  });
   it('не создаёт пустую навигацию', () => {
     expect(render(h(Pagination, { pageCount: 0 }))).toBe('');
     expect(render(h(Breadcrumbs, { items: [] }))).toBe('');
@@ -175,5 +187,16 @@ describe('Вложенные элементы навигации', () => {
     );
     expect(html).toContain('<button type="button">Сохранить</button>');
     expect(html).toContain('data-icon-style="linear"');
+  });
+  it('скрывает форму целиком, сохраняя её за пределами кнопки раскрытия', () => {
+    const children = h('form', null, h('input', { defaultValue: 'Текст' }), h('button', null, 'Сохранить'));
+    for (const expanded of [true, false]) {
+      const html = render(h(Accordion, { label: 'Настройки', expanded, children }));
+      const [header, panel] = html.split('</h3>');
+      expect(header).not.toContain('<form');
+      expect(header).toContain('aria-expanded="' + expanded + '"');
+      expect(panel.includes('hidden=""')).toBe(!expanded);
+      expect(panel).toContain('<form><input value="Текст"/><button>Сохранить</button></form>');
+    }
   });
 });

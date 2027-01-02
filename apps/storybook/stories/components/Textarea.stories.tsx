@@ -40,7 +40,7 @@ type Args = Pick<
 
 const meta: Meta<Args> = {
   id: 'components-textarea',
-  title: 'Components/Textarea',
+  title: 'Components/Ввод данных/Textarea',
   tags: ['component'],
   parameters: {
     layout: 'centered',

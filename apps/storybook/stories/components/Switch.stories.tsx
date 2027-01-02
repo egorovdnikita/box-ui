@@ -16,7 +16,7 @@ type Args = Pick<SwitchProps, 'size' | 'labelPosition' | 'fullWidth' | 'focus' |
 
 const meta: Meta<Args> = {
   id: 'components-switch',
-  title: 'Components/Switch',
+  title: 'Components/Управление/Switch',
   tags: ['component'],
   parameters: {
     layout: 'centered',

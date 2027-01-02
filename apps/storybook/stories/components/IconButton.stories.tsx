@@ -39,7 +39,7 @@ const figma = (id: string) => `https://www.figma.com/design/gbgGmuUBQ7sIfL256KaD
 
 const meta: Meta<IconButtonArgs> = {
   id: 'components-icon-button',
-  title: 'Components/Icon Button',
+  title: 'Components/Управление/Icon Button',
   // Opens the addon panel (manager.tsx); token and icon pages keep it closed.
   tags: ['component'],
   parameters: {

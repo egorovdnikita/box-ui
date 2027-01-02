@@ -118,7 +118,7 @@
 }
 .box-counter {
   flex: none;
-  color: var(--surface-achromatic-light-content-strong);
+  color: var(--status-content-on-solid-default);
   font-variant-numeric: tabular-nums;
   font-weight: var(--type-font-weight-semibold);
   background: var(--status-fill-solid);
@@ -143,7 +143,8 @@
 }
 .box-tag {
   height: var(--size-s);
-  border-radius: var(--rounding-m);
+  border-radius: var(--position-rounding-m-top-left) var(--position-rounding-m-top-right)
+    var(--position-rounding-m-bottom-right) var(--position-rounding-m-bottom-left);
   padding-inline: var(--spacing-2xs);
   gap: var(--spacing-4xs);
   color: var(--control-neutral-content);
@@ -316,23 +317,27 @@
 .box-alert.box-feedback,
 .box-toast.box-feedback {
   background: var(--control-status-fill);
-  color: var(--surface-base-content-strong);
+  color: var(--control-status-content);
   box-shadow: inset 0 0 0 1px var(--control-status-border);
 }
 .box-feedback .box-feedback__icon {
   flex: none;
-  color: var(--status-content-on-surface-default);
-}
-.box-feedback[data-appearance='solid']:not([data-status='neutral']) {
-  color: var(--surface-achromatic-light-content-strong);
 }
 .box-feedback[data-status='neutral'] {
   background: var(--control-neutral-fill);
   color: var(--control-neutral-content);
   box-shadow: inset 0 0 0 1px var(--control-neutral-border);
 }
-.box-feedback:is([data-status='neutral'], [data-appearance='solid']) .box-feedback__icon {
+/* Как у Static Soft, но оттенок подложки берём у текста самого уведомления. */
+.box-feedback:not([data-status='neutral'], [data-appearance='solid']) > .box-button {
+  --box-ctl-fill: color-mix(in srgb, currentColor 16%, transparent);
   color: inherit;
+}
+.box-feedback:not([data-status='neutral'], [data-appearance='solid']) > .box-button:hover {
+  --box-ctl-fill: color-mix(in srgb, currentColor 24%, transparent);
+}
+.box-feedback:not([data-status='neutral'], [data-appearance='solid']) > .box-button:active {
+  --box-ctl-fill: color-mix(in srgb, currentColor 32%, transparent);
 }
 @media (forced-colors: active) {
   .box-divider,

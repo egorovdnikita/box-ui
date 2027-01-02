@@ -24,7 +24,7 @@
   }
 }
 @container (min-width: 932px) {
-  .sb-catalog[data-count='8'] .sb-catalog__tile {
+  .sb-catalog:is([data-count='7'], [data-count='8']) .sb-catalog__tile {
     flex-basis: calc(25% - var(--spacing-2xs));
   }
 }

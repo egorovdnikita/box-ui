@@ -17,7 +17,7 @@ type Args = FieldArgs & {
 const numeric = (name: string) => ({ ...field(name), control: { type: 'number' as const } });
 const meta: Meta<Args> = {
   id: 'components-number-input',
-  title: 'Components/Number Input',
+  title: 'Components/Ввод данных/Number Input',
   tags: ['component'],
   parameters: componentParameters('Number Input'),
   args: { ...fieldArgs, content: 'Filled', value: 1, min: 0, max: 100, step: 1, readOnly: false, onChange: fn() },
@@ -51,23 +51,48 @@ export const Variants: StoryObj<Args> = {
   ),
   play: async ({ args, canvas, userEvent }) => {
     const input = canvas.getByRole('spinbutton') as HTMLInputElement;
+    const down = canvas.getByRole('button', { name: 'Уменьшить' }) as HTMLButtonElement;
+    const up = canvas.getByRole('button', { name: 'Увеличить' }) as HTMLButtonElement;
+    const field = input.closest('.box-input__field')!;
+    const bounds = field.getBoundingClientRect();
+    const left = down.getBoundingClientRect();
+    const right = up.getBoundingClientRect();
+    await expect(left).toMatchObject({ height: bounds.height, width: bounds.height, top: bounds.top });
+    await expect(right).toMatchObject({ height: bounds.height, width: bounds.height, top: bounds.top });
+    await expect(bounds.left - left.right).toBe(2);
+    await expect(right.left - bounds.right).toBe(2);
+    await expect(getComputedStyle(input).textAlign).toBe('center');
+    await expect(getComputedStyle(field.querySelector('.box-input__label')!).textAlign).toBe('center');
+    if (!down.disabled) {
+      await userEvent.tab();
+      await expect(down).toHaveFocus();
+      await expect(getComputedStyle(down).outlineStyle).toBe('solid');
+    }
     await checkKeyboardFocus(input, userEvent, args.focus);
     await expect(input).toHaveAccessibleName(frame(args).label);
-    const up = canvas.getByRole('button', { name: 'Увеличить' });
     if (input.disabled || input.readOnly) {
+      await expect(down).toBeDisabled();
       await expect(up).toBeDisabled();
       return;
     }
     const before = input.value;
-    if (!up.hasAttribute('disabled')) {
-      const reference = input.cloneNode() as HTMLInputElement;
+    const reference = input.cloneNode() as HTMLInputElement;
+    for (const button of [up, down]) {
+      if (button.disabled) continue;
       reference.value = input.value;
-      reference.stepUp();
-      await userEvent.click(up);
+      if (button === up) reference.stepUp();
+      else reference.stepDown();
+      await userEvent.click(button);
       await expect(input.value).toBe(reference.value);
     }
+    await userEvent.clear(input);
+    await userEvent.type(input, String(args.min));
+    await expect(down).toBeDisabled();
+    await userEvent.clear(input);
+    await userEvent.type(input, String(Math.max(args.min, args.max)));
+    await expect(up).toBeDisabled();
     input.form!.reset();
     await expect(input.value).toBe(before);
-    up.blur();
+    input.blur();
   },
 };

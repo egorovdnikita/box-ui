@@ -35,7 +35,7 @@ export function OverlayPreview({ kind }: { kind: 'Dialog' | 'Drawer' | 'Popover'
         <Drawer {...modal} title="Фильтры" description="Категория и дата" actionLabel="Применить" />
       )}
       {kind === 'Popover' && <Popover title="Доступ" description="Только для команды" triggerLabel="Подробнее" />}
-      {kind === 'Toast' && <Toast description="Сохранено" actionLabel="Отменить" />}
+      {kind === 'Toast' && <Toast description="Сохранено" />}
     </div>
   );
 }

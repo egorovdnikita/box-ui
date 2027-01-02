@@ -74,6 +74,17 @@ describe('Badge и Tag', () => {
     expect(render(h(Badge, { dot: true, 'aria-label': 'Новое' }))).toContain('role="img"');
     expect(render(h(Badge, { dot: true }))).toContain('aria-hidden="true"');
   });
+  it.each(['single', 'row-first', 'row-last', 'column-first', 'column-last', 'middle'] as const)(
+    'передаёт тегу позицию %s без смены оформления',
+    (position) => {
+      const html = render(h(Tag, { label: 'Label', position, appearance: 'outline' }));
+      expect(html).toContain('data-position="' + position + '"');
+      expect(html).toContain('data-appearance="outline"');
+    },
+  );
+  it('наследует позицию группы, когда она не задана на Tag', () => {
+    expect(render(h(Tag, { label: 'Label' }))).not.toContain('data-position');
+  });
   it('предлагает удаление только при наличии обработчика и не отправляет форму', () => {
     expect(render(h(Tag, { label: 'Архив' }))).not.toContain('<button');
     const html = render(h(Tag, { label: 'Архив', onRemove: () => {}, focus: true }));
@@ -93,15 +104,20 @@ describe('Divider и Alert', () => {
   it.each(['neutral', 'information', 'warning', 'positive', 'negative'] as const)(
     'статус %s доступен в каждом оформлении Alert',
     (status) => {
-      for (const appearance of ['soft', 'solid', 'outline'] as const) {
+      for (const appearance of ['soft', 'solid', 'outline', 'ghost'] as const) {
         const html = render(
           h(Alert, { status, appearance, title: 'Title', description: 'Description', onDismiss: () => {} }),
         );
         expect(html).toContain('data-status="' + status + '"');
         expect(html).toContain('data-appearance="' + appearance + '"');
-        expect(html).toContain('box-control--neutral');
-        expect(html.includes('data-theme="light"')).toBe(status !== 'neutral' && appearance === 'solid');
-        expect(html).toMatch(/<button[^>]+data-appearance="solid"/);
+        const onColor = status !== 'neutral' && appearance === 'solid';
+        const close = html.match(/<button[^>]*>/)?.[0] ?? '';
+        expect(close).toContain('box-button--xxs');
+        expect(close).toContain(onColor ? 'box-control--static' : 'box-control--neutral');
+        expect(close).toContain(onColor ? 'data-appearance="soft"' : 'data-appearance="solid"');
+        expect(close.includes('data-accent="indigo"')).toBe(onColor);
+        expect(close.includes('data-contrast="default"')).toBe(onColor);
+        expect(close.includes('data-theme="light"')).toBe(onColor);
         expect(html.match(/data-icon-style="bold"/g)).toHaveLength(2);
       }
     },

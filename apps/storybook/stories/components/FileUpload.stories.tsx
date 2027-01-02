@@ -16,7 +16,7 @@ type Args = FieldArgs & {
 };
 const meta: Meta<Args> = {
   id: 'components-file-upload',
-  title: 'Components/File Upload',
+  title: 'Components/Ввод данных/File Upload',
   tags: ['component'],
   parameters: componentParameters('File Upload'),
   args: {

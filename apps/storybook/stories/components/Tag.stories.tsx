@@ -7,14 +7,14 @@ import { choiceSize, field, mode } from './controls';
 import { componentParameters } from './design';
 import { checkKeyboardFocus } from './checkKeyboardFocus';
 
-type Args = Pick<TagProps, 'size' | 'label' | 'appearance' | 'focus'> & {
+type Args = Pick<TagProps, 'size' | 'label' | 'appearance' | 'position' | 'focus'> & {
   iconLeft: boolean;
   removable: boolean;
   onRemove: () => void;
 };
 const meta: Meta<Args> = {
   id: 'components-tag',
-  title: 'Components/Tag',
+  title: 'Components/Отображение данных/Tag',
   tags: ['component'],
   parameters: componentParameters('Tag'),
   args: {
@@ -24,6 +24,7 @@ const meta: Meta<Args> = {
     removable: false,
     focus: false,
     appearance: 'solid',
+    position: 'single',
     onRemove: fn(),
   },
   argTypes: {
@@ -33,6 +34,7 @@ const meta: Meta<Args> = {
     removable: field('Removable', true),
     focus: { ...field('Focus', true), if: { arg: 'removable' } },
     appearance: mode('appearance'),
+    position: mode('position'),
     onRemove: { table: { disable: true } },
   },
 };
@@ -67,6 +69,13 @@ export const Variants: StoryObj<Args> = {
   render: (args) => <Example {...args} />,
   play: async ({ args, canvas, canvasElement, userEvent }) => {
     const tag = canvasElement.querySelector('.box-tag')!;
+    await expect(tag).toHaveAttribute('data-position', args.position);
+    const style = getComputedStyle(tag);
+    for (const corner of ['top-left', 'top-right', 'bottom-right', 'bottom-left']) {
+      await expect(style.getPropertyValue('border-' + corner + '-radius')).toBe(
+        style.getPropertyValue('--position-rounding-m-' + corner).trim(),
+      );
+    }
     await expect(tag.querySelector('.box-tag__label')?.textContent).toBe(args.label.trim() || 'Label');
     await expect(tag.querySelectorAll('.box-tag__icon')).toHaveLength(args.iconLeft ? 1 : 0);
     if (!args.removable) {

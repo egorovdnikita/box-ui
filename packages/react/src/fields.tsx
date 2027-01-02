@@ -13,7 +13,7 @@ import {
   type SelectHTMLAttributes,
 } from 'react';
 import { Icon } from '@box-ui/icons';
-import type { ControlAppearance, ControlPosition, ControlState } from './components';
+import { IconButton, type ControlAppearance, type ControlPosition, type ControlState } from './components';
 import { FieldFrame, useTextField, type FieldSize } from './TextField';
 import './fields.css';
 
@@ -294,41 +294,66 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   const [draft, setDraft] = useState(String(props.defaultValue ?? ''));
   useFormReset(control.ref, (el) => setDraft(el.value));
   const raw = props.value ?? draft;
+  // Последний допустимый шаг может оказаться ниже max, например 0,3 при max=0,35 и step=0,1.
+  const increment = props.step && props.step > 0 ? props.step : 1;
+  const base = min ?? Number(props.defaultValue ?? props.value ?? 0);
+  const atLimit = (value: number, direction: 1 | -1) => {
+    if (direction === -1) return min != null && value <= min;
+    if (max == null) return false;
+    const last = Math.floor((max - base) / increment + 1e-9);
+    return (value - base) / increment >= last - 1e-9;
+  };
   const step = (direction: 1 | -1) => {
     const el = control.ref.current!;
     const before = el.value;
     if (direction === 1) el.stepUp();
     else el.stepDown();
-    if (before !== el.value) el.dispatchEvent(new Event('input', { bubbles: true }));
+    if (before !== el.value) {
+      if (atLimit(el.valueAsNumber, direction)) el.focus();
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }
   };
-  const actions = ([-1, 1] as const).map((direction) => {
-    const bound = direction === 1 ? max : min;
-    const limit = bound != null && raw !== '' && direction * (Number(raw) - bound) >= 0;
+  const button = (direction: 1 | -1) => {
+    const limit = raw !== '' && atLimit(Number(raw), direction);
+    const disabled = frame.inactive || readOnly || limit;
     return (
-      <button
-        key={direction}
-        type="button"
-        className="box-input__action"
-        disabled={frame.inactive || readOnly || limit}
+      <IconButton
+        family="neutral"
+        appearance="solid"
+        size={frame.size === 'l' ? 'xl' : frame.size === 'm' ? 'l' : 'm'}
+        position={direction === 1 ? 'row-last' : 'row-first'}
+        state={disabled ? 'disabled' : frame.state}
+        disabled={disabled}
         aria-label={direction === 1 ? 'Увеличить' : 'Уменьшить'}
-        onMouseDown={(e) => e.preventDefault()}
+        icon={<Icon name={direction === 1 ? 'add' : 'minus'} iconStyle="bold" />}
+        onMouseDown={(event) => event.preventDefault()}
         onClick={() => step(direction)}
-      >
-        <Icon name={direction === 1 ? 'add-circle' : 'minus-circle'} iconStyle="bold" size="3xs" />
-      </button>
-    );
-  });
-  return (
-    <FieldFrame {...frame} action={actions}>
-      <input
-        {...control}
-        type="number"
-        onChange={(event) => {
-          setDraft(event.currentTarget.value);
-          control.onChange(event);
-        }}
       />
-    </FieldFrame>
+    );
+  };
+  const { className, style, position, ...center } = frame;
+  return (
+    <div
+      role="group"
+      aria-labelledby={frame.id + '-label'}
+      className={['box-number', className].filter(Boolean).join(' ')}
+      style={style}
+      data-position={position}
+      data-size={frame.size}
+    >
+      {button(-1)}
+      <FieldFrame {...center} position="middle" className={undefined} style={undefined}>
+        <input
+          {...control}
+          type="number"
+          onChange={(event) => {
+            setDraft(event.currentTarget.value);
+            control.onChange(event);
+          }}
+        />
+      </FieldFrame>
+      {button(1)}
+    </div>
   );
 });
 

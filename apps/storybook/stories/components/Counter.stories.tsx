@@ -7,7 +7,7 @@ import { componentParameters } from './design';
 type Args = Pick<CounterProps, 'size' | 'status'> & { content: 'number' | 'dot'; value: number; label: string };
 const meta: Meta<Args> = {
   id: 'components-counter',
-  title: 'Components/Counter',
+  title: 'Components/Отображение данных/Counter',
   tags: ['component'],
   parameters: componentParameters('Counter'),
   args: { size: 'm', content: 'number', value: 8, status: 'negative', label: 'Новое' },
@@ -35,6 +35,10 @@ export const Variants: StoryObj<Args> = {
     const dot = args.content === 'dot';
     const counter = canvas.getByRole('img', { name: dot ? args.label || 'Новое' : String(number) });
     await expect(counter).toHaveAttribute('data-status', args.status);
+    if (!dot)
+      await expect(counter).toHaveStyle({
+        color: getComputedStyle(counter).getPropertyValue('--status-content-on-solid-default').trim(),
+      });
     await expect(counter.textContent).toBe(dot ? '' : number > 99 ? '99+' : String(number));
     if (dot || number < 10) await expect(counter.offsetWidth).toBe(counter.offsetHeight);
   },

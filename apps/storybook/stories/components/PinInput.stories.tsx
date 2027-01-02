@@ -10,7 +10,7 @@ const { position: _position, ...types } = fieldTypes;
 const { position: _defaultPosition, ...defaults } = fieldArgs;
 const meta: Meta<Args> = {
   id: 'components-pin-input',
-  title: 'Components/Pin Input',
+  title: 'Components/Ввод данных/Pin Input',
   tags: ['component'],
   parameters: componentParameters('Pin Input'),
   args: { ...defaults, length: 4, masked: false, readOnly: false, onChange: fn() },
@@ -44,6 +44,12 @@ export const Variants: StoryObj<Args> = {
   },
   play: async ({ args, canvasElement, userEvent }) => {
     const input = canvasElement.querySelector('input')!;
+    const cells = canvasElement.querySelectorAll<HTMLElement>('.box-pin__cell');
+    await expect(cells).toHaveLength(args.length);
+    const style = getComputedStyle(cells[0]);
+    const scale = { l: 'h4', m: 'h5', s: 'body-l' }[args.size ?? 'm'];
+    await expect(style.fontSize).toBe(style.getPropertyValue('--type-' + scale + '-font-size').trim());
+    await expect(style.fontWeight).toBe('600');
     const initial = input.value;
     if (!(await tabTo(input, userEvent))) return;
     if (!args.readOnly) {
@@ -54,7 +60,6 @@ export const Variants: StoryObj<Args> = {
       await expect(input.value).toBe('1');
       await userEvent.paste('098 765');
       await expect(input.value).toBe('098765'.slice(0, args.length));
-      const cells = canvasElement.querySelectorAll<HTMLElement>('.box-pin__cell');
       await userEvent.click(cells[1]);
       await expect(input).toHaveFocus();
       await expect(cells[1]).toHaveAttribute('data-active');

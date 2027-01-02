@@ -14,7 +14,7 @@ type Args = ControlArgs & {
 };
 const meta: Meta<Args> = {
   id: 'components-segmented-control',
-  title: 'Components/Segmented Control',
+  title: 'Components/Управление/Segmented Control',
   tags: ['component'],
   parameters: componentParameters('Segmented Control'),
   args: {
