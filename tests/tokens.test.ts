@@ -156,6 +156,39 @@ describe('Figma dumps', () => {
   const collections = parseDumps(join(root, 'tokens/figma'));
   const byId = Object.fromEntries(collections.map((c) => [c.id, c]));
 
+  it('сохраняет круг Full на всех стыках и шкалу 4, 6, 8 на внешних углах', () => {
+    const brand = byId['brand-rounding'].variables;
+    for (const [index, mode] of ['Low', 'Medium', 'High', 'Full'].entries()) {
+      for (const [role, expected] of [
+        ['compact', ['4', '6', '8', 'full'][index]],
+        ['compact-inner', index === 3 ? 'full' : '0'],
+      ]) {
+        expect(brand['rounding/' + role].values[mode]).toEqual({
+          type: 'alias',
+          collection: 'prim-rounding',
+          ref: 'rounding/' + expected,
+        });
+        for (const value of Object.values(byId['sys-responsive'].variables['rounding/base/' + role].values))
+          expect(value).toMatchObject({ collection: 'brand-rounding', ref: 'rounding/' + role });
+      }
+    }
+    const pos = byId['sys-position'];
+    for (const corner of ['top-left', 'top-right', 'bottom-left', 'bottom-right']) {
+      for (const mode of pos.modes) {
+        const outer =
+          mode === 'Single' ||
+          (mode === 'Row First' && corner.endsWith('left')) ||
+          (mode === 'Row Last' && corner.endsWith('right')) ||
+          (mode === 'Column First' && corner.startsWith('top')) ||
+          (mode === 'Column Last' && corner.startsWith('bottom'));
+        expect(pos.variables['rounding/compact/' + corner].values[mode]).toMatchObject({
+          collection: 'sys-responsive',
+          ref: 'rounding/base/compact' + (outer ? '' : '-inner'),
+        });
+      }
+    }
+  });
+
   it('показывает все гарнитуры Figma в тулбаре Storybook', () => {
     const font = MODE_CONTROLS.find((control) => control.attribute === 'data-font');
     expect(font?.items).toEqual(

@@ -13,14 +13,14 @@
 | `prim-size.txt`      | ◉ Size                |         48 | Value                                      |
 | `sys-color.txt`      | ❖ Color                   |         71 | Value                                      |
 | `sys-theme.txt`      | ❖ Theme                   |         98 | Light, Dark                                |
-| `sys-responsive.txt` | ❖ Responsive              |         84 | LG 1440+, MD 1024–1439, SM 768–1023, XS 360–767 |
+| `sys-responsive.txt` | ❖ Responsive              |         86 | LG 1440+, MD 1024–1439, SM 768–1023, XS 360–767 |
 | `sys-status.txt`     | ❖ Status                  |         11 | Positive, Warning, Negative, Information   |
 | `sys-appearance.txt` | ❖ Appearance  |         40 | Solid, Soft, Outline, Ghost                |
 | `sys-state.txt`      | ❖ State       |         16 | Default, Hover, Active, Disabled           |
-| `sys-position.txt`   | ❖ Position                |         40 | Single, Row First, Row Last, Column First, Column Last, Middle |
+| `sys-position.txt`   | ❖ Position                |         44 | Single, Row First, Row Last, Column First, Column Last, Middle |
 | `brand-contrast.txt` | ★ Contrast                 |        167 | Default, Contrast                          |
 | `brand-color.txt`    | ★ Color                    |         47 | Indigo, Teal, Lime, Fuchsia, Yellow, Monochrome |
-| `brand-rounding.txt` | ★ Rounding                 |         18 | Low, Medium, High, Full                    |
+| `brand-rounding.txt` | ★ Rounding                 |         20 | Low, Medium, High, Full                    |
 | `brand-type.txt`     | ★ Typography               |         18 | Inter, Inter Display, Inter Tight, Inter Variable, SF Pro Rounded |
 | `brand-icon.txt`     | ★ Icon                     |          1 | Bold … Outline                             |
 

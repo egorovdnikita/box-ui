@@ -19,3 +19,5 @@ rounding/2xl-plus :: Low=@prim-rounding:rounding/22 | Medium=@prim-rounding:roun
 rounding/3xl :: Low=@prim-rounding:rounding/24 | Medium=@prim-rounding:rounding/32 | High=@prim-rounding:rounding/40 | Full=@prim-rounding:rounding/48
 rounding/3xl-plus :: Low=@prim-rounding:rounding/26 | Medium=@prim-rounding:rounding/34 | High=@prim-rounding:rounding/42 | Full=@prim-rounding:rounding/50
 rounding/full :: Low=@prim-rounding:rounding/full | Medium=@prim-rounding:rounding/full | High=@prim-rounding:rounding/full | Full=@prim-rounding:rounding/full
+rounding/compact :: Low=@prim-rounding:rounding/4 | Medium=@prim-rounding:rounding/6 | High=@prim-rounding:rounding/8 | Full=@prim-rounding:rounding/full
+rounding/compact-inner :: Low=@prim-rounding:rounding/0 | Medium=@prim-rounding:rounding/0 | High=@prim-rounding:rounding/0 | Full=@prim-rounding:rounding/full

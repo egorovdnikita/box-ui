@@ -1,14 +1,15 @@
 # @box-ui/react
 
-Компоненты из Figma — Button и Icon Button — на токенах box-ui: в
+Компоненты из Figma — Button, Icon Button и Checkbox — на токенах box-ui: в
 [`src/styles.css`](src/styles.css) нет ни одного литерального цвета, радиуса, размера или
 кегля. Компонентов, которых нет в Figma, в пакете нет.
 
 ```tsx
 import '@box-ui/react/styles.css';
-import { BoxUIProvider, Button } from '@box-ui/react';
+import { BoxUIProvider, Button, Checkbox } from '@box-ui/react';
 
 <BoxUIProvider theme="dark" accent="teal" radius="high" device="xs" iconStyle="bold">
+  <Checkbox label="Уведомления" description="О новых сообщениях" radius="full" />
   <Button>Обновить</Button>
   <Button family="status" status="negative" appearance="soft">
     Удалить
@@ -30,3 +31,26 @@ CSS-имя каждой переменной — её Web code syntax (`spacing/
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Button`     | `control/*` из Controls · State, `size/base/*` (высота и иконка), `spacing/base/*`, `rounding/base/m` · `l` · `xl` · `2xl`, `typography/body/*`, `typography/caption/*`, Sublabel — `control/*/content-muted`; фокус — `accent/border/default` |
 | `IconButton` | как у `Button`, без подписи: квадрат `size/base/*`, иконка `size/base/*`; `aria-label` обязателен                                                                                                                                              |
+| `Checkbox`   | `rounding/compact/*` из Position, `size/base/*`, `spacing/base/*`, цвета из State и Theme                                                                                                                                                      |
+
+## Checkbox
+
+По умолчанию у Checkbox размер M, подпись справа и ширина по содержимому.
+`fullWidth` растягивает кликабельную строку. При `labelPosition="left"` индикатор
+переходит к правому краю. В таблице без видимой подписи задайте `aria-label` или `aria-labelledby`.
+
+```tsx
+<Checkbox label="Выбрать всё" checked={someSelected ? 'mixed' : allSelected}
+  onChange={event => selectAll(event.currentTarget.checked)} />
+<Checkbox aria-label="Выбрать строку" defaultChecked />
+<Checkbox label="Получать письма" description="Раз в неделю" fullWidth labelPosition="left" />
+```
+
+`checked` принимает `false`, `true` и `'mixed'`. Для формы без внешнего состояния
+есть `defaultChecked`. Пояснение и ошибка связаны с полем через `aria-describedby`.
+В Disabled выбор сохраняется, фокус и сообщение об ошибке скрыты.
+
+Радиус по умолчанию наследуется. В Figma задайте ★ Rounding на экземпляре
+или контейнере, для возврата выберите Auto. В React передайте `radius` на Checkbox
+или `data-radius` на группу. Low, Medium и High дают 4, 6 и 8 px. В Full все углы
+получают 9999 px даже внутри группы. Остальные компоненты сохраняют свои шкалы.

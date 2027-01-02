@@ -11,7 +11,7 @@
 
 ## Токены
 
-Примитивных значений: 846. Семантических токенов: 611. Выводятся как
+Примитивных значений: 846. Семантических токенов: 619. Выводятся как
 CSS-переменные с теми же именами, что Code syntax в Figma (`var(--surface-base-fill-page)`). Алиас Figma превращается в переход `var()`,
 поэтому ничего не дублируется под каждую тему.
 
@@ -64,13 +64,13 @@ import { model, attributes, defaults } from '@box-ui/tokens';
 - `sys-color` — переменных: 71, мод: 1, из «❖ Color»
 - `brand-contrast` — переменных: 167, мод: 2, из «★ Contrast»
 - `brand-color` — переменных: 47, мод: 6, из «★ Color»
-- `brand-rounding` — переменных: 18, мод: 4, из «★ Rounding»
+- `brand-rounding` — переменных: 20, мод: 4, из «★ Rounding»
 - `brand-type` — переменных: 18, мод: 5, из «★ Typography»
 - `brand-icon` — переменных: 1, мод: 6, из «★ Icon»
 - `sys-status` — переменных: 11, мод: 4, из «❖ Status»
 - `sys-theme` — переменных: 98, мод: 2, из «❖ Theme»
-- `sys-responsive` — переменных: 84, мод: 4, из «❖ Responsive»
-- `sys-position` — переменных: 40, мод: 6, из «❖ Position»
+- `sys-responsive` — переменных: 86, мод: 4, из «❖ Responsive»
+- `sys-position` — переменных: 44, мод: 6, из «❖ Position»
 - `sys-appearance` — переменных: 40, мод: 4, из «❖ Appearance»
 - `sys-state` — переменных: 16, мод: 4, из «❖ State»
 

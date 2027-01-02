@@ -15,5 +15,5 @@
   "sys-appearance": ["accent/fill", "accent/content", "accent/border", "status/fill", "status/content", "status/border", "static/fill", "static/border", "neutral/fill", "neutral/content", "neutral/border", "disabled", "static/content"],
   "sys-state": ["accent", "status", "static", "neutral"],
   "sys-responsive": ["typography/font-family", "typography/font-weight", "typography/font-weight/heading", "typography/display/l", "typography/display/m", "typography/display/s", "typography/heading/h1", "typography/heading/h2", "typography/heading/h3", "typography/heading/h4", "typography/heading/h5", "typography/body/l", "typography/body/m", "typography/caption/l", "typography/caption/m", "spacing/base", "size/base", "size/min-width", "rounding/base"],
-  "sys-position": ["rounding/3xs", "rounding/2xs", "rounding/xs", "rounding/s", "rounding/m", "rounding/l", "rounding/xl", "rounding/2xl", "rounding/3xl", "rounding/full"]
+  "sys-position": ["rounding/3xs", "rounding/2xs", "rounding/xs", "rounding/s", "rounding/m", "rounding/l", "rounding/xl", "rounding/2xl", "rounding/3xl", "rounding/full", "rounding/compact"]
 }

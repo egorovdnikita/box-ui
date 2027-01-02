@@ -102,7 +102,10 @@ describe('Button', () => {
     expect(button({}).attrs['data-position']).toBeUndefined();
     const css = readFileSync(join(__dirname, '../packages/react/src/styles.css'), 'utf8');
     // Every size takes its corners from System · Position, so the mode reaches all four.
-    expect(css.match(/border-radius: var\(--position-rounding-/g)?.length).toBe(7);
+    for (const size of ['xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl']) {
+      const rule = css.split('.box-button--' + size + ' {')[1]?.split('}')[0];
+      expect(rule?.match(/var\(--position-rounding-/g)?.length).toBe(4);
+    }
   });
 
   it('marks the sides that carry an icon, for the tighter padding there', () => {

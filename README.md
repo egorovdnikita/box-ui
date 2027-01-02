@@ -6,11 +6,11 @@
 
 ## Что умеет
 
-- **Токены из Figma.** 1457 переменных в 17 коллекциях — CSS-переменные и типизированный JS-API, собранные из дословных дампов Figma.
+- **Токены из Figma.** 1465 переменных в 17 коллекциях — CSS-переменные и типизированный JS-API, собранные из дословных дампов Figma.
 - **Граф как в Figma.** Алиас Figma становится переходом `var()`, поэтому смена моды заново разрешает всё, что ниже. Ни одна тема не продублирована в коде компонентов.
 - **Моды — атрибуты.** `data-theme` · `data-accent` · `data-contrast` · `data-radius` · `data-font` · `data-device` · `data-status` · `data-appearance` · `data-state` · `data-position` · `data-icon-style` свободно сочетаются, в том числе для части страницы.
 - **Иконки.** 1254 UI-иконки в 6 стилях под именами и категориями Figma, плюс 197 флагов, 676 платёжных знаков и 24 бренда.
-- **React-компоненты.** Button и Icon Button — как в Figma, ни одного литерального значения.
+- **React-компоненты.** Button, Icon Button и Checkbox — как в Figma, ни одного литерального значения.
 - **Storybook.** Каждую моду переменных Figma — тему, акцент, скругления, гарнитуру, устройство, статус, вид и состояние контрола — можно переключить вживую. Страницы токенов повторяют документацию Figma: значение в каждой моде, Code syntax, переход по алиасам, поиск и фильтры в адресе, `var(--…)` копируется по клику.
 - **llms.txt.** Вся система одной машиночитаемой страницей; генерируется из модели токенов и поэтому не устаревает.
 
@@ -39,17 +39,18 @@ TypeScript · React · CSS Variables · Figma Variables · SVGO · Vitest
 | ----------------------------------- | ------------------------------------------------------------------------------- |
 | [`@box-ui/tokens`](packages/tokens) | CSS-переменные и типизированный JS-API токенов, сгенерированные из дампов Figma |
 | [`@box-ui/icons`](packages/icons)   | UI-иконки × 6 стилей и семейства «Флаги / Платежи / Бренды»                     |
-| [`@box-ui/react`](packages/react)   | Button и Icon Button из Figma на токенах                                        |
+| [`@box-ui/react`](packages/react)   | Button, Icon Button и Checkbox из Figma на токенах                              |
 | [`tokens/figma`](tokens/figma)      | Дословные дампы переменных Figma — источник сборки                              |
 | [`apps/storybook`](apps/storybook)  | Сайт документации                                                               |
 
 ```tsx
 import '@box-ui/tokens/css';
-import { Button, IconButton } from '@box-ui/react';
+import { Button, Checkbox, IconButton } from '@box-ui/react';
 import { Icon } from '@box-ui/icons';
 
 <>
   <Button startIcon={<Icon name="check-circle" size="3xs" />}>Продолжить</Button>
+  <Checkbox label="Уведомления" />
   <IconButton aria-label="Настройки" icon={<Icon name="settings" size="3xs" />} />
 </>;
 ```

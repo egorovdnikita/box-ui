@@ -27,3 +27,4 @@ export {
   type IconButtonProps,
   type StatusTone,
 } from './components';
+export { Checkbox, type CheckboxProps, type CheckboxSize, type CheckboxValue } from './Checkbox';

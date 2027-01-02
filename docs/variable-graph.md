@@ -26,13 +26,13 @@
     │                                   │
     │                                   └─ ◑ Controls · State  16  [data-state]
     │                                            Default · Hover · Active · Disabled
-    ├─ ☯︎ Brand · Rounding     18   [data-radius]      Low · Medium · High · Full
+    ├─ ☯︎ Brand · Rounding     20   [data-radius]      Low · Medium · High · Full
     ├─ ☯︎ Brand · Typography   18   [data-font]        Inter · Inter Display · Inter Tight · Inter Variable · SF Pro Rounded
     ├─ ☯︎ Brand · Icon          1   [data-icon-style]  Bold … Outline
     │
-    └─ ◑ System · Responsive  84   [data-device]      LG · MD · SM · XS
+    └─ ◑ System · Responsive  86   [data-device]      LG · MD · SM · XS
            │
-           └─ ◑ System · Position  40  [data-position]  Single · Row First · Row Last ·
+           └─ ◑ System · Position  44  [data-position]  Single · Row First · Row Last ·
                                             Column First · Column Last · Middle
 ```
 
