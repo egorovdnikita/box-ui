@@ -3,7 +3,7 @@ import { useArgs } from 'storybook/preview-api';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { Checkbox, type CheckboxProps } from '@box-ui/react';
-import { field, mode, size, variant } from './controls';
+import { choiceSize, field, mode, variant } from './controls';
 
 type Args = Pick<
   CheckboxProps,
@@ -53,7 +53,7 @@ const meta: Meta<Args> = {
     onChange: fn(),
   },
   argTypes: {
-    size: size('s', 'm', 'l'),
+    size: choiceSize,
     value: variant('Value', { Off: 'Off', On: 'On', Mixed: 'Mixed' }),
     showLabel: field('Show Label', true),
     label: field('Label'),

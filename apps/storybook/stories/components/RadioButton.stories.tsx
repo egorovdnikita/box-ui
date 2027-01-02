@@ -2,7 +2,7 @@ import { useArgs, useEffect, useRef } from 'storybook/preview-api';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { RadioButton, type RadioButtonProps } from '@box-ui/react';
-import { field, mode, size, variant } from './controls';
+import { choiceSize, field, mode, variant } from './controls';
 
 type Args = Pick<RadioButtonProps, 'size' | 'labelPosition' | 'fullWidth' | 'focus' | 'state'> & {
   value: 'Off' | 'On';
@@ -43,7 +43,7 @@ const meta: Meta<Args> = {
     onChange: fn(),
   },
   argTypes: {
-    size: size('s', 'm', 'l'),
+    size: choiceSize,
     value: variant('Value', { Off: 'Off', On: 'On' }),
     showLabel: field('Show Label', true),
     label: field('Label'),

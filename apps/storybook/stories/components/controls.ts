@@ -17,11 +17,15 @@ export const buttonType = variant('Type', {
   neutral: 'Neutral',
 } satisfies Record<ControlFamily, string>);
 
-export function size(...values: ButtonSize[]) {
+// Порядок размеров повторяет колонки Button и Icon Button в Figma.
+const sizeOrder: ButtonSize[] = ['xxl', 'xl', 'l', 'm', 's', 'xs', 'xxs'];
+
+function size(values: ButtonSize[]) {
   return variant('Size', Object.fromEntries(values.map((value) => [value, value.toUpperCase()])));
 }
 
-export const buttonSize = size('xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl');
+export const buttonSize = size(sizeOrder);
+export const choiceSize = size(sizeOrder.filter((value) => ['l', 'm', 's'].includes(value)));
 
 // Состав и подписи мод берём из того же списка, что и тулбар Storybook.
 export function mode(id: string) {

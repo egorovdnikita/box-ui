@@ -27,6 +27,13 @@ for (const { title, args, argTypes } of Object.values(stories)) {
       }
     });
 
+    it('показывает размеры от большего к меньшему, как в матрицах Figma', () => {
+      const sizes = argTypes.size?.options;
+      if (!sizes) return;
+      const order = ['xxl', 'xl', 'l', 'm', 's', 'xs', 'xxs'];
+      expect(sizes).toEqual(order.filter((value) => sizes.includes(value)));
+    });
+
     it('показывает подписи Figma для всех переключателей', () => {
       for (const [key, { control, options }] of Object.entries(argTypes)) {
         if (!options) continue;
